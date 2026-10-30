@@ -2,9 +2,9 @@
 R=/home/orio/GenAI/results/paper_pi05
 date -Is
 for p in 8000 8001; do printf "server %s: %s\n" "$p" "$(curl -s -m 5 http://127.0.0.1:$p/healthz || echo DOWN)"; done
-echo "evaluator processes: $(pgrep -f 'python.*[m]ain_cf.py --args' | wc -l)"
+echo "evaluator processes: $(pgrep -f '^[^ ]*python .*[m]ain_cf.py --args' | wc -l)"
 echo "queue processes: $(pgrep -f 'bash.*queue/[p]aper_queue.sh' | wc -l)"
-pgrep -af 'python.*[m]ain_cf.py --args' | sed -E 's/.*task_suite_name ([a-z_]+) --args.port ([0-9]+).*/  running \1 port \2/'
+pgrep -af '^[^ ]*python .*[m]ain_cf.py --args' | sed -E 's/.*task_suite_name ([a-z_]+) --args.port ([0-9]+).*/  running \1 port \2/'
 for d in "$R"/*/; do
   n=$(basename "$d")
   [ "$n" = queue ] && continue
