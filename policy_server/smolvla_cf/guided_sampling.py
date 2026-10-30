@@ -31,23 +31,23 @@ def _branch_cache(model, images, img_masks, state, tokens, masks):
 def sample_velocity_guided(model, images, img_masks, state, noise, branches, combine, schedule=None):
     schedule = schedule or Schedule()
     caches = {name: _branch_cache(model, images, img_masks, state, *lang) for name, lang in branches.items()}
-    steps = model.config.num_steps
-    dt = torch.tensor(-1.0 / steps, dtype=torch.float32, device=noise.device)
+    dt = torch.tensor(-1.0 / model.config.num_steps, dtype=torch.float32, device=noise.device)
+    time = torch.tensor(1.0, dtype=torch.float32, device=noise.device)
     x_t = noise.clone()
-    for i in range(steps):
-        t = 1.0 - i / steps
-        expanded = torch.tensor(t, dtype=torch.float32, device=noise.device).expand(x_t.shape[0])
+    while time >= -dt / 2:
+        expanded = time.expand(x_t.shape[0])
         v = {
             name: model.denoise_step(pad_masks, cache, x_t, expanded)
             for name, (pad_masks, cache) in caches.items()
         }
-        x_t = x_t + dt * (combine(v) if schedule.active(t) else v["cond"])
+        x_t = x_t + dt * (combine(v) if schedule.active(time.item()) else v["cond"])
+        time = time + dt
     return x_t
 
 
 def contrast(scale):
     def combine(v):
-        return v["neg"] + scale * (v["cond"] - v["neg"])
+        return v["cond"] + (scale - 1.0) * (v["cond"] - v["neg"])
 
     return combine
 
