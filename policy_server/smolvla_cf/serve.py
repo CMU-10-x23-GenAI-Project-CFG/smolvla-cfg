@@ -71,15 +71,20 @@ def main() -> None:
     parser.add_argument("--checkpoint", default=DEFAULT_CHECKPOINT)
     parser.add_argument("--device", default=None, help="cuda / cpu (default: cuda if available)")
     parser.add_argument("--seed", type=int, default=0, help="seed for the action-noise generator")
-    parser.add_argument("--mode", default="none", choices=["none", "cag-action"])
+    parser.add_argument("--mode", default="none", choices=["none", "cag-action", "cfg-velocity", "compose", "perp-neg"])
     parser.add_argument("--scale", type=float, default=1.0, help="guidance scale w")
-    parser.add_argument("--null", default="mask", choices=["mask", "empty"], help="language-ablated branch")
+    parser.add_argument("--null", default="mask", choices=["mask", "empty", "cf"], help="language-ablated branch")
+    parser.add_argument("--scale-neg", type=float, default=0.0)
+    parser.add_argument("--t-lo", type=float, default=0.0)
+    parser.add_argument("--t-hi", type=float, default=1.0)
     parser.add_argument("--return-branches", action="store_true", help="also return per-branch action chunks")
     args = parser.parse_args()
 
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
     policy = GuidedSmolVLA(
-        GuidanceConfig(mode=args.mode, scale=args.scale, null=args.null),
+        GuidanceConfig(
+            mode=args.mode, scale=args.scale, null=args.null, scale_neg=args.scale_neg, t_lo=args.t_lo, t_hi=args.t_hi
+        ),
         checkpoint=args.checkpoint,
         device=args.device,
         seed=args.seed,
