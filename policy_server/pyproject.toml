@@ -1,0 +1,26 @@
+[project]
+name = "smolvla-cf"
+version = "0.1.0"
+description = "SmolVLA policy server with contrastive / negative-prompt guidance for LIBERO-CF"
+requires-python = ">=3.10,<3.11"
+dependencies = [
+    "lerobot[smolvla]==0.3.3",
+    "openpi-client",
+    "websockets>=13",
+]
+
+[project.scripts]
+serve-smolvla = "smolvla_cf.serve:main"
+
+[tool.uv.sources]
+openpi-client = { path = "../third_party/libero-cf/packages/openpi-client" }
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["smolvla_cf"]
