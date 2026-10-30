@@ -27,18 +27,16 @@ def obs():
     }
 
 
-def run(model, obs, seed=0, **guidance):
+def run(model, obs, **guidance):
     model.guidance = GuidanceConfig(**guidance)
     model.return_branches = True
-    model._generator.manual_seed(seed)
     return model.infer(obs)
 
 
 def test_matches_lerobot_predict_action_chunk(model, obs):
     ours = run(model, obs, mode="none")["actions"]
-    model._generator.manual_seed(0)
     cfg = model.config
-    noise = torch.randn((1, cfg.chunk_size, cfg.max_action_dim), generator=model._generator)
+    noise = model.noise_for(obs)
     batch = model._to_batch(obs)
     ref = model.policy.predict_action_chunk(batch, noise=noise)[0].numpy()
     assert ours.shape == (cfg.chunk_size, 7)
@@ -64,3 +62,19 @@ def test_cag_extrapolates_linearly(model, obs):
     expected = 2 * out["actions_cond"] - out["actions_null"]
     # mixing happens before unnormalization (affine), so the identity holds after it too
     np.testing.assert_allclose(out["actions"], expected, atol=1e-5)
+
+
+def test_noise_depends_only_on_seed_and_observation(model, obs):
+    first = run(model, obs, mode="none")["actions"]
+    other = {**obs, "observation/state": obs["observation/state"] + 1.0}
+    run(model, other, mode="none")  # advance any hidden state
+    np.testing.assert_array_equal(run(model, obs, mode="none")["actions"], first)
+    # the prompt does not change the noise; the observation and the seed do
+    assert torch.equal(model.noise_for(obs), model.noise_for({**obs, "prompt": "something else"}))
+    assert not torch.equal(model.noise_for(obs), model.noise_for(other))
+    model.seed += 1
+    try:
+        reseeded = model.noise_for(obs)
+    finally:
+        model.seed -= 1
+    assert not torch.equal(reseeded, model.noise_for(obs))

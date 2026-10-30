@@ -11,6 +11,7 @@ mixed on the final action chunk in normalized action space:
 """
 
 import dataclasses
+import hashlib
 from typing import Literal
 
 import numpy as np
@@ -51,9 +52,7 @@ class GuidedSmolVLA:
         self.device = torch.device(cfg.device)
         self.policy = SmolVLAPolicy.from_pretrained(checkpoint, config=cfg).eval()
         self.config = self.policy.config
-        # Dedicated generator so the noise stream depends only on the seed and the call count,
-        # identical across guidance modes.
-        self._generator = torch.Generator(device=self.device).manual_seed(seed)
+        self.seed = seed
 
     @property
     def metadata(self) -> dict:
@@ -73,6 +72,20 @@ class GuidedSmolVLA:
         batch["task"] = str(obs["prompt"])
         return batch
 
+    def noise_for(self, obs: dict) -> torch.Tensor:
+        """Initial flow-matching noise as a function of (seed, observation) only.
+
+        Independent of call order, so sharded and sequential evaluations match, and every guidance mode sees
+        the same noise whenever it reaches the same state. The prompt is excluded so that runs differing only
+        in instruction are noise-matched too. Drawn on CPU so it is identical across devices.
+        """
+        h = hashlib.blake2b(self.seed.to_bytes(8, "little", signed=True), digest_size=8)
+        for key in ("observation/state", *IMAGE_KEYS):
+            h.update(np.ascontiguousarray(obs[key]).tobytes())
+        generator = torch.Generator().manual_seed(int.from_bytes(h.digest(), "little") & (2**63 - 1))
+        shape = (1, self.config.chunk_size, self.config.max_action_dim)
+        return torch.randn(shape, generator=generator).to(self.device)
+
     def _null_language(self, batch: dict, lang_tokens: torch.Tensor, lang_masks: torch.Tensor):
         if self.guidance.null == "mask":
             return torch.zeros_like(lang_tokens), torch.zeros_like(lang_masks)
@@ -85,8 +98,7 @@ class GuidedSmolVLA:
         state = self.policy.prepare_state(batch)
         lang_tokens, lang_masks = self.policy.prepare_language(batch)
 
-        noise_shape = (1, self.config.chunk_size, self.config.max_action_dim)
-        noise = torch.randn(noise_shape, generator=self._generator, device=self.device)
+        noise = self.noise_for(obs)
 
         def sample(tokens, masks):
             # sample_actions integrates in place, so each branch gets its own copy of the shared noise.
