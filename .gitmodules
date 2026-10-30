@@ -1,0 +1,3 @@
+[submodule "third_party/libero-cf"]
+	path = third_party/libero-cf
+	url = https://github.com/yuffish/libero-cf.git
