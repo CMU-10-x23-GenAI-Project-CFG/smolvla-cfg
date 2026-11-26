@@ -1,0 +1,102 @@
+{
+ "pick up the cream cheese and place it in the basket": {
+  "absent": "pick up the bbq sauce and place it in the basket",
+  "absent_object": "bbq sauce",
+  "absent_candidates": [
+   "bbq sauce",
+   "chocolate pudding",
+   "ketchup",
+   "orange juice"
+  ]
+ },
+ "pick up the butter and place it in the basket": {
+  "absent": "pick up the bbq sauce and place it in the basket",
+  "absent_object": "bbq sauce",
+  "absent_candidates": [
+   "bbq sauce",
+   "chocolate pudding",
+   "ketchup",
+   "salad dressing"
+  ]
+ },
+ "pick up the tomato sauce and place it in the basket": {
+  "absent": "pick up the bbq sauce and place it in the basket",
+  "absent_object": "bbq sauce",
+  "absent_candidates": [
+   "bbq sauce",
+   "butter",
+   "chocolate pudding",
+   "orange juice"
+  ]
+ },
+ "pick up the salad dressing and place it in the basket": {
+  "absent": "pick up the butter and place it in the basket",
+  "absent_object": "butter",
+  "absent_candidates": [
+   "butter",
+   "milk",
+   "orange juice",
+   "tomato sauce"
+  ]
+ },
+ "pick up the milk and place it in the basket": {
+  "absent": "pick up the butter and place it in the basket",
+  "absent_object": "butter",
+  "absent_candidates": [
+   "butter",
+   "chocolate pudding",
+   "orange juice",
+   "tomato sauce"
+  ]
+ },
+ "pick up the bbq sauce and place it in the basket": {
+  "absent": "pick up the alphabet soup and place it in the basket",
+  "absent_object": "alphabet soup",
+  "absent_candidates": [
+   "alphabet soup",
+   "cream cheese",
+   "ketchup",
+   "salad dressing"
+  ]
+ },
+ "pick up the ketchup and place it in the basket": {
+  "absent": "pick up the alphabet soup and place it in the basket",
+  "absent_object": "alphabet soup",
+  "absent_candidates": [
+   "alphabet soup",
+   "cream cheese",
+   "milk",
+   "salad dressing"
+  ]
+ },
+ "pick up the orange juice and place it in the basket": {
+  "absent": "pick up the alphabet soup and place it in the basket",
+  "absent_object": "alphabet soup",
+  "absent_candidates": [
+   "alphabet soup",
+   "bbq sauce",
+   "ketchup",
+   "salad dressing"
+  ]
+ },
+ "pick up the alphabet soup and place it in the basket": {
+  "absent": "pick up the butter and place it in the basket",
+  "absent_object": "butter",
+  "absent_candidates": [
+   "butter",
+   "cream cheese",
+   "milk",
+   "tomato sauce"
+  ]
+ },
+ "pick up the chocolate pudding and place it in the basket": {
+  "absent": "pick up the alphabet soup and place it in the basket",
+  "absent_object": "alphabet soup",
+  "absent_candidates": [
+   "alphabet soup",
+   "cream cheese",
+   "milk",
+   "tomato sauce"
+  ]
+ }
+}
