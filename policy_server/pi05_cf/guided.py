@@ -150,6 +150,22 @@ def pair_velocities(model, obs_c, obs_n, x, tau):
     return v[:b], v[b:]
 
 
+def pair_velocities_multi(model, obs_c, obs_n, xs, taus):
+    """(v_c, v_n) for every (tau_t, x_t): xs [T,B,H,D], taus [T]. The prefix is encoded once and reused for all T."""
+    obs_c = _model.preprocess_observation(None, obs_c, train=False)
+    obs_n = _model.preprocess_observation(None, obs_n, train=False)
+    b = xs.shape[1]
+    obs2 = _concat(obs_c, obs_n)
+    kv2, pm2 = encode_prefix(model, obs2)
+
+    def one(args):
+        x, tau = args
+        v = velocity(model, obs2, kv2, pm2, jnp.concatenate([x, x], axis=0), tau)
+        return v[:b], v[b:]
+
+    return jax.lax.map(one, (xs, taus))
+
+
 def jit_bound(model, fn, **jit_kwargs):
     """Like openpi's nnx_utils.module_jit, for a free function taking the model as first argument."""
     graphdef, state = nnx.split(model)

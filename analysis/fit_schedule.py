@@ -27,7 +27,7 @@ from openpi.models import model as _model
 from openpi_client import image_tools
 
 from cfgvla import tasks as cf_tasks
-from pi05_cf.guided import jit_bound, pair_velocities
+from pi05_cf.guided import jit_bound, pair_velocities_multi
 from pi05_cf.serve import Pi05
 
 H = 10
@@ -91,7 +91,7 @@ def main():
     args = p.parse_args()
 
     pi = Pi05()
-    pv = jit_bound(pi.model, pair_velocities)
+    pv = jit_bound(pi.model, pair_velocities_multi)
     if args.source == "capture":
         gen = samples_from_capture(args.paths, set(args.tasks))
     elif args.source == "demos":
@@ -130,18 +130,22 @@ def main():
         oc, on = stack(batch_c), stack(batch_n)
         a = jnp.asarray(np.stack(batch_a))  # normalized, padded [B, H, 32]
         b = a.shape[0]
-        for i, tau in enumerate(taus):
-            for _ in range(args.draws):
-                eps = jnp.asarray(rng.standard_normal(a.shape).astype(np.float32))
-                x = tau * eps + (1 - tau) * a
-                u = eps - a
-                vc, vn = pv(_model.Observation.from_dict(oc), _model.Observation.from_dict(on), x,
-                            jnp.full((b,), tau))
-                d = np.asarray(vc - vn)[..., :DIMS]
-                r = np.asarray(u - vn)[..., :DIMS]
-                num[i] += float((r * d).sum())
-                den[i] += float((d * d).sum())
-                mse_c[i] += float(((np.asarray(u - vc)[..., :DIMS]) ** 2).sum())
+        # all (tau, draw) pairs in one call: the prefix is encoded once per batch
+        tt = np.repeat(taus, args.draws)  # [T]
+        eps = rng.standard_normal((len(tt), *a.shape)).astype(np.float32)
+        an = np.asarray(a)
+        xs = tt[:, None, None, None] * eps + (1 - tt[:, None, None, None]) * an[None]
+        u = eps - an[None]
+        vc, vn = pv(_model.Observation.from_dict(oc), _model.Observation.from_dict(on), jnp.asarray(xs),
+                    jnp.asarray(tt))
+        vc, vn = np.asarray(vc)[..., :DIMS], np.asarray(vn)[..., :DIMS]
+        u = u[..., :DIMS]
+        d, r = vc - vn, u - vn
+        for k in range(len(tt)):
+            i = k // args.draws
+            num[i] += float((r[k] * d[k]).sum())
+            den[i] += float((d[k] * d[k]).sum())
+            mse_c[i] += float(((u[k] - vc[k]) ** 2).sum())
         count += b
         batch_c.clear(), batch_n.clear(), batch_a.clear()
 
