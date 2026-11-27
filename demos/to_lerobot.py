@@ -9,15 +9,16 @@ same parquet schema. Runs in the policy env (Python 3.10, LeRobot 0.3.3).
 import argparse
 import io
 import json
+import multiprocessing
 import pathlib
 import shutil
 
-import datasets
 import numpy as np
+import pyarrow as pa
+import pyarrow.parquet as pq
 from PIL import Image
 
 from lerobot.datasets.compute_stats import compute_episode_stats
-from lerobot.datasets.utils import get_hf_features_from_features
 
 FPS = 10
 
@@ -36,11 +37,54 @@ def write_jsonl(path, rows):
     path.write_text("".join(json.dumps(r) + "\n" for r in rows))
 
 
+_CTX = None
+
+
+def image_stats(frames, max_samples=100):
+    """LeRobot's per-episode image stats: per channel over sampled frames, in [0, 1], shape (3, 1, 1)."""
+    idx = np.linspace(0, len(frames) - 1, min(max_samples, len(frames))).astype(int)
+    x = frames[idx].astype(np.float32).transpose(0, 3, 1, 2) / 255.0  # N, C, H, W
+    red = lambda f: f(x, axis=(0, 2, 3), keepdims=True)[0]
+    return {"min": red(np.min), "max": red(np.max), "mean": red(np.mean), "std": red(np.std),
+            "count": np.array([len(idx)])}
+
+
+def _encode(item):
+    f, ep_idx, frame_idx, n = item
+    info, hf_features, stat_features, task_index, out = _CTX
+    z = np.load(f)
+    task = str(z["task"])
+    rows = {
+        "observation.images.image": [png(x) for x in z["image"]],
+        "observation.images.wrist_image": [png(x) for x in z["wrist"]],
+        "observation.state": z["state"].astype(np.float32).tolist(),
+        "action": z["action"].astype(np.float32).tolist(),
+        "timestamp": (np.arange(n) / FPS).astype(np.float32).tolist(),
+        "frame_index": list(range(n)),
+        "episode_index": [ep_idx] * n,
+        "index": list(range(frame_idx, frame_idx + n)),
+        "task_index": [task_index[task]] * n,
+    }
+    # same schema (incl. the HF features metadata) as the base dataset's own parquet files
+    table = pa.Table.from_pydict(rows, schema=hf_features)
+    path = out / info["data_path"].format(episode_chunk=ep_idx // info["chunks_size"], episode_index=ep_idx)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    pq.write_table(table, str(path))
+    stats = compute_episode_stats({"observation.state": z["state"].astype(np.float32),
+                                   "action": z["action"].astype(np.float32)},
+                                  {k: stat_features[k] for k in ("observation.state", "action")})
+    for key, arr in (("observation.images.image", z["image"]), ("observation.images.wrist_image", z["wrist"])):
+        stats[key] = image_stats(arr)
+    stats = {k: {s: np.asarray(v).tolist() for s, v in d.items()} for k, d in stats.items()}
+    return stats, {"task": task, "scene": str(z["scene"]), "object": str(z["object"]), "source": str(z["source"])}
+
+
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("--base", required=True)
     p.add_argument("--demos", nargs="+", required=True)
     p.add_argument("--out", required=True)
+    p.add_argument("--workers", type=int, default=12)
     p.add_argument("--max-per-pair", type=int, default=0, help="cap episodes per (scene, object, source); 0 = no cap")
     args = p.parse_args()
     base, out = pathlib.Path(args.base), pathlib.Path(args.out)
@@ -57,7 +101,7 @@ def main():
         dst.symlink_to(f.resolve())
     task_index = {t["task"]: t["task_index"] for t in tasks}
     features = info["features"]
-    hf_features = get_hf_features_from_features(features)
+    hf_features = pq.read_schema(next((base / "data").rglob("*.parquet")))  # base parquet schema
     stat_features = {k: v for k, v in features.items() if k not in ("timestamp", "frame_index", "episode_index", "index", "task_index")}
 
     files = sorted(f for d in args.demos for f in pathlib.Path(d).glob("*.npz"))
@@ -67,45 +111,27 @@ def main():
             z = np.load(f)
             groups.setdefault((str(z["scene"]), str(z["object"]), str(z["source"])), []).append(f)
         files = sorted(f for g in groups.values() for f in g[: args.max_per_pair])
-    ep_idx = info["total_episodes"]
-    frame_idx = info["total_frames"]
-    manifest = []
+    # assign episode / frame indices up front, then encode episodes in parallel
+    plan, ep_idx, frame_idx = [], info["total_episodes"], info["total_frames"]
     for f in files:
-        z = np.load(f)
-        task = str(z["task"])
+        n = int(np.load(f)["action"].shape[0])
+        plan.append((str(f), ep_idx, frame_idx, n))
+        ep_idx += 1
+        frame_idx += n
+    for f, _, _, _ in plan:  # task indices are assigned serially so they are deterministic
+        task = str(np.load(f)["task"])
         if task not in task_index:
             task_index[task] = len(task_index)
             tasks.append({"task_index": task_index[task], "task": task})
-        n = len(z["action"])
-        rows = {
-            "observation.images.image": [png(x) for x in z["image"]],
-            "observation.images.wrist_image": [png(x) for x in z["wrist"]],
-            "observation.state": z["state"].astype(np.float32).tolist(),
-            "action": z["action"].astype(np.float32).tolist(),
-            "timestamp": (np.arange(n) / FPS).astype(np.float32).tolist(),
-            "frame_index": list(range(n)),
-            "episode_index": [ep_idx] * n,
-            "index": list(range(frame_idx, frame_idx + n)),
-            "task_index": [task_index[task]] * n,
-        }
-        ds = datasets.Dataset.from_dict(rows, features=hf_features)
-        chunk = ep_idx // info["chunks_size"]
-        path = out / info["data_path"].format(episode_chunk=chunk, episode_index=ep_idx)
-        path.parent.mkdir(parents=True, exist_ok=True)
-        ds.to_parquet(str(path))
-        stats = compute_episode_stats({
-            "observation.images.image": z["image"], "observation.images.wrist_image": z["wrist"],
-            "observation.state": z["state"].astype(np.float32), "action": z["action"].astype(np.float32),
-        }, {k: stat_features[k] for k in ("observation.images.image", "observation.images.wrist_image",
-                                           "observation.state", "action")})
-        ep_stats.append({"episode_index": ep_idx, "stats": {k: {s: np.asarray(v).tolist() for s, v in d.items()}
-                                                              for k, d in stats.items()}})
-        episodes.append({"episode_index": ep_idx, "tasks": [task], "length": n})
-        manifest.append({"episode_index": ep_idx, "file": f.name, "task": task, "scene": str(z["scene"]),
-                         "object": str(z["object"]), "source": str(z["source"]), "length": n})
-        ep_idx += 1
-        frame_idx += n
-        print(f"{ep_idx - info['total_episodes']}/{len(files)} {f.name} ({n} frames)", flush=True)
+    global _CTX
+    _CTX = (info, hf_features, stat_features, task_index, out)
+    with multiprocessing.Pool(args.workers) as pool:
+        results = pool.map(_encode, plan, chunksize=4)
+    manifest = []
+    for (f, e, _, n), (stats, meta) in zip(plan, results):
+        ep_stats.append({"episode_index": e, "stats": stats})
+        episodes.append({"episode_index": e, "tasks": [meta["task"]], "length": n})
+        manifest.append({"episode_index": e, "file": pathlib.Path(f).name, **meta, "length": n})
 
     info.update(total_episodes=ep_idx, total_frames=frame_idx, total_tasks=len(tasks),
                 total_chunks=(ep_idx - 1) // info["chunks_size"] + 1, splits={"train": f"0:{ep_idx}"})

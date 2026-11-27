@@ -32,6 +32,19 @@ SCREEN = {  # 10 trials/task (trials 0-9) on libero_cf_object
 }
 
 
+# ---- Part 2: SmolVLA (original / fine-tuned control / fine-tuned on swapped-identity demos) ----------------------------
+SMOL_SCREEN = {
+    "none": "method=none",
+    "cag-mask-w2": "method=cag,neg=mask,w=2",
+    "cfg-mask-w2": "method=cfg,neg=mask,w=2",
+    **{f"cfg-train-w{w:g}": f"method=cfg,neg=train,w={w:g}" for w in (1.5, 2, 3)},
+    "cfg-absent-w2": "method=cfg,neg=absent,w=2",
+    "cfgpp-train-l1": "method=cfgpp,neg=train,w=1",
+    "early-train-w3-k4": "method=cfg,neg=train,w=3,sched=early,k=4",
+    "acfg-w3": "method=acfg,neg=cond,w=3",
+}
+
+
 def units(specs, suite, trials, tasks=None, capture="none", video=0, block=10):
     out = []
     for lo in range(trials[0], trials[1], block):
@@ -49,6 +62,10 @@ def phase_units(phase):
         u = units({**REPLICATION, **SCREEN}, "libero_cf_object", (0, 10), capture="success", video=1)
         u += units(REPLICATION, "libero_cf_object", (10, 50), capture="success")
         u += units(REPLICATION, "libero_cf_spatial", (0, 50))
+        return u
+    if phase == "p2-screen":
+        u = units(SMOL_SCREEN, "libero_cf_object", (0, 10), video=1)
+        u += units({"none": "method=none"}, "libero_object", (0, 50))
         return u
     raise KeyError(phase)
 
@@ -73,10 +90,14 @@ def main():
     p.add_argument("--boxes", nargs="+", default=["cfg-b:2", "cfg-d:2"])
     p.add_argument("--model", default="pi05")
     p.add_argument("--out", default="results/part1")
+    p.add_argument("--checkpoint", default=None)
+    p.add_argument("--tag", default="", help="suffix for job file names")
     args = p.parse_args()
     boxes = [(b.split(":")[0], int(b.split(":")[1])) for b in args.boxes]
     for box, job in split(phase_units(args.phase), boxes, args.model, args.out).items():
-        path = REPO / "jobs" / f"{args.phase}_{box}.json"
+        if args.checkpoint:
+            job["checkpoint"] = args.checkpoint
+        path = REPO / "jobs" / f"{args.phase}{args.tag}_{box}.json"
         path.parent.mkdir(exist_ok=True)
         path.write_text(json.dumps(job, indent=1))
         print(path.name, len(job["units"]), "units")
