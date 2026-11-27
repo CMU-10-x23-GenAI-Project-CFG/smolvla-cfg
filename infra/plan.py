@@ -56,7 +56,11 @@ def units(specs, suite, trials, tasks=None, capture="none", video=0, block=10):
     return out
 
 
-def phase_units(phase):
+def phase_units(phase, args=None):
+    if phase == "custom":
+        # --specs name=SPEC ... --suite S --trials LO HI [--tasks ...]; several blocks via repeated invocations + --tag
+        specs = dict(x.split("=", 1) for x in args.specs)
+        return units(specs, args.suite, tuple(args.trials), tasks=args.tasks, capture=args.capture)
     if phase == "p1-screen":
         # replication (50 trials) + screen (10 trials). Successful episodes are captured for the fitted schedule.
         u = units({**REPLICATION, **SCREEN}, "libero_cf_object", (0, 10), capture="success", video=1)
@@ -92,9 +96,14 @@ def main():
     p.add_argument("--out", default="results/part1")
     p.add_argument("--checkpoint", default=None)
     p.add_argument("--tag", default="", help="suffix for job file names")
+    p.add_argument("--specs", nargs="*", default=[], help="custom: name=SPEC")
+    p.add_argument("--suite", default="libero_cf_object")
+    p.add_argument("--trials", type=int, nargs=2, default=[0, 10])
+    p.add_argument("--tasks", type=int, nargs="*", default=None)
+    p.add_argument("--capture", default="none")
     args = p.parse_args()
     boxes = [(b.split(":")[0], int(b.split(":")[1])) for b in args.boxes]
-    for box, job in split(phase_units(args.phase), boxes, args.model, args.out).items():
+    for box, job in split(phase_units(args.phase, args), boxes, args.model, args.out).items():
         if args.checkpoint:
             job["checkpoint"] = args.checkpoint
         path = REPO / "jobs" / f"{args.phase}{args.tag}_{box}.json"

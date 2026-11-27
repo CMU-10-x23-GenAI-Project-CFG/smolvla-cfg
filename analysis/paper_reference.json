@@ -1,0 +1,10 @@
+{
+ "source": "Fang et al., arXiv:2602.17659 v3, Table 3 (pi0.5 rows); 50 trials/task; CAG training-free (TF) omega=1.5",
+ "metrics": "Grounding = gripper contacts the object (touch); Success = condition met. F = faithful (instructed), B = biased (training task / distractor)",
+ "pi05": {
+  "libero_cf_spatial": {"none": {"grounding_F": 39.3, "grounding_B": 61.3, "success_F": 24.4, "success_B": 56.9},
+                        "cag-mask-w1.5": {"grounding_F": 52.0, "grounding_B": 45.3, "success_F": 27.3, "success_B": 33.3}},
+  "libero_cf_object": {"none": {"grounding_F": 11.4, "grounding_B": 68.8, "success_F": 5.8, "success_B": 66.8},
+                       "cag-mask-w1.5": {"grounding_F": 24.6, "grounding_B": 65.2, "success_F": 9.2, "success_B": 41.4}}
+ }
+}
