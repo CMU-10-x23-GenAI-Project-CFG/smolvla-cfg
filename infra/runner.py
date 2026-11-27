@@ -100,7 +100,7 @@ def run_unit(job, specs, k, u, logdir):
            "--tasks", *map(str, u["tasks"]), "--trial-start", str(u["trials"][0]), "--trial-end", str(u["trials"][1]),
            "--resize-size", str(resize), "--out", str(out), "--tag", u["name"],
            "--capture", u.get("capture", "none"), "--video", str(u.get("video", 0))]
-    for attempt in range(3):
+    for attempt in range(5):
         with open(logdir / "{}_{}_t{}_{}.log".format(u["name"], u["suite"], u["tasks"][0], u["trials"][0]), "a") as log:
             rc = subprocess.call(cmd, cwd=REPO, env=env, stdout=log, stderr=subprocess.STDOUT)
         if unit_done(job["out"], u):

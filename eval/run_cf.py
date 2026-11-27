@@ -180,7 +180,7 @@ def run(args):
             infer_ms, roundtrip_ms = [], []
             chunk_idx = 0
             replay, capture_obs, capture_actions = [], [], []
-            error = None
+            error = None  # kept in the record schema; episodes with errors are never written
             done = False
             t = 0
             while t < max_steps + args.num_steps_wait:
@@ -242,10 +242,12 @@ def run(args):
                     if done:
                         break
                     t += 1
-                except Exception as e:  # noqa: BLE001
-                    error = repr(e)
-                    logging.exception("episode error")
-                    break
+                except Exception:  # noqa: BLE001
+                    # Never record an infrastructure failure as a failed episode: exit without writing this trial;
+                    # the runner retries and the evaluator resumes from the first unwritten trial.
+                    logging.exception("episode error; aborting without recording trial %d", trial)
+                    env.close()
+                    sys.exit(3)
 
             placed = env.evaluate_conditions(eval_conditions)
             placed = {o: bool(placed.get(c, False)) for o, c in zip(objects, eval_conditions)}

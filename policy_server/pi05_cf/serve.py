@@ -17,12 +17,11 @@ import time
 import jax
 import jax.numpy as jnp
 import numpy as np
-import websockets.asyncio.server as ws_server
 from openpi.models import model as _model
 from openpi.policies import policy_config
 from openpi.training import config as _config
-from openpi_client import msgpack_numpy
 
+import common_serve
 from cfgvla import spec as _spec
 from cfgvla import tasks as _tasks
 from pi05_cf.guided import guided_sample, jit_bound, static_part
@@ -73,28 +72,6 @@ class Pi05:
         return {"actions": out["actions"], "infer_ms": (time.monotonic() - start) * 1000.0}
 
 
-async def serve(policy, jobs):
-    def handler_for(spec):
-        async def handler(websocket):
-            packer = msgpack_numpy.Packer()
-            await websocket.send(packer.pack({"spec": spec.name()}))
-            async for message in websocket:
-                try:
-                    result = policy.infer(msgpack_numpy.unpackb(message), spec)
-                except Exception as e:  # report instead of silently killing the episode
-                    logging.exception("inference failed")
-                    result = {"error": repr(e)}
-                await websocket.send(packer.pack(result))
-
-        return handler
-
-    servers = []
-    for port, spec in jobs:
-        servers.append(await ws_server.serve(handler_for(spec), "0.0.0.0", port, compression=None, max_size=None))
-        logging.info("port %d -> %s", port, spec.name())
-    await asyncio.gather(*(s.serve_forever() for s in servers))
-
-
 def parse_jobs(items):
     jobs = []
     for item in items:
@@ -109,7 +86,7 @@ def main():
     parser.add_argument("--jobs", nargs="+", required=True, help="PORT@SPEC")
     parser.add_argument("--checkpoint", default="gs://openpi-assets/checkpoints/pi05_libero")
     args = parser.parse_args()
-    asyncio.run(serve(Pi05(args.checkpoint), parse_jobs(args.jobs)))
+    asyncio.run(common_serve.serve(Pi05(args.checkpoint), parse_jobs(args.jobs), 224))
 
 
 if __name__ == "__main__":

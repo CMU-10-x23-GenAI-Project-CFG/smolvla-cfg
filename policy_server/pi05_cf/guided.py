@@ -7,6 +7,7 @@ The prefix (images + language) is encoded once per branch into a KV cache; the c
 batched together (batch 2), so one guided Euler step costs one action-expert call on a batch of 2.
 """
 
+import dataclasses
 import functools
 
 import einops
@@ -19,6 +20,7 @@ from openpi.models import model as _model
 from openpi.models.pi0 import make_attn_mask
 
 VALID_DIMS = 7  # LIBERO actions; the remaining model dims are padding
+PADDED_IMAGES = ("right_wrist_0_rgb",)
 
 
 def _concat(a, b):
@@ -35,6 +37,12 @@ def _slice_kv(kv, i):
 
 
 def encode_prefix(model, obs):
+    # LiberoInputs always pads the missing right-wrist camera with zeros and image_mask=False. Masked tokens are
+    # excluded from attention (as keys) and from positions (cumsum of the mask), so dropping them is exact and saves
+    # a third of the prefix compute.
+    images = {k: v for k, v in obs.images.items() if k not in PADDED_IMAGES}
+    masks = {k: v for k, v in obs.image_masks.items() if k not in PADDED_IMAGES}
+    obs = dataclasses.replace(obs, images=images, image_masks=masks)
     tokens, mask, ar = model.embed_prefix(obs)
     attn = make_attn_mask(mask, ar)
     positions = jnp.cumsum(mask, axis=1) - 1

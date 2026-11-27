@@ -70,7 +70,7 @@ def split(all_units, boxes, model, out):
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("phase")
-    p.add_argument("--boxes", nargs="+", default=["cfg-a:2", "cfg-b:4", "cfg-c:2"])
+    p.add_argument("--boxes", nargs="+", default=["cfg-b:2", "cfg-d:2"])
     p.add_argument("--model", default="pi05")
     p.add_argument("--out", default="results/part1")
     args = p.parse_args()
