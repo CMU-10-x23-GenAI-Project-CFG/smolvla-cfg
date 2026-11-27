@@ -1,0 +1,2948 @@
+{
+ "model": "pi05",
+ "servers": 2,
+ "workers": 7,
+ "out": "results/part1",
+ "units": [
+  {
+   "name": "cfg-train-w2",
+   "spec": "method=cfg,neg=train,w=2",
+   "suite": "libero_cf_object",
+   "tasks": [
+    0
+   ],
+   "trials": [
+    10,
+    20
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "cfg-absent-w3",
+   "spec": "method=cfg,neg=absent,w=3",
+   "suite": "libero_cf_object",
+   "tasks": [
+    0
+   ],
+   "trials": [
+    10,
+    20
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "cfgpp-train-l1",
+   "spec": "method=cfgpp,neg=train,w=1",
+   "suite": "libero_cf_object",
+   "tasks": [
+    1
+   ],
+   "trials": [
+    10,
+    20
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "cfg-mask-w2",
+   "spec": "method=cfg,neg=mask,w=2",
+   "suite": "libero_cf_object",
+   "tasks": [
+    1
+   ],
+   "trials": [
+    10,
+    20
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "rcfgpp-train-w2",
+   "spec": "method=rcfgpp,neg=train,w=2",
+   "suite": "libero_cf_object",
+   "tasks": [
+    1
+   ],
+   "trials": [
+    10,
+    20
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "cfg-train-w2",
+   "spec": "method=cfg,neg=train,w=2",
+   "suite": "libero_cf_object",
+   "tasks": [
+    2
+   ],
+   "trials": [
+    10,
+    20
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "cfg-absent-w3",
+   "spec": "method=cfg,neg=absent,w=3",
+   "suite": "libero_cf_object",
+   "tasks": [
+    2
+   ],
+   "trials": [
+    10,
+    20
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "cfgpp-train-l1",
+   "spec": "method=cfgpp,neg=train,w=1",
+   "suite": "libero_cf_object",
+   "tasks": [
+    3
+   ],
+   "trials": [
+    10,
+    20
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "cfg-mask-w2",
+   "spec": "method=cfg,neg=mask,w=2",
+   "suite": "libero_cf_object",
+   "tasks": [
+    3
+   ],
+   "trials": [
+    10,
+    20
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "rcfgpp-train-w2",
+   "spec": "method=rcfgpp,neg=train,w=2",
+   "suite": "libero_cf_object",
+   "tasks": [
+    3
+   ],
+   "trials": [
+    10,
+    20
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "cfg-train-w2",
+   "spec": "method=cfg,neg=train,w=2",
+   "suite": "libero_cf_object",
+   "tasks": [
+    4
+   ],
+   "trials": [
+    10,
+    20
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "cfg-absent-w3",
+   "spec": "method=cfg,neg=absent,w=3",
+   "suite": "libero_cf_object",
+   "tasks": [
+    4
+   ],
+   "trials": [
+    10,
+    20
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "cfgpp-train-l1",
+   "spec": "method=cfgpp,neg=train,w=1",
+   "suite": "libero_cf_object",
+   "tasks": [
+    5
+   ],
+   "trials": [
+    10,
+    20
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "cfg-mask-w2",
+   "spec": "method=cfg,neg=mask,w=2",
+   "suite": "libero_cf_object",
+   "tasks": [
+    5
+   ],
+   "trials": [
+    10,
+    20
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "rcfgpp-train-w2",
+   "spec": "method=rcfgpp,neg=train,w=2",
+   "suite": "libero_cf_object",
+   "tasks": [
+    5
+   ],
+   "trials": [
+    10,
+    20
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "cfg-train-w2",
+   "spec": "method=cfg,neg=train,w=2",
+   "suite": "libero_cf_object",
+   "tasks": [
+    6
+   ],
+   "trials": [
+    10,
+    20
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "cfg-absent-w3",
+   "spec": "method=cfg,neg=absent,w=3",
+   "suite": "libero_cf_object",
+   "tasks": [
+    6
+   ],
+   "trials": [
+    10,
+    20
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "cfgpp-train-l1",
+   "spec": "method=cfgpp,neg=train,w=1",
+   "suite": "libero_cf_object",
+   "tasks": [
+    7
+   ],
+   "trials": [
+    10,
+    20
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "cfg-mask-w2",
+   "spec": "method=cfg,neg=mask,w=2",
+   "suite": "libero_cf_object",
+   "tasks": [
+    7
+   ],
+   "trials": [
+    10,
+    20
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "rcfgpp-train-w2",
+   "spec": "method=rcfgpp,neg=train,w=2",
+   "suite": "libero_cf_object",
+   "tasks": [
+    7
+   ],
+   "trials": [
+    10,
+    20
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "cfg-train-w2",
+   "spec": "method=cfg,neg=train,w=2",
+   "suite": "libero_cf_object",
+   "tasks": [
+    8
+   ],
+   "trials": [
+    10,
+    20
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "cfg-absent-w3",
+   "spec": "method=cfg,neg=absent,w=3",
+   "suite": "libero_cf_object",
+   "tasks": [
+    8
+   ],
+   "trials": [
+    10,
+    20
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "cfgpp-train-l1",
+   "spec": "method=cfgpp,neg=train,w=1",
+   "suite": "libero_cf_object",
+   "tasks": [
+    9
+   ],
+   "trials": [
+    10,
+    20
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "cfg-mask-w2",
+   "spec": "method=cfg,neg=mask,w=2",
+   "suite": "libero_cf_object",
+   "tasks": [
+    9
+   ],
+   "trials": [
+    10,
+    20
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "rcfgpp-train-w2",
+   "spec": "method=rcfgpp,neg=train,w=2",
+   "suite": "libero_cf_object",
+   "tasks": [
+    9
+   ],
+   "trials": [
+    10,
+    20
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "cfg-train-w2",
+   "spec": "method=cfg,neg=train,w=2",
+   "suite": "libero_cf_object",
+   "tasks": [
+    0
+   ],
+   "trials": [
+    20,
+    30
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "cfg-absent-w3",
+   "spec": "method=cfg,neg=absent,w=3",
+   "suite": "libero_cf_object",
+   "tasks": [
+    0
+   ],
+   "trials": [
+    20,
+    30
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "cfgpp-train-l1",
+   "spec": "method=cfgpp,neg=train,w=1",
+   "suite": "libero_cf_object",
+   "tasks": [
+    1
+   ],
+   "trials": [
+    20,
+    30
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "cfg-mask-w2",
+   "spec": "method=cfg,neg=mask,w=2",
+   "suite": "libero_cf_object",
+   "tasks": [
+    1
+   ],
+   "trials": [
+    20,
+    30
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "rcfgpp-train-w2",
+   "spec": "method=rcfgpp,neg=train,w=2",
+   "suite": "libero_cf_object",
+   "tasks": [
+    1
+   ],
+   "trials": [
+    20,
+    30
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "cfg-train-w2",
+   "spec": "method=cfg,neg=train,w=2",
+   "suite": "libero_cf_object",
+   "tasks": [
+    2
+   ],
+   "trials": [
+    20,
+    30
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "cfg-absent-w3",
+   "spec": "method=cfg,neg=absent,w=3",
+   "suite": "libero_cf_object",
+   "tasks": [
+    2
+   ],
+   "trials": [
+    20,
+    30
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "cfgpp-train-l1",
+   "spec": "method=cfgpp,neg=train,w=1",
+   "suite": "libero_cf_object",
+   "tasks": [
+    3
+   ],
+   "trials": [
+    20,
+    30
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "cfg-mask-w2",
+   "spec": "method=cfg,neg=mask,w=2",
+   "suite": "libero_cf_object",
+   "tasks": [
+    3
+   ],
+   "trials": [
+    20,
+    30
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "rcfgpp-train-w2",
+   "spec": "method=rcfgpp,neg=train,w=2",
+   "suite": "libero_cf_object",
+   "tasks": [
+    3
+   ],
+   "trials": [
+    20,
+    30
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "cfg-train-w2",
+   "spec": "method=cfg,neg=train,w=2",
+   "suite": "libero_cf_object",
+   "tasks": [
+    4
+   ],
+   "trials": [
+    20,
+    30
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "cfg-absent-w3",
+   "spec": "method=cfg,neg=absent,w=3",
+   "suite": "libero_cf_object",
+   "tasks": [
+    4
+   ],
+   "trials": [
+    20,
+    30
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "cfgpp-train-l1",
+   "spec": "method=cfgpp,neg=train,w=1",
+   "suite": "libero_cf_object",
+   "tasks": [
+    5
+   ],
+   "trials": [
+    20,
+    30
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "cfg-mask-w2",
+   "spec": "method=cfg,neg=mask,w=2",
+   "suite": "libero_cf_object",
+   "tasks": [
+    5
+   ],
+   "trials": [
+    20,
+    30
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "rcfgpp-train-w2",
+   "spec": "method=rcfgpp,neg=train,w=2",
+   "suite": "libero_cf_object",
+   "tasks": [
+    5
+   ],
+   "trials": [
+    20,
+    30
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "cfg-train-w2",
+   "spec": "method=cfg,neg=train,w=2",
+   "suite": "libero_cf_object",
+   "tasks": [
+    6
+   ],
+   "trials": [
+    20,
+    30
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "cfg-absent-w3",
+   "spec": "method=cfg,neg=absent,w=3",
+   "suite": "libero_cf_object",
+   "tasks": [
+    6
+   ],
+   "trials": [
+    20,
+    30
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "cfgpp-train-l1",
+   "spec": "method=cfgpp,neg=train,w=1",
+   "suite": "libero_cf_object",
+   "tasks": [
+    7
+   ],
+   "trials": [
+    20,
+    30
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "cfg-mask-w2",
+   "spec": "method=cfg,neg=mask,w=2",
+   "suite": "libero_cf_object",
+   "tasks": [
+    7
+   ],
+   "trials": [
+    20,
+    30
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "rcfgpp-train-w2",
+   "spec": "method=rcfgpp,neg=train,w=2",
+   "suite": "libero_cf_object",
+   "tasks": [
+    7
+   ],
+   "trials": [
+    20,
+    30
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "cfg-train-w2",
+   "spec": "method=cfg,neg=train,w=2",
+   "suite": "libero_cf_object",
+   "tasks": [
+    8
+   ],
+   "trials": [
+    20,
+    30
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "cfg-absent-w3",
+   "spec": "method=cfg,neg=absent,w=3",
+   "suite": "libero_cf_object",
+   "tasks": [
+    8
+   ],
+   "trials": [
+    20,
+    30
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "cfgpp-train-l1",
+   "spec": "method=cfgpp,neg=train,w=1",
+   "suite": "libero_cf_object",
+   "tasks": [
+    9
+   ],
+   "trials": [
+    20,
+    30
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "cfg-mask-w2",
+   "spec": "method=cfg,neg=mask,w=2",
+   "suite": "libero_cf_object",
+   "tasks": [
+    9
+   ],
+   "trials": [
+    20,
+    30
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "rcfgpp-train-w2",
+   "spec": "method=rcfgpp,neg=train,w=2",
+   "suite": "libero_cf_object",
+   "tasks": [
+    9
+   ],
+   "trials": [
+    20,
+    30
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "cfg-train-w2",
+   "spec": "method=cfg,neg=train,w=2",
+   "suite": "libero_cf_object",
+   "tasks": [
+    0
+   ],
+   "trials": [
+    30,
+    40
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "cfg-absent-w3",
+   "spec": "method=cfg,neg=absent,w=3",
+   "suite": "libero_cf_object",
+   "tasks": [
+    0
+   ],
+   "trials": [
+    30,
+    40
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "cfgpp-train-l1",
+   "spec": "method=cfgpp,neg=train,w=1",
+   "suite": "libero_cf_object",
+   "tasks": [
+    1
+   ],
+   "trials": [
+    30,
+    40
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "cfg-mask-w2",
+   "spec": "method=cfg,neg=mask,w=2",
+   "suite": "libero_cf_object",
+   "tasks": [
+    1
+   ],
+   "trials": [
+    30,
+    40
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "rcfgpp-train-w2",
+   "spec": "method=rcfgpp,neg=train,w=2",
+   "suite": "libero_cf_object",
+   "tasks": [
+    1
+   ],
+   "trials": [
+    30,
+    40
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "cfg-train-w2",
+   "spec": "method=cfg,neg=train,w=2",
+   "suite": "libero_cf_object",
+   "tasks": [
+    2
+   ],
+   "trials": [
+    30,
+    40
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "cfg-absent-w3",
+   "spec": "method=cfg,neg=absent,w=3",
+   "suite": "libero_cf_object",
+   "tasks": [
+    2
+   ],
+   "trials": [
+    30,
+    40
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "cfgpp-train-l1",
+   "spec": "method=cfgpp,neg=train,w=1",
+   "suite": "libero_cf_object",
+   "tasks": [
+    3
+   ],
+   "trials": [
+    30,
+    40
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "cfg-mask-w2",
+   "spec": "method=cfg,neg=mask,w=2",
+   "suite": "libero_cf_object",
+   "tasks": [
+    3
+   ],
+   "trials": [
+    30,
+    40
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "rcfgpp-train-w2",
+   "spec": "method=rcfgpp,neg=train,w=2",
+   "suite": "libero_cf_object",
+   "tasks": [
+    3
+   ],
+   "trials": [
+    30,
+    40
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "cfg-train-w2",
+   "spec": "method=cfg,neg=train,w=2",
+   "suite": "libero_cf_object",
+   "tasks": [
+    4
+   ],
+   "trials": [
+    30,
+    40
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "cfg-absent-w3",
+   "spec": "method=cfg,neg=absent,w=3",
+   "suite": "libero_cf_object",
+   "tasks": [
+    4
+   ],
+   "trials": [
+    30,
+    40
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "cfgpp-train-l1",
+   "spec": "method=cfgpp,neg=train,w=1",
+   "suite": "libero_cf_object",
+   "tasks": [
+    5
+   ],
+   "trials": [
+    30,
+    40
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "cfg-mask-w2",
+   "spec": "method=cfg,neg=mask,w=2",
+   "suite": "libero_cf_object",
+   "tasks": [
+    5
+   ],
+   "trials": [
+    30,
+    40
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "rcfgpp-train-w2",
+   "spec": "method=rcfgpp,neg=train,w=2",
+   "suite": "libero_cf_object",
+   "tasks": [
+    5
+   ],
+   "trials": [
+    30,
+    40
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "cfg-train-w2",
+   "spec": "method=cfg,neg=train,w=2",
+   "suite": "libero_cf_object",
+   "tasks": [
+    6
+   ],
+   "trials": [
+    30,
+    40
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "cfg-absent-w3",
+   "spec": "method=cfg,neg=absent,w=3",
+   "suite": "libero_cf_object",
+   "tasks": [
+    6
+   ],
+   "trials": [
+    30,
+    40
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "cfgpp-train-l1",
+   "spec": "method=cfgpp,neg=train,w=1",
+   "suite": "libero_cf_object",
+   "tasks": [
+    7
+   ],
+   "trials": [
+    30,
+    40
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "cfg-mask-w2",
+   "spec": "method=cfg,neg=mask,w=2",
+   "suite": "libero_cf_object",
+   "tasks": [
+    7
+   ],
+   "trials": [
+    30,
+    40
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "rcfgpp-train-w2",
+   "spec": "method=rcfgpp,neg=train,w=2",
+   "suite": "libero_cf_object",
+   "tasks": [
+    7
+   ],
+   "trials": [
+    30,
+    40
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "cfg-train-w2",
+   "spec": "method=cfg,neg=train,w=2",
+   "suite": "libero_cf_object",
+   "tasks": [
+    8
+   ],
+   "trials": [
+    30,
+    40
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "cfg-absent-w3",
+   "spec": "method=cfg,neg=absent,w=3",
+   "suite": "libero_cf_object",
+   "tasks": [
+    8
+   ],
+   "trials": [
+    30,
+    40
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "cfgpp-train-l1",
+   "spec": "method=cfgpp,neg=train,w=1",
+   "suite": "libero_cf_object",
+   "tasks": [
+    9
+   ],
+   "trials": [
+    30,
+    40
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "cfg-mask-w2",
+   "spec": "method=cfg,neg=mask,w=2",
+   "suite": "libero_cf_object",
+   "tasks": [
+    9
+   ],
+   "trials": [
+    30,
+    40
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "rcfgpp-train-w2",
+   "spec": "method=rcfgpp,neg=train,w=2",
+   "suite": "libero_cf_object",
+   "tasks": [
+    9
+   ],
+   "trials": [
+    30,
+    40
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "cfg-train-w2",
+   "spec": "method=cfg,neg=train,w=2",
+   "suite": "libero_cf_object",
+   "tasks": [
+    0
+   ],
+   "trials": [
+    40,
+    50
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "cfg-absent-w3",
+   "spec": "method=cfg,neg=absent,w=3",
+   "suite": "libero_cf_object",
+   "tasks": [
+    0
+   ],
+   "trials": [
+    40,
+    50
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "cfgpp-train-l1",
+   "spec": "method=cfgpp,neg=train,w=1",
+   "suite": "libero_cf_object",
+   "tasks": [
+    1
+   ],
+   "trials": [
+    40,
+    50
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "cfg-mask-w2",
+   "spec": "method=cfg,neg=mask,w=2",
+   "suite": "libero_cf_object",
+   "tasks": [
+    1
+   ],
+   "trials": [
+    40,
+    50
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "rcfgpp-train-w2",
+   "spec": "method=rcfgpp,neg=train,w=2",
+   "suite": "libero_cf_object",
+   "tasks": [
+    1
+   ],
+   "trials": [
+    40,
+    50
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "cfg-train-w2",
+   "spec": "method=cfg,neg=train,w=2",
+   "suite": "libero_cf_object",
+   "tasks": [
+    2
+   ],
+   "trials": [
+    40,
+    50
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "cfg-absent-w3",
+   "spec": "method=cfg,neg=absent,w=3",
+   "suite": "libero_cf_object",
+   "tasks": [
+    2
+   ],
+   "trials": [
+    40,
+    50
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "cfgpp-train-l1",
+   "spec": "method=cfgpp,neg=train,w=1",
+   "suite": "libero_cf_object",
+   "tasks": [
+    3
+   ],
+   "trials": [
+    40,
+    50
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "cfg-mask-w2",
+   "spec": "method=cfg,neg=mask,w=2",
+   "suite": "libero_cf_object",
+   "tasks": [
+    3
+   ],
+   "trials": [
+    40,
+    50
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "rcfgpp-train-w2",
+   "spec": "method=rcfgpp,neg=train,w=2",
+   "suite": "libero_cf_object",
+   "tasks": [
+    3
+   ],
+   "trials": [
+    40,
+    50
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "cfg-train-w2",
+   "spec": "method=cfg,neg=train,w=2",
+   "suite": "libero_cf_object",
+   "tasks": [
+    4
+   ],
+   "trials": [
+    40,
+    50
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "cfg-absent-w3",
+   "spec": "method=cfg,neg=absent,w=3",
+   "suite": "libero_cf_object",
+   "tasks": [
+    4
+   ],
+   "trials": [
+    40,
+    50
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "cfgpp-train-l1",
+   "spec": "method=cfgpp,neg=train,w=1",
+   "suite": "libero_cf_object",
+   "tasks": [
+    5
+   ],
+   "trials": [
+    40,
+    50
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "cfg-mask-w2",
+   "spec": "method=cfg,neg=mask,w=2",
+   "suite": "libero_cf_object",
+   "tasks": [
+    5
+   ],
+   "trials": [
+    40,
+    50
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "rcfgpp-train-w2",
+   "spec": "method=rcfgpp,neg=train,w=2",
+   "suite": "libero_cf_object",
+   "tasks": [
+    5
+   ],
+   "trials": [
+    40,
+    50
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "cfg-train-w2",
+   "spec": "method=cfg,neg=train,w=2",
+   "suite": "libero_cf_object",
+   "tasks": [
+    6
+   ],
+   "trials": [
+    40,
+    50
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "cfg-absent-w3",
+   "spec": "method=cfg,neg=absent,w=3",
+   "suite": "libero_cf_object",
+   "tasks": [
+    6
+   ],
+   "trials": [
+    40,
+    50
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "cfgpp-train-l1",
+   "spec": "method=cfgpp,neg=train,w=1",
+   "suite": "libero_cf_object",
+   "tasks": [
+    7
+   ],
+   "trials": [
+    40,
+    50
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "cfg-mask-w2",
+   "spec": "method=cfg,neg=mask,w=2",
+   "suite": "libero_cf_object",
+   "tasks": [
+    7
+   ],
+   "trials": [
+    40,
+    50
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "rcfgpp-train-w2",
+   "spec": "method=rcfgpp,neg=train,w=2",
+   "suite": "libero_cf_object",
+   "tasks": [
+    7
+   ],
+   "trials": [
+    40,
+    50
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "cfg-train-w2",
+   "spec": "method=cfg,neg=train,w=2",
+   "suite": "libero_cf_object",
+   "tasks": [
+    8
+   ],
+   "trials": [
+    40,
+    50
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "cfg-absent-w3",
+   "spec": "method=cfg,neg=absent,w=3",
+   "suite": "libero_cf_object",
+   "tasks": [
+    8
+   ],
+   "trials": [
+    40,
+    50
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "cfgpp-train-l1",
+   "spec": "method=cfgpp,neg=train,w=1",
+   "suite": "libero_cf_object",
+   "tasks": [
+    9
+   ],
+   "trials": [
+    40,
+    50
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "cfg-mask-w2",
+   "spec": "method=cfg,neg=mask,w=2",
+   "suite": "libero_cf_object",
+   "tasks": [
+    9
+   ],
+   "trials": [
+    40,
+    50
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "rcfgpp-train-w2",
+   "spec": "method=rcfgpp,neg=train,w=2",
+   "suite": "libero_cf_object",
+   "tasks": [
+    9
+   ],
+   "trials": [
+    40,
+    50
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "cfgpp-train-l1",
+   "spec": "method=cfgpp,neg=train,w=1",
+   "suite": "libero_cf_spatial",
+   "tasks": [
+    0
+   ],
+   "trials": [
+    0,
+    10
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "cfg-generic-w3",
+   "spec": "method=cfg,neg=generic,w=3",
+   "suite": "libero_cf_spatial",
+   "tasks": [
+    0
+   ],
+   "trials": [
+    0,
+    10
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "cfgpp-train-l1",
+   "spec": "method=cfgpp,neg=train,w=1",
+   "suite": "libero_cf_spatial",
+   "tasks": [
+    1
+   ],
+   "trials": [
+    0,
+    10
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "cfg-generic-w3",
+   "spec": "method=cfg,neg=generic,w=3",
+   "suite": "libero_cf_spatial",
+   "tasks": [
+    1
+   ],
+   "trials": [
+    0,
+    10
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "cfgpp-train-l1",
+   "spec": "method=cfgpp,neg=train,w=1",
+   "suite": "libero_cf_spatial",
+   "tasks": [
+    2
+   ],
+   "trials": [
+    0,
+    10
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "cfg-generic-w3",
+   "spec": "method=cfg,neg=generic,w=3",
+   "suite": "libero_cf_spatial",
+   "tasks": [
+    2
+   ],
+   "trials": [
+    0,
+    10
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "cfgpp-train-l1",
+   "spec": "method=cfgpp,neg=train,w=1",
+   "suite": "libero_cf_spatial",
+   "tasks": [
+    3
+   ],
+   "trials": [
+    0,
+    10
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "cfg-generic-w3",
+   "spec": "method=cfg,neg=generic,w=3",
+   "suite": "libero_cf_spatial",
+   "tasks": [
+    3
+   ],
+   "trials": [
+    0,
+    10
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "cfgpp-train-l1",
+   "spec": "method=cfgpp,neg=train,w=1",
+   "suite": "libero_cf_spatial",
+   "tasks": [
+    4
+   ],
+   "trials": [
+    0,
+    10
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "cfg-generic-w3",
+   "spec": "method=cfg,neg=generic,w=3",
+   "suite": "libero_cf_spatial",
+   "tasks": [
+    4
+   ],
+   "trials": [
+    0,
+    10
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "cfgpp-train-l1",
+   "spec": "method=cfgpp,neg=train,w=1",
+   "suite": "libero_cf_spatial",
+   "tasks": [
+    5
+   ],
+   "trials": [
+    0,
+    10
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "cfg-generic-w3",
+   "spec": "method=cfg,neg=generic,w=3",
+   "suite": "libero_cf_spatial",
+   "tasks": [
+    5
+   ],
+   "trials": [
+    0,
+    10
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "cfgpp-train-l1",
+   "spec": "method=cfgpp,neg=train,w=1",
+   "suite": "libero_cf_spatial",
+   "tasks": [
+    6
+   ],
+   "trials": [
+    0,
+    10
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "cfg-generic-w3",
+   "spec": "method=cfg,neg=generic,w=3",
+   "suite": "libero_cf_spatial",
+   "tasks": [
+    6
+   ],
+   "trials": [
+    0,
+    10
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "cfgpp-train-l1",
+   "spec": "method=cfgpp,neg=train,w=1",
+   "suite": "libero_cf_spatial",
+   "tasks": [
+    7
+   ],
+   "trials": [
+    0,
+    10
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "cfg-generic-w3",
+   "spec": "method=cfg,neg=generic,w=3",
+   "suite": "libero_cf_spatial",
+   "tasks": [
+    7
+   ],
+   "trials": [
+    0,
+    10
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "cfgpp-train-l1",
+   "spec": "method=cfgpp,neg=train,w=1",
+   "suite": "libero_cf_spatial",
+   "tasks": [
+    8
+   ],
+   "trials": [
+    0,
+    10
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "cfg-generic-w3",
+   "spec": "method=cfg,neg=generic,w=3",
+   "suite": "libero_cf_spatial",
+   "tasks": [
+    8
+   ],
+   "trials": [
+    0,
+    10
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "cfgpp-train-l1",
+   "spec": "method=cfgpp,neg=train,w=1",
+   "suite": "libero_cf_spatial",
+   "tasks": [
+    9
+   ],
+   "trials": [
+    0,
+    10
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "cfg-generic-w3",
+   "spec": "method=cfg,neg=generic,w=3",
+   "suite": "libero_cf_spatial",
+   "tasks": [
+    9
+   ],
+   "trials": [
+    0,
+    10
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "cfgpp-train-l1",
+   "spec": "method=cfgpp,neg=train,w=1",
+   "suite": "libero_cf_spatial",
+   "tasks": [
+    10
+   ],
+   "trials": [
+    0,
+    10
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "cfg-generic-w3",
+   "spec": "method=cfg,neg=generic,w=3",
+   "suite": "libero_cf_spatial",
+   "tasks": [
+    10
+   ],
+   "trials": [
+    0,
+    10
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "cfgpp-train-l1",
+   "spec": "method=cfgpp,neg=train,w=1",
+   "suite": "libero_cf_spatial",
+   "tasks": [
+    11
+   ],
+   "trials": [
+    0,
+    10
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "cfg-generic-w3",
+   "spec": "method=cfg,neg=generic,w=3",
+   "suite": "libero_cf_spatial",
+   "tasks": [
+    11
+   ],
+   "trials": [
+    0,
+    10
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "cfgpp-train-l1",
+   "spec": "method=cfgpp,neg=train,w=1",
+   "suite": "libero_cf_spatial",
+   "tasks": [
+    12
+   ],
+   "trials": [
+    0,
+    10
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "cfg-generic-w3",
+   "spec": "method=cfg,neg=generic,w=3",
+   "suite": "libero_cf_spatial",
+   "tasks": [
+    12
+   ],
+   "trials": [
+    0,
+    10
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "cfgpp-train-l1",
+   "spec": "method=cfgpp,neg=train,w=1",
+   "suite": "libero_cf_spatial",
+   "tasks": [
+    13
+   ],
+   "trials": [
+    0,
+    10
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "cfg-generic-w3",
+   "spec": "method=cfg,neg=generic,w=3",
+   "suite": "libero_cf_spatial",
+   "tasks": [
+    13
+   ],
+   "trials": [
+    0,
+    10
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "cfgpp-train-l1",
+   "spec": "method=cfgpp,neg=train,w=1",
+   "suite": "libero_cf_spatial",
+   "tasks": [
+    14
+   ],
+   "trials": [
+    0,
+    10
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "cfg-generic-w3",
+   "spec": "method=cfg,neg=generic,w=3",
+   "suite": "libero_cf_spatial",
+   "tasks": [
+    14
+   ],
+   "trials": [
+    0,
+    10
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "cfgpp-train-l1",
+   "spec": "method=cfgpp,neg=train,w=1",
+   "suite": "libero_cf_spatial",
+   "tasks": [
+    0
+   ],
+   "trials": [
+    10,
+    20
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "cfg-generic-w3",
+   "spec": "method=cfg,neg=generic,w=3",
+   "suite": "libero_cf_spatial",
+   "tasks": [
+    0
+   ],
+   "trials": [
+    10,
+    20
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "cfgpp-train-l1",
+   "spec": "method=cfgpp,neg=train,w=1",
+   "suite": "libero_cf_spatial",
+   "tasks": [
+    1
+   ],
+   "trials": [
+    10,
+    20
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "cfg-generic-w3",
+   "spec": "method=cfg,neg=generic,w=3",
+   "suite": "libero_cf_spatial",
+   "tasks": [
+    1
+   ],
+   "trials": [
+    10,
+    20
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "cfgpp-train-l1",
+   "spec": "method=cfgpp,neg=train,w=1",
+   "suite": "libero_cf_spatial",
+   "tasks": [
+    2
+   ],
+   "trials": [
+    10,
+    20
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "cfg-generic-w3",
+   "spec": "method=cfg,neg=generic,w=3",
+   "suite": "libero_cf_spatial",
+   "tasks": [
+    2
+   ],
+   "trials": [
+    10,
+    20
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "cfgpp-train-l1",
+   "spec": "method=cfgpp,neg=train,w=1",
+   "suite": "libero_cf_spatial",
+   "tasks": [
+    3
+   ],
+   "trials": [
+    10,
+    20
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "cfg-generic-w3",
+   "spec": "method=cfg,neg=generic,w=3",
+   "suite": "libero_cf_spatial",
+   "tasks": [
+    3
+   ],
+   "trials": [
+    10,
+    20
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "cfgpp-train-l1",
+   "spec": "method=cfgpp,neg=train,w=1",
+   "suite": "libero_cf_spatial",
+   "tasks": [
+    4
+   ],
+   "trials": [
+    10,
+    20
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "cfg-generic-w3",
+   "spec": "method=cfg,neg=generic,w=3",
+   "suite": "libero_cf_spatial",
+   "tasks": [
+    4
+   ],
+   "trials": [
+    10,
+    20
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "cfgpp-train-l1",
+   "spec": "method=cfgpp,neg=train,w=1",
+   "suite": "libero_cf_spatial",
+   "tasks": [
+    5
+   ],
+   "trials": [
+    10,
+    20
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "cfg-generic-w3",
+   "spec": "method=cfg,neg=generic,w=3",
+   "suite": "libero_cf_spatial",
+   "tasks": [
+    5
+   ],
+   "trials": [
+    10,
+    20
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "cfgpp-train-l1",
+   "spec": "method=cfgpp,neg=train,w=1",
+   "suite": "libero_cf_spatial",
+   "tasks": [
+    6
+   ],
+   "trials": [
+    10,
+    20
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "cfg-generic-w3",
+   "spec": "method=cfg,neg=generic,w=3",
+   "suite": "libero_cf_spatial",
+   "tasks": [
+    6
+   ],
+   "trials": [
+    10,
+    20
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "cfgpp-train-l1",
+   "spec": "method=cfgpp,neg=train,w=1",
+   "suite": "libero_cf_spatial",
+   "tasks": [
+    7
+   ],
+   "trials": [
+    10,
+    20
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "cfg-generic-w3",
+   "spec": "method=cfg,neg=generic,w=3",
+   "suite": "libero_cf_spatial",
+   "tasks": [
+    7
+   ],
+   "trials": [
+    10,
+    20
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "cfgpp-train-l1",
+   "spec": "method=cfgpp,neg=train,w=1",
+   "suite": "libero_cf_spatial",
+   "tasks": [
+    8
+   ],
+   "trials": [
+    10,
+    20
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "cfg-generic-w3",
+   "spec": "method=cfg,neg=generic,w=3",
+   "suite": "libero_cf_spatial",
+   "tasks": [
+    8
+   ],
+   "trials": [
+    10,
+    20
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "cfgpp-train-l1",
+   "spec": "method=cfgpp,neg=train,w=1",
+   "suite": "libero_cf_spatial",
+   "tasks": [
+    9
+   ],
+   "trials": [
+    10,
+    20
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "cfg-generic-w3",
+   "spec": "method=cfg,neg=generic,w=3",
+   "suite": "libero_cf_spatial",
+   "tasks": [
+    9
+   ],
+   "trials": [
+    10,
+    20
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "cfgpp-train-l1",
+   "spec": "method=cfgpp,neg=train,w=1",
+   "suite": "libero_cf_spatial",
+   "tasks": [
+    10
+   ],
+   "trials": [
+    10,
+    20
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "cfg-generic-w3",
+   "spec": "method=cfg,neg=generic,w=3",
+   "suite": "libero_cf_spatial",
+   "tasks": [
+    10
+   ],
+   "trials": [
+    10,
+    20
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "cfgpp-train-l1",
+   "spec": "method=cfgpp,neg=train,w=1",
+   "suite": "libero_cf_spatial",
+   "tasks": [
+    11
+   ],
+   "trials": [
+    10,
+    20
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "cfg-generic-w3",
+   "spec": "method=cfg,neg=generic,w=3",
+   "suite": "libero_cf_spatial",
+   "tasks": [
+    11
+   ],
+   "trials": [
+    10,
+    20
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "cfgpp-train-l1",
+   "spec": "method=cfgpp,neg=train,w=1",
+   "suite": "libero_cf_spatial",
+   "tasks": [
+    12
+   ],
+   "trials": [
+    10,
+    20
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "cfg-generic-w3",
+   "spec": "method=cfg,neg=generic,w=3",
+   "suite": "libero_cf_spatial",
+   "tasks": [
+    12
+   ],
+   "trials": [
+    10,
+    20
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "cfgpp-train-l1",
+   "spec": "method=cfgpp,neg=train,w=1",
+   "suite": "libero_cf_spatial",
+   "tasks": [
+    13
+   ],
+   "trials": [
+    10,
+    20
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "cfg-generic-w3",
+   "spec": "method=cfg,neg=generic,w=3",
+   "suite": "libero_cf_spatial",
+   "tasks": [
+    13
+   ],
+   "trials": [
+    10,
+    20
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "cfgpp-train-l1",
+   "spec": "method=cfgpp,neg=train,w=1",
+   "suite": "libero_cf_spatial",
+   "tasks": [
+    14
+   ],
+   "trials": [
+    10,
+    20
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "cfg-generic-w3",
+   "spec": "method=cfg,neg=generic,w=3",
+   "suite": "libero_cf_spatial",
+   "tasks": [
+    14
+   ],
+   "trials": [
+    10,
+    20
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "cag-mask-w1.5",
+   "spec": "method=cag,neg=mask,w=1.5",
+   "suite": "libero_object",
+   "tasks": [
+    0
+   ],
+   "trials": [
+    0,
+    10
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "cfgpp-train-l1",
+   "spec": "method=cfgpp,neg=train,w=1",
+   "suite": "libero_object",
+   "tasks": [
+    0
+   ],
+   "trials": [
+    0,
+    10
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "none",
+   "spec": "method=none",
+   "suite": "libero_object",
+   "tasks": [
+    1
+   ],
+   "trials": [
+    0,
+    10
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "cfg-train-w2",
+   "spec": "method=cfg,neg=train,w=2",
+   "suite": "libero_object",
+   "tasks": [
+    1
+   ],
+   "trials": [
+    0,
+    10
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "cfg-generic-w3",
+   "spec": "method=cfg,neg=generic,w=3",
+   "suite": "libero_object",
+   "tasks": [
+    1
+   ],
+   "trials": [
+    0,
+    10
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "cag-mask-w1.5",
+   "spec": "method=cag,neg=mask,w=1.5",
+   "suite": "libero_object",
+   "tasks": [
+    2
+   ],
+   "trials": [
+    0,
+    10
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "cfgpp-train-l1",
+   "spec": "method=cfgpp,neg=train,w=1",
+   "suite": "libero_object",
+   "tasks": [
+    2
+   ],
+   "trials": [
+    0,
+    10
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "none",
+   "spec": "method=none",
+   "suite": "libero_object",
+   "tasks": [
+    3
+   ],
+   "trials": [
+    0,
+    10
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "cfg-train-w2",
+   "spec": "method=cfg,neg=train,w=2",
+   "suite": "libero_object",
+   "tasks": [
+    3
+   ],
+   "trials": [
+    0,
+    10
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "cfg-generic-w3",
+   "spec": "method=cfg,neg=generic,w=3",
+   "suite": "libero_object",
+   "tasks": [
+    3
+   ],
+   "trials": [
+    0,
+    10
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "cag-mask-w1.5",
+   "spec": "method=cag,neg=mask,w=1.5",
+   "suite": "libero_object",
+   "tasks": [
+    4
+   ],
+   "trials": [
+    0,
+    10
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "cfgpp-train-l1",
+   "spec": "method=cfgpp,neg=train,w=1",
+   "suite": "libero_object",
+   "tasks": [
+    4
+   ],
+   "trials": [
+    0,
+    10
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "none",
+   "spec": "method=none",
+   "suite": "libero_object",
+   "tasks": [
+    5
+   ],
+   "trials": [
+    0,
+    10
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "cfg-train-w2",
+   "spec": "method=cfg,neg=train,w=2",
+   "suite": "libero_object",
+   "tasks": [
+    5
+   ],
+   "trials": [
+    0,
+    10
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "cfg-generic-w3",
+   "spec": "method=cfg,neg=generic,w=3",
+   "suite": "libero_object",
+   "tasks": [
+    5
+   ],
+   "trials": [
+    0,
+    10
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "cag-mask-w1.5",
+   "spec": "method=cag,neg=mask,w=1.5",
+   "suite": "libero_object",
+   "tasks": [
+    6
+   ],
+   "trials": [
+    0,
+    10
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "cfgpp-train-l1",
+   "spec": "method=cfgpp,neg=train,w=1",
+   "suite": "libero_object",
+   "tasks": [
+    6
+   ],
+   "trials": [
+    0,
+    10
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "none",
+   "spec": "method=none",
+   "suite": "libero_object",
+   "tasks": [
+    7
+   ],
+   "trials": [
+    0,
+    10
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "cfg-train-w2",
+   "spec": "method=cfg,neg=train,w=2",
+   "suite": "libero_object",
+   "tasks": [
+    7
+   ],
+   "trials": [
+    0,
+    10
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "cfg-generic-w3",
+   "spec": "method=cfg,neg=generic,w=3",
+   "suite": "libero_object",
+   "tasks": [
+    7
+   ],
+   "trials": [
+    0,
+    10
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "cag-mask-w1.5",
+   "spec": "method=cag,neg=mask,w=1.5",
+   "suite": "libero_object",
+   "tasks": [
+    8
+   ],
+   "trials": [
+    0,
+    10
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "cfgpp-train-l1",
+   "spec": "method=cfgpp,neg=train,w=1",
+   "suite": "libero_object",
+   "tasks": [
+    8
+   ],
+   "trials": [
+    0,
+    10
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "none",
+   "spec": "method=none",
+   "suite": "libero_object",
+   "tasks": [
+    9
+   ],
+   "trials": [
+    0,
+    10
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "cfg-train-w2",
+   "spec": "method=cfg,neg=train,w=2",
+   "suite": "libero_object",
+   "tasks": [
+    9
+   ],
+   "trials": [
+    0,
+    10
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "cfg-generic-w3",
+   "spec": "method=cfg,neg=generic,w=3",
+   "suite": "libero_object",
+   "tasks": [
+    9
+   ],
+   "trials": [
+    0,
+    10
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "cag-mask-w1.5",
+   "spec": "method=cag,neg=mask,w=1.5",
+   "suite": "libero_object",
+   "tasks": [
+    0
+   ],
+   "trials": [
+    10,
+    20
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "cfgpp-train-l1",
+   "spec": "method=cfgpp,neg=train,w=1",
+   "suite": "libero_object",
+   "tasks": [
+    0
+   ],
+   "trials": [
+    10,
+    20
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "none",
+   "spec": "method=none",
+   "suite": "libero_object",
+   "tasks": [
+    1
+   ],
+   "trials": [
+    10,
+    20
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "cfg-train-w2",
+   "spec": "method=cfg,neg=train,w=2",
+   "suite": "libero_object",
+   "tasks": [
+    1
+   ],
+   "trials": [
+    10,
+    20
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "cfg-generic-w3",
+   "spec": "method=cfg,neg=generic,w=3",
+   "suite": "libero_object",
+   "tasks": [
+    1
+   ],
+   "trials": [
+    10,
+    20
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "cag-mask-w1.5",
+   "spec": "method=cag,neg=mask,w=1.5",
+   "suite": "libero_object",
+   "tasks": [
+    2
+   ],
+   "trials": [
+    10,
+    20
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "cfgpp-train-l1",
+   "spec": "method=cfgpp,neg=train,w=1",
+   "suite": "libero_object",
+   "tasks": [
+    2
+   ],
+   "trials": [
+    10,
+    20
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "none",
+   "spec": "method=none",
+   "suite": "libero_object",
+   "tasks": [
+    3
+   ],
+   "trials": [
+    10,
+    20
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "cfg-train-w2",
+   "spec": "method=cfg,neg=train,w=2",
+   "suite": "libero_object",
+   "tasks": [
+    3
+   ],
+   "trials": [
+    10,
+    20
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "cfg-generic-w3",
+   "spec": "method=cfg,neg=generic,w=3",
+   "suite": "libero_object",
+   "tasks": [
+    3
+   ],
+   "trials": [
+    10,
+    20
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "cag-mask-w1.5",
+   "spec": "method=cag,neg=mask,w=1.5",
+   "suite": "libero_object",
+   "tasks": [
+    4
+   ],
+   "trials": [
+    10,
+    20
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "cfgpp-train-l1",
+   "spec": "method=cfgpp,neg=train,w=1",
+   "suite": "libero_object",
+   "tasks": [
+    4
+   ],
+   "trials": [
+    10,
+    20
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "none",
+   "spec": "method=none",
+   "suite": "libero_object",
+   "tasks": [
+    5
+   ],
+   "trials": [
+    10,
+    20
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "cfg-train-w2",
+   "spec": "method=cfg,neg=train,w=2",
+   "suite": "libero_object",
+   "tasks": [
+    5
+   ],
+   "trials": [
+    10,
+    20
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "cfg-generic-w3",
+   "spec": "method=cfg,neg=generic,w=3",
+   "suite": "libero_object",
+   "tasks": [
+    5
+   ],
+   "trials": [
+    10,
+    20
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "cag-mask-w1.5",
+   "spec": "method=cag,neg=mask,w=1.5",
+   "suite": "libero_object",
+   "tasks": [
+    6
+   ],
+   "trials": [
+    10,
+    20
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "cfgpp-train-l1",
+   "spec": "method=cfgpp,neg=train,w=1",
+   "suite": "libero_object",
+   "tasks": [
+    6
+   ],
+   "trials": [
+    10,
+    20
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "none",
+   "spec": "method=none",
+   "suite": "libero_object",
+   "tasks": [
+    7
+   ],
+   "trials": [
+    10,
+    20
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "cfg-train-w2",
+   "spec": "method=cfg,neg=train,w=2",
+   "suite": "libero_object",
+   "tasks": [
+    7
+   ],
+   "trials": [
+    10,
+    20
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "cfg-generic-w3",
+   "spec": "method=cfg,neg=generic,w=3",
+   "suite": "libero_object",
+   "tasks": [
+    7
+   ],
+   "trials": [
+    10,
+    20
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "cag-mask-w1.5",
+   "spec": "method=cag,neg=mask,w=1.5",
+   "suite": "libero_object",
+   "tasks": [
+    8
+   ],
+   "trials": [
+    10,
+    20
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "cfgpp-train-l1",
+   "spec": "method=cfgpp,neg=train,w=1",
+   "suite": "libero_object",
+   "tasks": [
+    8
+   ],
+   "trials": [
+    10,
+    20
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "none",
+   "spec": "method=none",
+   "suite": "libero_object",
+   "tasks": [
+    9
+   ],
+   "trials": [
+    10,
+    20
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "cfg-train-w2",
+   "spec": "method=cfg,neg=train,w=2",
+   "suite": "libero_object",
+   "tasks": [
+    9
+   ],
+   "trials": [
+    10,
+    20
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "cfg-generic-w3",
+   "spec": "method=cfg,neg=generic,w=3",
+   "suite": "libero_object",
+   "tasks": [
+    9
+   ],
+   "trials": [
+    10,
+    20
+   ],
+   "capture": "none",
+   "video": 0
+  }
+ ]
+}

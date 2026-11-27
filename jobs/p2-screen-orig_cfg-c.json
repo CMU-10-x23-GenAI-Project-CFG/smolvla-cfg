@@ -1,7 +1,7 @@
 {
  "model": "smolvla",
  "servers": 2,
- "workers": 7,
+ "workers": 6,
  "out": "results/part2/orig",
  "units": [
   {

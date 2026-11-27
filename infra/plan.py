@@ -32,6 +32,30 @@ SCREEN = {  # 10 trials/task (trials 0-9) on libero_cf_object
 }
 
 
+# chosen from the screen (results/report: p1_screen_cf_object.csv)
+CONFIRM = {
+    "cfgpp-train-l1": "method=cfgpp,neg=train,w=1",
+    "cfg-train-w2": "method=cfg,neg=train,w=2",
+    "cfg-mask-w2": "method=cfg,neg=mask,w=2",
+    "cfg-absent-w3": "method=cfg,neg=absent,w=3",
+    "rcfgpp-train-w2": "method=rcfgpp,neg=train,w=2",
+}
+TRANSFER_CF_SPATIAL = {k: SCREEN[k] for k in ("cfg-train-w2", "cfgpp-train-l1", "rcfgpp-train-w2", "cfg-generic-w3")}
+TRANSFER_LIBERO_OBJECT = {**REPLICATION, **{k: SCREEN[k] for k in ("cfg-train-w2", "cfgpp-train-l1", "cfg-generic-w3")}}
+
+
+def fitted_specs():
+    """Fitted schedules (Eq. 2) as table specs; cross-fit halves are only evaluated on the other half's tasks."""
+    out = {}
+    d = REPO / "results/schedules"
+    for name, tasks in (("capture_tasks0-4", range(5, 10)), ("capture_tasks5-9", range(0, 5)), ("cf_demos", range(10))):
+        f = d / f"{name}.json"
+        if f.exists():
+            w = json.loads(f.read_text())["w"]
+            out[f"fitted-{name}"] = ("method=cfg,neg=train,sched=table,table=" + ":".join(f"{x:.3f}" for x in w), list(tasks))
+    return out
+
+
 # ---- Part 2: SmolVLA (original / fine-tuned control / fine-tuned on swapped-identity demos) ----------------------------
 SMOL_SCREEN = {
     "none": "method=none",
@@ -66,6 +90,14 @@ def phase_units(phase, args=None):
         u = units({**REPLICATION, **SCREEN}, "libero_cf_object", (0, 10), capture="success", video=1)
         u += units(REPLICATION, "libero_cf_object", (10, 50), capture="success")
         u += units(REPLICATION, "libero_cf_spatial", (0, 50))
+        return u
+    if phase == "p1-followup":
+        u = []
+        for name, (spec, tasks) in fitted_specs().items():  # fitted: screen (0-10) + confirm (10-50) together
+            u += units({name: spec}, "libero_cf_object", (0, 50), tasks=tasks)
+        u += units(CONFIRM, "libero_cf_object", (10, 50))
+        u += units(TRANSFER_CF_SPATIAL, "libero_cf_spatial", (0, 20))
+        u += units(TRANSFER_LIBERO_OBJECT, "libero_object", (0, 20))
         return u
     if phase == "p2-screen":
         u = units(SMOL_SCREEN, "libero_cf_object", (0, 10), video=1)
