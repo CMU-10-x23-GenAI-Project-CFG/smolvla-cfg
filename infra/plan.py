@@ -1,0 +1,86 @@
+"""Experiment plan -> per-box job files for infra/runner.py.
+
+    python3 infra/plan.py <phase> [--boxes cfg-a:2 cfg-b:4 cfg-c:2]   (box:servers; weight ~ servers)
+
+Units are 10 trials of one task for one spec; units are ordered (trial block, task, spec) so every spec progresses at
+the same pace, then dealt to boxes in proportion to their GPU capacity.
+"""
+
+import argparse
+import json
+import pathlib
+
+REPO = pathlib.Path(__file__).resolve().parents[1]
+N_TASKS = {"libero_cf_object": 10, "libero_cf_spatial": 15, "libero_object": 10}
+
+# ---- Part 1: pi0.5 -------------------------------------------------------------------------------------------------
+REPLICATION = {  # 50 trials/task on both CF suites (paper: Table III)
+    "none": "method=none",
+    "cag-mask-w1.5": "method=cag,neg=mask,w=1.5",
+}
+SCREEN = {  # 10 trials/task (trials 0-9) on libero_cf_object
+    "cag-mask-w2": "method=cag,neg=mask,w=2",
+    "cag-mask-w3": "method=cag,neg=mask,w=3",
+    **{f"cfg-{neg}-w{w:g}": f"method=cfg,neg={neg},w={w:g}" for neg in ("mask", "train") for w in (1.5, 2, 3)},
+    **{f"cfg-{neg}-w{w:g}": f"method=cfg,neg={neg},w={w:g}" for neg in ("empty", "generic", "other", "absent")
+       for w in (2, 3)},
+    **{f"acfg-w{w:g}": f"method=acfg,neg=cond,w={w:g}" for w in (2, 3)},
+    **{f"early-train-w3-k{k}": f"method=cfg,neg=train,w=3,sched=early,k={k}" for k in (2, 4, 6)},
+    "early-train-w5-k2": "method=cfg,neg=train,w=5,sched=early,k=2",
+    **{f"cfgpp-train-l{l:g}": f"method=cfgpp,neg=train,w={l:g}" for l in (0.25, 0.5, 0.75, 1.0)},
+    **{f"rcfgpp-train-w{w:g}": f"method=rcfgpp,neg=train,w={w:g}" for w in (1, 2)},
+}
+
+
+def units(specs, suite, trials, tasks=None, capture="none", video=0, block=10):
+    out = []
+    for lo in range(trials[0], trials[1], block):
+        hi = min(lo + block, trials[1])
+        for t in tasks if tasks is not None else range(N_TASKS[suite]):
+            for name, spec in specs.items():
+                out.append({"name": name, "spec": spec, "suite": suite, "tasks": [t], "trials": [lo, hi],
+                            "capture": capture, "video": video})
+    return out
+
+
+def phase_units(phase):
+    if phase == "p1-screen":
+        # replication (50 trials) + screen (10 trials). Successful episodes are captured for the fitted schedule.
+        u = units({**REPLICATION, **SCREEN}, "libero_cf_object", (0, 10), capture="success", video=1)
+        u += units(REPLICATION, "libero_cf_object", (10, 50), capture="success")
+        u += units(REPLICATION, "libero_cf_spatial", (0, 50))
+        return u
+    raise KeyError(phase)
+
+
+def split(all_units, boxes, model, out):
+    weights = {b: s for b, s in boxes}
+    total = sum(weights.values())
+    jobs = {b: [] for b in weights}
+    credit = {b: 0.0 for b in weights}
+    for u in all_units:  # weighted round-robin keeps each box's share of every spec proportional
+        for b in credit:
+            credit[b] += weights[b] / total
+        b = max(credit, key=credit.get)
+        credit[b] -= 1
+        jobs[b].append(u)
+    return {b: {"model": model, "servers": weights[b], "workers": 7, "out": out, "units": us} for b, us in jobs.items()}
+
+
+def main():
+    p = argparse.ArgumentParser()
+    p.add_argument("phase")
+    p.add_argument("--boxes", nargs="+", default=["cfg-a:2", "cfg-b:4", "cfg-c:2"])
+    p.add_argument("--model", default="pi05")
+    p.add_argument("--out", default="results/part1")
+    args = p.parse_args()
+    boxes = [(b.split(":")[0], int(b.split(":")[1])) for b in args.boxes]
+    for box, job in split(phase_units(args.phase), boxes, args.model, args.out).items():
+        path = REPO / "jobs" / f"{args.phase}_{box}.json"
+        path.parent.mkdir(exist_ok=True)
+        path.write_text(json.dumps(job, indent=1))
+        print(path.name, len(job["units"]), "units")
+
+
+if __name__ == "__main__":
+    main()

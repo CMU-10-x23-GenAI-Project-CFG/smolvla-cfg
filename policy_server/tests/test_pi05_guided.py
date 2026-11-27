@@ -16,6 +16,7 @@ import pytest
 from openpi.models import model as _model
 
 from cfgvla.spec import parse
+from pi05_cf.guided import static_part
 from pi05_cf.serve import Pi05
 
 ATOL = 2e-2  # bf16 model; batch-1 vs batch-2 kernels differ in the last bits
@@ -46,7 +47,9 @@ def sample(pi, obs, text, seed=3):
     noise = jax.random.normal(noise_key, (1, pi.model.action_horizon, pi.model.action_dim))
     cond = pi.inputs(obs)
     neg = pi.negative_inputs(obs, spec, cond) if spec.needs_negative else cond
-    x = pi.sample(rng, _model.Observation.from_dict(cond), _model.Observation.from_dict(neg), noise, spec=spec)
+    ws = jnp.asarray(spec.weights() if spec.method != "cag" else (spec.w,) * spec.num_steps, dtype=jnp.float32)
+    x = pi.sample(rng, _model.Observation.from_dict(cond), _model.Observation.from_dict(neg), noise, ws,
+                  spec=static_part(spec))
     return np.asarray(x[0, :, :7], dtype=np.float32), noise
 
 

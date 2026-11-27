@@ -25,7 +25,7 @@ from openpi_client import msgpack_numpy
 
 from cfgvla import spec as _spec
 from cfgvla import tasks as _tasks
-from pi05_cf.guided import guided_sample, jit_bound
+from pi05_cf.guided import guided_sample, jit_bound, static_part
 
 OBS_KEYS = ("observation/image", "observation/wrist_image", "observation/state", "prompt")
 
@@ -65,7 +65,9 @@ class Pi05:
         noise = jax.random.normal(noise_key, (1, self.model.action_horizon, self.model.action_dim))
         cond = self.inputs(obs)
         neg = self.negative_inputs(obs, spec, cond) if spec.needs_negative else cond
-        x0 = self.sample(rng, _model.Observation.from_dict(cond), _model.Observation.from_dict(neg), noise, spec=spec)
+        ws = jnp.asarray(spec.weights() if spec.method != "cag" else (spec.w,) * spec.num_steps, dtype=jnp.float32)
+        x0 = self.sample(rng, _model.Observation.from_dict(cond), _model.Observation.from_dict(neg), noise, ws,
+                         spec=static_part(spec))
         x0 = np.asarray(x0[0])
         out = self.policy._output_transform({"state": np.asarray(cond["state"][0]), "actions": x0})
         return {"actions": out["actions"], "infer_ms": (time.monotonic() - start) * 1000.0}

@@ -1,0 +1,7 @@
+{"model": "pi05", "servers": 1, "workers": 4, "out": "results/smoke",
+ "units": [
+  {"name": "none", "spec": "method=none", "suite": "libero_cf_object", "tasks": [0], "trials": [0, 2], "video": 1},
+  {"name": "cfg-train-w2", "spec": "method=cfg,neg=train,w=2", "suite": "libero_cf_object", "tasks": [0], "trials": [0, 2], "video": 1},
+  {"name": "none", "spec": "method=none", "suite": "libero_object", "tasks": [4], "trials": [0, 2]},
+  {"name": "acfg-w2", "spec": "method=acfg,neg=cond,w=2", "suite": "libero_cf_object", "tasks": [1], "trials": [0, 2], "capture": "all"}
+ ]}

@@ -56,13 +56,18 @@ def velocity(model, obs, kv, prefix_mask, x, tau):
     return model.action_out_proj(out[:, -model.action_horizon :])
 
 
-def guided_sample(model, rng, obs_c, obs_n, noise, spec: Spec):
-    """Returns x_0 of shape [1, H, D] (normalized action space)."""
+def static_part(spec: Spec) -> Spec:
+    """The fields that change the computation graph. Strengths, schedules and negatives enter as data (`ws`, inputs),
+    so all specs sharing a method share one compiled sampler."""
+    return Spec(method=spec.method, num_steps=spec.num_steps, draws=spec.draws, ratio=spec.ratio, gamma=spec.gamma)
+
+
+def guided_sample(model, rng, obs_c, obs_n, noise, ws, spec: Spec):
+    """Returns x_0 of shape [1, H, D] (normalized action space). ws[i] = strength at Euler step i (traced)."""
     obs_c = _model.preprocess_observation(None, obs_c, train=False)
     n = spec.num_steps
     dt = -1.0 / n
     taus = [1.0 - i / n for i in range(n)]
-    ws = spec.weights()
     x = noise
 
     if spec.method == "none":
@@ -85,7 +90,7 @@ def guided_sample(model, rng, obs_c, obs_n, noise, spec: Spec):
         x2 = jnp.concatenate([x, x], axis=0)
         for tau in taus:
             x2 = x2 + dt * velocity(model, obs2, kv2, pm2, x2, tau)
-        return x2[1:] + spec.w * (x2[:1] - x2[1:])
+        return x2[1:] + ws[0] * (x2[:1] - x2[1:])
 
     for i, tau in enumerate(taus):
         w = ws[i]

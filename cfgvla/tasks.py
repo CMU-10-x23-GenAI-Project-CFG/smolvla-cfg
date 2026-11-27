@@ -112,14 +112,22 @@ def resolve_instructed(language: str, info: Dict, distractor: Optional[str]) -> 
     return (non_trained or candidates)[0]
 
 
+def task_order(suite: str) -> List[str]:
+    """BDDL stems in LIBERO's benchmark order (libero_suite_task_map.py; not alphabetical for libero_object)."""
+    scope: Dict = {}
+    exec((BENCH / "benchmark/libero_suite_task_map.py").read_text(), scope)
+    return list(scope["libero_task_map"][suite])
+
+
 def build_suite(suite: str) -> List[Dict]:
-    """One record per task, in benchmark order (sorted BDDL filenames, matching LIBERO's task order)."""
+    """One record per task, in LIBERO benchmark order."""
     src_suite = SOURCE_SUITE[suite]
     src_by_hash = {}
     for f in sorted((BENCH / "init_files" / src_suite).glob("*.pruned_init")):
         src_by_hash[_md5(f)] = f.name.replace(".pruned_init", ".bddl")
     tasks = []
-    for bddl in sorted((BENCH / "bddl_files" / suite).glob("*.bddl")):
+    for name in task_order(suite):
+        bddl = BENCH / "bddl_files" / suite / (name + ".bddl")
         info = parse_bddl(bddl)
         language = language_from_filename(bddl.name)
         init = BENCH / "init_files" / suite / bddl.name.replace(".bddl", ".pruned_init")
