@@ -31,12 +31,12 @@ from run_cf import quat2axisangle  # noqa: E402
 
 POS_SCALE = 0.05  # OSC_POSE: action 1.0 = 5 cm
 ROT_SCALE = 0.5  # 1.0 = 0.5 rad
+MAX_ACTION = 0.8  # human LIBERO-Object demos: mean |a_xyz| 0.19-0.34
 LIFT_Z = 0.22
 CARRY_Z = 0.24
 
-# grasp height (eef site z) relative to the object's body origin, and whether to align the fingers with the
-# object's short horizontal side. Tuned with --tune (see grasp_table.json).
-DEFAULT_GRASP = {"dz": 0.0, "align": True}
+# grasp height (eef site z) relative to the object's bounding-box centre, per category (demos/tune_grasp.py).
+DEFAULT_GRASP = {"dz": 0.0}
 
 
 def quat_to_mat(q):  # xyzw
@@ -125,20 +125,15 @@ def run_episode(scene, obj, init_idx, rng, grasp, max_steps=400, wait=10):
     top = hi[2]
     basket = scene.body_pos("basket_1")
     r0 = quat_to_mat(obs["robot0_eef_quat"])  # initial, top-down orientation
-    # gripper yaw: fingers close along the eef's y axis; align it with the object's shorter horizontal side
-    # The fingers close along one horizontal axis; `swap` (from the grasp table) says whether to rotate 90 degrees
-    # when the object is narrower along world-x than along world-y.
-    yaw = 0.0
-    if grasp.get("align", True) and size[0] < size[1]:
-        yaw = np.pi / 2
-    if grasp.get("flip", False):
-        yaw += np.pi / 2
-    yaw += rng.uniform(-0.15, 0.15)
+    # Hold the initial top-down orientation, as the human LIBERO-Object demos do (their axis-angle state barely moves).
+    # Rotating the wrist to align with boxes raised grasp success but pushed the state far outside the training
+    # distribution (axis-angle wraps near pi), so v1 demos that did this were discarded.
+    yaw = rng.uniform(-0.05, 0.05)
     r_target = rotz(yaw) @ r0
     grasp_z = max(center[2] + grasp.get("dz", 0.0), lo[2] + 0.012)
     jitter = rng.normal(0, 0.004, 3)
-    gain = rng.uniform(0.8, 1.3)
-    noise_std = 0.03
+    gain = rng.uniform(0.7, 1.1)
+    noise_std = 0.02
 
     phases = [
         ("approach", np.array([center[0], center[1], max(top + 0.08, grasp_z + 0.1)]) + jitter, -1.0, 0.012, 120),
@@ -161,7 +156,7 @@ def run_episode(scene, obj, init_idx, rng, grasp, max_steps=400, wait=10):
         for _ in range(budget):
             pos = obs["robot0_eef_pos"]
             err = target - pos
-            a_pos = np.clip(gain * err / POS_SCALE * 2.0, -1, 1)
+            a_pos = np.clip(gain * err / POS_SCALE * 1.2, -MAX_ACTION, MAX_ACTION)
             if np.linalg.norm(a_pos) < 0.05 and name not in ("close", "release", "settle"):
                 a_pos = a_pos / max(np.linalg.norm(a_pos), 1e-9) * 0.05
             r_cur = quat_to_mat(obs["robot0_eef_quat"])

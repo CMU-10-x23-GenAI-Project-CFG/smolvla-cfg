@@ -20,8 +20,8 @@ for cat, (sid, obj) in sorted(seen.items()):
     if ONLY and cat not in ONLY:
         continue
     scene = Scene(sid)
-    for dz, align, flip in itertools.product(DZ, [True], [False, True]):
-        g = {"dz": dz, "align": align, "flip": flip}
+    for dz in DZ:
+        g = {"dz": dz}
         rng = np.random.default_rng(0)
         ok = sum(run_episode(scene, obj, k, rng, g)[0] for k in range(trials))
         results.setdefault(cat, []).append((ok, g))

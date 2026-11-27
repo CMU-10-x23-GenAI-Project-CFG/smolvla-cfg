@@ -1,52 +1,12 @@
 {
- "alphabet_soup": {
-  "dz": -0.02,
-  "align": true,
-  "flip": false
- },
- "bbq_sauce": {
-  "dz": -0.02,
-  "align": true,
-  "flip": false
- },
- "butter": {
-  "dz": 0.0,
-  "align": true,
-  "flip": true
- },
- "chocolate_pudding": {
-  "dz": -0.02,
-  "align": true,
-  "flip": false
- },
- "cream_cheese": {
-  "dz": -0.02,
-  "align": true,
-  "flip": false
- },
- "ketchup": {
-  "dz": 0.02,
-  "align": true,
-  "flip": false
- },
- "milk": {
-  "dz": -0.02,
-  "align": true,
-  "flip": true
- },
- "orange_juice": {
-  "dz": 0.02,
-  "align": true,
-  "flip": false
- },
- "salad_dressing": {
-  "dz": -0.02,
-  "align": true,
-  "flip": false
- },
- "tomato_sauce": {
-  "dz": -0.02,
-  "align": true,
-  "flip": false
- }
+ "alphabet_soup": {"dz": -0.01},
+ "bbq_sauce": {"dz": 0.01},
+ "butter": {"dz": -0.01},
+ "chocolate_pudding": {"dz": -0.01},
+ "cream_cheese": {"dz": -0.01},
+ "ketchup": {"dz": 0.01},
+ "milk": {"dz": 0.01},
+ "orange_juice": {"dz": -0.03},
+ "salad_dressing": {"dz": 0.01},
+ "tomato_sauce": {"dz": -0.01}
 }
