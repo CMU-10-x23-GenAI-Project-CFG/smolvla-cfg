@@ -1,3 +1,5 @@
+"""Checks of the shared per-step sampler on SmolVLA (same checks as test_pi05_guided.py)."""
+
 import json
 import pathlib
 
@@ -5,9 +7,14 @@ import numpy as np
 import pytest
 import torch
 
-from smolvla_cf.policy import NEGATIVES, SmolVLA
+from cfgvla.spec import parse
+from cfgvla.tasks import suite_tasks
+from smolvla_cf.guided import guided_sample
+from smolvla_cf.policy import SmolVLA
 
+ATOL = 1e-4
 CONDITIONS = pathlib.Path(__file__).parents[2] / "third_party/libero-cf/libero/libero/conditions/libero_cf_object.json"
+NEGATIVES = json.loads((pathlib.Path(__file__).parents[1] / "smolvla_cf/negatives.json").read_text())
 
 
 @pytest.fixture(scope="module")
@@ -23,36 +30,58 @@ def obs():
         "observation/wrist_image": rng.integers(0, 256, (256, 256, 3), dtype=np.uint8),
         "observation/state": rng.normal(size=8).astype(np.float32),
         "prompt": "pick up the cream cheese and place it in the basket",
+        "suite": "libero_cf_object",
+        "task_id": 0,
     }
 
 
-def test_matches_lerobot(model, obs):
-    torch.manual_seed(0)
-    ours = model.infer(obs)["actions"]
-    torch.manual_seed(0)
-    reference = model.policy.predict_action_chunk(model.to_batch(obs), noise=torch.randn(1, 50, 32))
-    assert ours.shape == (50, 7)
-    np.testing.assert_allclose(ours, reference[0].numpy(), atol=1e-6)
+@torch.no_grad()
+def run(model, obs, text, seed=3):
+    spec = parse(text)
+    noise, gen = model.noise(seed)
+    x = guided_sample(model.policy.model, *model.prepare(obs, spec), noise, spec, generator=gen)
+    return x[0, :, :7].cpu().numpy(), noise
 
 
-def run(model, obs, scale, null):
-    model.scale, model.null = scale, null
-    torch.manual_seed(0)
-    return model.infer(obs)["actions"]
+def test_none_matches_lerobot(model, obs):
+    ours, noise = run(model, obs, "method=none")
+    batch = model.policy._prepare_batch(model.to_batch(obs))
+    images, masks = model.policy.prepare_images(batch)
+    ref = model.policy.model.sample_actions(images, masks, *model.policy.prepare_language(batch),
+                                            model.policy.prepare_state(batch), noise=noise.clone())
+    np.testing.assert_allclose(ours, ref[0, :, :7].cpu().numpy(), atol=ATOL)
 
 
-@pytest.mark.parametrize("null", ["mask", "negative"])
-def test_guidance_formula(model, obs, null):
-    conditional = run(model, obs, 1.0, "none")
-    unconditional = run(model, obs, 0.0, null)
-    np.testing.assert_allclose(run(model, obs, 1.0, null), conditional, atol=1e-5)
-    np.testing.assert_allclose(run(model, obs, 2.0, null), 2 * conditional - unconditional, atol=1e-5)
-    assert np.abs(conditional - unconditional).max() > 1e-3
+@pytest.mark.parametrize("neg", ["mask", "train", "empty"])
+def test_cfg_w1_is_baseline(model, obs, neg):
+    np.testing.assert_allclose(run(model, obs, f"method=cfg,neg={neg},w=1")[0], run(model, obs, "method=none")[0],
+                               atol=ATOL)
 
 
-def test_negatives_name_the_benchmark_distractor():
+@pytest.mark.parametrize("w", [1.5, 3.0])
+def test_one_step_cfg_is_cag(model, obs, w):
+    np.testing.assert_allclose(run(model, obs, f"method=cfg,neg=mask,w={w},num_steps=1")[0],
+                               run(model, obs, f"method=cag,neg=mask,w={w},num_steps=1")[0], atol=ATOL)
+
+
+def test_cfgpp_lambda0_is_unconditional(model, obs):
+    np.testing.assert_allclose(run(model, obs, "method=cfgpp,neg=train,w=0")[0],
+                               run(model, obs, "method=cfg,neg=train,w=0")[0], atol=ATOL)
+
+
+def test_guidance_changes_actions(model, obs):
+    base = run(model, obs, "method=none")[0]
+    for text in ["method=cfg,neg=train,w=3", "method=cfgpp,neg=train,w=1", "method=acfg,neg=cond,w=3",
+                 "method=rcfgpp,neg=train,w=3", "method=cag,neg=mask,w=2"]:
+        x = run(model, obs, text)[0]
+        assert np.isfinite(x).all() and np.abs(x - base).max() > 1e-3, text
+
+
+def test_train_negative_matches_hand_table():
+    """cfgvla.tasks derives DeLock's negative from the init-file hash; it must agree with the hand-written table."""
+    for t in suite_tasks("libero_cf_object"):
+        assert NEGATIVES[t["language"]] == t["negatives"]["train"]
     conditions = json.loads(CONDITIONS.read_text())
-    assert len(conditions) == len(NEGATIVES) == 10
-    for key, (_, distractor) in conditions.items():
-        instruction = key.split("/")[1][3:-5].replace("_", " ")
-        assert distractor.split()[1].removesuffix("_1").replace("_", " ") in NEGATIVES[instruction]
+    for t in suite_tasks("libero_cf_object"):
+        assert conditions[t["bddl"]] == [f"in {t['instructed']} basket_1_contain_region",
+                                         f"in {t['distractor']} basket_1_contain_region"]
