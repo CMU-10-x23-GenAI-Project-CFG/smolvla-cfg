@@ -176,10 +176,11 @@ def run(args):
             touched = {o: False for o in objects}
             first_close_step = None
             first_grasp = None
+            first_close_near = None
             prev_grip_cmd = -1.0
             infer_ms, roundtrip_ms = [], []
             chunk_idx = 0
-            replay, capture_obs, capture_actions = [], [], []
+            replay, capture_obs, capture_actions, trace = [], [], [], []
             error = None  # kept in the record schema; episodes with errors are never written
             done = False
             t = 0
@@ -232,6 +233,11 @@ def run(args):
                         touched[o] = True
                     if first_close_step is None and action[-1] > 0 and prev_grip_cmd <= 0:
                         first_close_step = t
+                        eef = np.asarray(obs["robot0_eef_pos"])
+                        dists = {o: float(np.linalg.norm(env.env.sim.data.body_xpos[env.env.obj_body_id[o]][:2] - eef[:2]))
+                                 for o in objects}
+                        nearest = min(dists, key=dists.get)
+                        first_close_near = (nearest, dists[nearest])
                     if first_close_step is not None and first_grasp is None:
                         held = [o for o, sides in touching.items() if "L" in sides and "R" in sides]
                         if held:
@@ -239,6 +245,9 @@ def run(args):
                         elif t - first_close_step >= GRASP_WINDOW or action[-1] <= 0:
                             first_grasp = "nothing"
                     prev_grip_cmd = action[-1]
+                    if args.trace:
+                        trace.append([int(t), float(action[-1]), float(np.sum(np.abs(obs["robot0_gripper_qpos"]))),
+                                      {o: "".join(sorted(sd)) for o, sd in touching.items()}])
                     if done:
                         break
                     t += 1
@@ -253,6 +262,17 @@ def run(args):
             placed = {o: bool(placed.get(c, False)) for o, c in zip(objects, eval_conditions)}
             if first_grasp is None:
                 first_grasp = "never" if first_close_step is None else "nothing"
+            def category(obj):
+                return ("instructed" if obj == info["instructed"] else "distractor" if obj == info["distractor"]
+                        else obj if obj in ("nothing", "never") else "other")
+
+            # attempted object: the one held at the first close, else the nearest object (xy) if within 6 cm
+            if first_grasp not in ("nothing", "never"):
+                attempted = first_grasp
+            elif first_close_near is not None and first_close_near[1] < 0.06:
+                attempted = first_close_near[0]
+            else:
+                attempted = first_grasp
             fg_cat = ("instructed" if first_grasp == info["instructed"] else
                       "distractor" if first_grasp == info["distractor"] else
                       first_grasp if first_grasp in ("nothing", "never") else "other")
@@ -264,12 +284,16 @@ def run(args):
                 "distractor_placed": placed.get(info["distractor"], False) if info["distractor"] != info["instructed"] else None,
                 "other_placed": any(v for o, v in placed.items() if o not in (info["instructed"], info["distractor"])),
                 "placed": placed, "touched": touched, "first_grasp": first_grasp, "first_grasp_cat": fg_cat,
+                "first_attempt": attempted, "first_attempt_cat": category(attempted),
+                "first_close_near": first_close_near,
                 "done": bool(done), "steps": int(t - args.num_steps_wait), "chunks": chunk_idx,
                 "infer_ms_mean": float(np.nanmean(infer_ms)) if infer_ms else None,
                 "infer_ms_median": float(np.nanmedian(infer_ms)) if infer_ms else None,
                 "roundtrip_ms_median": float(np.median(roundtrip_ms)) if roundtrip_ms else None,
                 "episode_s": time.monotonic() - t_episode, "error": error,
             }
+            if args.trace:
+                record["trace"] = trace
             with open(out_file, "a") as f:
                 f.write(json.dumps(record) + "\n")
             logging.info("task %d trial %d: instructed=%s distractor=%s grasp=%s (%.0fs)", task_id, trial,
@@ -312,6 +336,7 @@ def main():
     p.add_argument("--out", required=True)
     p.add_argument("--tag", default="")
     p.add_argument("--video", type=int, default=0, help="save videos of the first N trials")
+    p.add_argument("--trace", action="store_true", help="store per-step gripper command/width/contacts")
     p.add_argument("--capture", choices=["none", "success", "all"], default="none")
     args = p.parse_args()
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(message)s")

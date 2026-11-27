@@ -1,0 +1,52 @@
+{
+ "alphabet_soup": {
+  "dz": -0.02,
+  "align": true,
+  "flip": false
+ },
+ "bbq_sauce": {
+  "dz": -0.02,
+  "align": true,
+  "flip": false
+ },
+ "butter": {
+  "dz": 0.0,
+  "align": true,
+  "flip": true
+ },
+ "chocolate_pudding": {
+  "dz": -0.02,
+  "align": true,
+  "flip": false
+ },
+ "cream_cheese": {
+  "dz": -0.02,
+  "align": true,
+  "flip": false
+ },
+ "ketchup": {
+  "dz": 0.02,
+  "align": true,
+  "flip": false
+ },
+ "milk": {
+  "dz": -0.02,
+  "align": true,
+  "flip": true
+ },
+ "orange_juice": {
+  "dz": 0.02,
+  "align": true,
+  "flip": false
+ },
+ "salad_dressing": {
+  "dz": -0.02,
+  "align": true,
+  "flip": false
+ },
+ "tomato_sauce": {
+  "dz": -0.02,
+  "align": true,
+  "flip": false
+ }
+}
