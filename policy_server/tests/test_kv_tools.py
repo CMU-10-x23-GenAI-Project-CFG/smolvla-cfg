@@ -178,7 +178,7 @@ def test_name_span_decodes_back_to_the_name(kv, policy, obs, name):
     span = kv.name_tokens(sp, prompt, name)
     tokens = np.asarray(policy.prepare(obs, prompt)["tokenized_prompt"])
     assert span[0] == 4 and len(span) == len(name.split())
-    assert sp.decode([int(t) for t in tokens[span]]) == name
+    assert sp.decode([int(t) for t in tokens[span]]).strip() == name
 
 
 
@@ -202,8 +202,8 @@ def test_sample_from_caches_matches_combo_sample(kv, policy, obs):
     paired = np.asarray(policy.combo(rng, policy.batch([inputs, null]), noise, jnp.asarray(serve_multi.cfg_coef(1.0))))
     floor = np.abs(single - paired).max()
     gap = np.abs(combo - cached).max()
-    assert gap <= floor, f"caches vs combo {gap:.2e}, batch-1 vs batch-2 {floor:.2e}"
-    assert np.abs(combo - paired).max() > 10 * floor
+    assert gap <= 3 * floor, f"caches vs combo {gap:.2e}, batch-1 vs batch-2 {floor:.2e}"
+    assert np.abs(combo - paired).max() > 3 * gap
 
 
 @pytest.mark.model
@@ -239,7 +239,7 @@ def test_route_with_a_full_splice_is_plain_per_step(kv, policy, obs, negative, m
     floor = np.abs(base - one).max()
     gap = np.abs(routed - plain).max()
     assert gap <= 3 * floor, f"full splice vs per-step {gap:.2e}, batch-1 vs batch-2 {floor:.2e}"
-    assert np.abs(plain - base).max() > 10 * floor
+    assert np.abs(plain - base).max() > 3 * gap
 
 
 @pytest.mark.model

@@ -41,32 +41,50 @@ def prefix_cache(self, observation, keep):
     return {"mask": mask, "len": length, "k": k, "v": v}
 
 
+def suffix_velocity(self, observation, cache, x_b, time):
+    batch_size = cache["mask"].shape[0]
+    suffix_tokens, suffix_mask, suffix_ar_mask, adarms_cond = self.embed_suffix(
+        observation, x_b, jnp.broadcast_to(time, batch_size)
+    )
+    suffix_attn_mask = make_attn_mask(suffix_mask, suffix_ar_mask)
+    prefix_attn = einops.repeat(cache["mask"], "b p -> b s p", s=suffix_tokens.shape[1])
+    full_attn_mask = jnp.concatenate([prefix_attn, suffix_attn_mask], axis=-1)
+    positions = cache["len"][:, None] + jnp.cumsum(suffix_mask, axis=-1) - 1
+    (_, suffix_out), _ = self.PaliGemma.llm(
+        [None, suffix_tokens], mask=full_attn_mask, positions=positions, kv_cache=(cache["k"], cache["v"]),
+        adarms_cond=[None, adarms_cond],
+    )
+    return self.action_out_proj(suffix_out[:, -self.action_horizon :])
+
+
 def cache_loop(self, observation, cache, noise, coef):
     num_steps = coef.shape[0]
     dt = -1.0 / num_steps
     batch_size = cache["mask"].shape[0]
-    kv_cache = (cache["k"], cache["v"])
-
-    def velocity(x_t, time):
-        x_b = jnp.broadcast_to(x_t, (batch_size, *x_t.shape[1:]))
-        suffix_tokens, suffix_mask, suffix_ar_mask, adarms_cond = self.embed_suffix(
-            observation, x_b, jnp.broadcast_to(time, batch_size)
-        )
-        suffix_attn_mask = make_attn_mask(suffix_mask, suffix_ar_mask)
-        prefix_attn = einops.repeat(cache["mask"], "b p -> b s p", s=suffix_tokens.shape[1])
-        full_attn_mask = jnp.concatenate([prefix_attn, suffix_attn_mask], axis=-1)
-        positions = cache["len"][:, None] + jnp.cumsum(suffix_mask, axis=-1) - 1
-        (_, suffix_out), _ = self.PaliGemma.llm(
-            [None, suffix_tokens], mask=full_attn_mask, positions=positions, kv_cache=kv_cache,
-            adarms_cond=[None, adarms_cond],
-        )
-        return self.action_out_proj(suffix_out[:, -self.action_horizon :])
 
     def step(carry):
         x_t, time, i = carry
-        v = velocity(x_t, time)
+        v = suffix_velocity(self, observation, cache, jnp.broadcast_to(x_t, (batch_size, *x_t.shape[1:])), time)
         v_g = (coef[i][:, None, None] * v.astype(jnp.float32)).sum(0)
         return x_t + dt * v_g[None], time + dt, i + 1
+
+    def cond(carry):
+        return carry[1] >= -dt / 2
+
+    x_0, _, _ = jax.lax.while_loop(cond, step, (noise, 1.0, 0))
+    return x_0
+
+
+def grouped_loop(self, observation, cache, noise, weights, owner):
+    num_steps = weights.shape[0]
+    dt = -1.0 / num_steps
+    groups = noise.shape[0]
+
+    def step(carry):
+        x_t, time, i = carry
+        v = suffix_velocity(self, observation, cache, x_t[owner], time).astype(jnp.float32)
+        v_g = jax.ops.segment_sum(weights[i][:, None, None] * v, owner, num_segments=groups)
+        return x_t + dt * v_g, time + dt, i + 1
 
     def cond(carry):
         return carry[1] >= -dt / 2
@@ -87,21 +105,20 @@ def sample_from_caches(self, rng, observation, cache, noise, coef):
     return cache_loop(self, observation, cache, noise, coef)
 
 
+def sample_groups(self, observation, cache, noise, weights, owner):
+    observation = _model.preprocess_observation(None, observation, train=False)
+    return grouped_loop(self, observation, cache, noise, weights, owner)
+
+
 def velocity_from_caches(self, observation, cache, x_t, time):
     observation = _model.preprocess_observation(None, observation, train=False)
-    batch_size = cache["mask"].shape[0]
-    suffix_tokens, suffix_mask, suffix_ar_mask, adarms_cond = self.embed_suffix(
-        observation, x_t, jnp.broadcast_to(time, batch_size)
-    )
-    suffix_attn_mask = make_attn_mask(suffix_mask, suffix_ar_mask)
-    prefix_attn = einops.repeat(cache["mask"], "b p -> b s p", s=suffix_tokens.shape[1])
-    full_attn_mask = jnp.concatenate([prefix_attn, suffix_attn_mask], axis=-1)
-    positions = cache["len"][:, None] + jnp.cumsum(suffix_mask, axis=-1) - 1
-    (_, suffix_out), _ = self.PaliGemma.llm(
-        [None, suffix_tokens], mask=full_attn_mask, positions=positions, kv_cache=(cache["k"], cache["v"]),
-        adarms_cond=[None, adarms_cond],
-    )
-    return self.action_out_proj(suffix_out[:, -self.action_horizon :]).astype(jnp.float32)
+    return suffix_velocity(self, observation, cache, x_t, time).astype(jnp.float32)
+
+
+def take_caches(cache, index):
+    index = jnp.asarray(index)
+    return {"mask": cache["mask"][index], "len": cache["len"][index], "k": cache["k"][:, index],
+            "v": cache["v"][:, index]}
 
 
 def splice(a, b, tokens, layers, part="KV"):

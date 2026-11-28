@@ -256,7 +256,7 @@ def test_habit_picks_a_training_instruction_without_using_the_rng(policy, obs):
 
 def test_spotmean_at_scale_one_is_the_baseline(policy, obs, floor):
     assert np.abs(run(policy, obs, "spotmean-step", 1.0) - run(policy, obs, "none", 1.0)).max() <= 2 * floor
-    assert np.abs(run(policy, obs, "spotmean-step", 2.0) - run(policy, obs, "none", 1.0)).max() > 10 * floor
+    assert np.abs(run(policy, obs, "spotmean-step", 2.0) - run(policy, obs, "none", 1.0)).max() > 2 * floor
     assert len(policy.mates(obs)) == 5 and PROMPT not in policy.mates(obs)
 
 

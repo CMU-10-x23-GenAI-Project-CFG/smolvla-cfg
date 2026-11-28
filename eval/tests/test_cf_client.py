@@ -164,18 +164,22 @@ def make_env():
 def test_empty_render_with_nothing_moved_is_the_observation():
     env, states = make_env()
     env.reset()
+    sampled = cf_client.watch_sampling(env)
     obs = env.set_init_state(states[0])
-    for _ in range(3):
-        obs, *_ = env.step(main_cf.LIBERO_DUMMY_ACTION)
+    for i in range(14):
+        action = main_cf.LIBERO_DUMMY_ACTION if i < 10 else [0.5, 0.3, -0.4, 0.0, 0.0, 0.0, -1.0]
+        obs, *_ = env.step(action)
     before = np.array(env.get_sim_state())
-    same = cf_client.empty_render(env, [], main_cf.LIBERO_ENV_RESOLUTION)
+    warm = env.sim.data.qacc_warmstart.copy()
+    same = cf_client.empty_render(env, [], main_cf.LIBERO_ENV_RESOLUTION, sampled["qpos"])
     assert np.array_equal(same["agentview"], obs["agentview_image"])
     assert np.array_equal(same["robot0_eye_in_hand"], obs["robot0_eye_in_hand_image"])
-    moved = cf_client.empty_render(env, cf_client.movable(env), main_cf.LIBERO_ENV_RESOLUTION)
+    current = cf_client.empty_render(env, [], main_cf.LIBERO_ENV_RESOLUTION)
+    assert not np.array_equal(current["robot0_eye_in_hand"], obs["robot0_eye_in_hand_image"])
+    moved = cf_client.empty_render(env, cf_client.movable(env), main_cf.LIBERO_ENV_RESOLUTION, sampled["qpos"])
     assert not np.array_equal(moved["agentview"], obs["agentview_image"])
     assert np.array_equal(np.array(env.get_sim_state()), before)
-    again = cf_client.empty_render(env, [], main_cf.LIBERO_ENV_RESOLUTION)
-    assert np.array_equal(again["agentview"], obs["agentview_image"])
+    assert np.array_equal(env.sim.data.qacc_warmstart, warm)
     assert "basket_1" not in cf_client.movable(env) and len(cf_client.movable(env)) == 6
     env.close()
 

@@ -1,5 +1,6 @@
 import argparse
 import collections
+import functools
 import json
 import logging
 import os
@@ -18,7 +19,7 @@ import main_cf  # noqa: E402
 from libero.libero import benchmark  # noqa: E402
 from openpi_client import image_tools  # noqa: E402
 from robosuite import macros  # noqa: E402
-from robosuite.utils.camera_utils import IMAGE_CONVENTION_MAPPING  # noqa: E402
+from robosuite.utils.mjcf_utils import IMAGE_CONVENTION_MAPPING  # noqa: E402
 
 TASKS = json.loads((ROOT / "policy_server" / "pi05_cf" / "controls_v2.json").read_text())["tasks"]
 MAX_STEPS = {"libero_spatial": 220, "libero_object": 280, "libero_goal": 300, "libero_10": 520, "libero_90": 400,
@@ -76,10 +77,27 @@ def render(env, camera, size):
     return env.sim.render(camera_name=camera, width=size, height=size, depth=False)[::convention]
 
 
-def empty_render(env, names, size):
+def watch_sampling(env):
+    inner = env.env
+    observable = inner._observables["agentview_image"]
+    original = observable._sensor
+    holder = {"qpos": inner.sim.data.qpos.copy()}
+
+    @functools.wraps(original)
+    def sensor(obs_cache):
+        holder["qpos"] = inner.sim.data.qpos.copy()
+        return original(obs_cache)
+
+    observable._sensor = sensor
+    return holder
+
+
+def empty_render(env, names, size, qpos=None):
     sim = env.sim
     saved = {"time": sim.data.time, "qpos": sim.data.qpos.copy(), "qvel": sim.data.qvel.copy(),
              "warm": sim.data.qacc_warmstart.copy(), "ctrl": sim.data.ctrl.copy()}
+    if qpos is not None:
+        sim.data.qpos[:] = qpos
     for i, name in enumerate(names):
         start, _ = sim.model.get_joint_qpos_addr(env.env.objects_dict[name].joints[-1])
         sim.data.qpos[start:start + 3] = [50.0 + i, 50.0, -20.0]
@@ -88,9 +106,9 @@ def empty_render(env, names, size):
     sim.data.time = saved["time"]
     sim.data.qpos[:] = saved["qpos"]
     sim.data.qvel[:] = saved["qvel"]
-    sim.data.qacc_warmstart[:] = saved["warm"]
     sim.data.ctrl[:] = saved["ctrl"]
     sim.forward()
+    sim.data.qacc_warmstart[:] = saved["warm"]
     return images
 
 
@@ -142,8 +160,9 @@ def step_entry(t, action, obs):
 
 
 def run_episode(env, client, args, prompt, extra, initial_state, conditions, max_steps, body_cache,
-                instructed_body, on_obs=None):
+                instructed_body):
     env.reset()
+    sampled = watch_sampling(env) if args.empty_render else None
     action_plan = collections.deque()
     obs = env.set_init_state(initial_state)
     names = movable(env)
@@ -162,8 +181,6 @@ def run_episode(env, client, args, prompt, extra, initial_state, conditions, max
             continue
         image, element = make_element(obs, prompt, args.resize)
         frames.append(image)
-        if on_obs is not None:
-            on_obs(t, obs, env)
         if not action_plan:
             states.append(np.array(env.get_sim_state()))
             record["replans"].append(int(t))
@@ -173,7 +190,8 @@ def run_episode(env, client, args, prompt, extra, initial_state, conditions, max
             element.update(extra)
             element["t"] = int(t)
             if args.empty_render:
-                for camera, image_empty in empty_render(env, names, main_cf.LIBERO_ENV_RESOLUTION).items():
+                rendered = empty_render(env, names, main_cf.LIBERO_ENV_RESOLUTION, sampled["qpos"])
+                for camera, image_empty in rendered.items():
                     element[CAMERAS[camera]] = prepare_image(image_empty, args.resize)
             if args.patches:
                 element["observation/instructed_patches"] = object_patches(env, obs, instructed_body)

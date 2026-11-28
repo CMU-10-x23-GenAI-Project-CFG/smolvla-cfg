@@ -16,7 +16,7 @@ BUDGET = 200.0
 IMAGE = "nvidia/cuda:12.2.2-base-ubuntu22.04"
 PROFILES = {
     "gpu": {
-        "query": "num_gpus=8 gpu_name=RTX_4090 cpu_cores>=64 cpu_ram>=128 cuda_vers>=12.2 reliability>0.98 "
+        "query": "num_gpus=8 gpu_name=RTX_4090 cpu_cores>=64 cpu_ram>=250 cuda_vers>=12.2 reliability>0.98 "
                  "disk_space>=250 inet_down>=300 rentable=true geolocation notin [CN]",
         "disk": 250, "label": "genai-gpu", "fetch": "tokenizer,pi05_libero,va,pi05_base",
     },
@@ -244,6 +244,12 @@ def pull(args):
         down(args)
 
 
+def get(args):
+    entry = instance(args.profile)
+    pathlib.Path(args.target).parent.mkdir(parents=True, exist_ok=True)
+    rsync(entry, f"root@{entry['host']}:{REMOTE}/{args.source}", args.target)
+
+
 def down(args):
     state = load()
     entry = state.pop(args.profile, None)
@@ -281,12 +287,15 @@ def main():
     p = sub.add_parser("pull")
     p.add_argument("roots", nargs="+")
     p.add_argument("--keep", action="store_true")
+    p = sub.add_parser("get")
+    p.add_argument("source")
+    p.add_argument("target")
     sub.add_parser("down")
     args = parser.parse_args()
     if getattr(args, "command", None) and args.command[0] == "--":
         args.command = args.command[1:]
     {"up": up, "setup": setup, "fetch": fetch, "sync": sync, "exec": execute, "run": run, "status": status,
-     "pull": pull, "down": down}[args.action](args)
+     "pull": pull, "get": get, "down": down}[args.action](args)
 
 
 if __name__ == "__main__":

@@ -281,3 +281,29 @@ def test_loop_runs_one_euler_step_per_coef_row(multi, steps):
         x = x - (coef[i][:, None, None] * velocity).sum(0)[None] / steps
     assert out.shape == (1, 10, 32)
     assert np.allclose(out, x, atol=1e-4)
+
+
+def test_grouped_loop_matches_separate_loops(multi):
+    import jax.numpy as jnp
+    import kv_tools
+
+    rng = np.random.default_rng(3)
+    slope = rng.normal(size=5).astype(np.float32)
+    offset = rng.normal(size=(5, 10, 32)).astype(np.float32)
+    noise = rng.normal(size=(2, 10, 32)).astype(np.float32)
+    first, second = multi.cfg_coef(2.0, steps=6), multi.did_coef(2.0, steps=6)[:, :3] * 0 + [[1.5, -1.0, 0.5]]
+    weights = np.concatenate([first, second], axis=1).astype(np.float32)
+    owner = np.array([0, 0, 1, 1, 1])
+
+    def cache(index):
+        n = len(index)
+        return {"mask": jnp.ones((n, 4), dtype=bool), "len": jnp.full((n,), 4), "k": jnp.zeros((1, n, 4, 1, 2)),
+                "v": jnp.zeros((1, n, 4, 1, 2))}
+
+    grouped = np.asarray(kv_tools.grouped_loop(StubModel(jnp.asarray(slope), jnp.asarray(offset)), None, cache(owner),
+                                               jnp.asarray(noise), jnp.asarray(weights), jnp.asarray(owner)))
+    for group, (index, coef) in enumerate((([0, 1], first), ([2, 3, 4], second))):
+        alone = np.asarray(kv_tools.cache_loop(StubModel(jnp.asarray(slope[index]), jnp.asarray(offset[index])), None,
+                                               cache(index), jnp.asarray(noise[group:group + 1]),
+                                               jnp.asarray(coef.astype(np.float32))))
+        assert np.allclose(grouped[group], alone[0], atol=1e-5)

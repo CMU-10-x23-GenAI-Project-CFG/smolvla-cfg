@@ -25,10 +25,11 @@ sampler=$!
 (
   cd policy_server
   export CUDA_VISIBLE_DEVICES="${GPUS[0]}" PYTHONPATH="$REPO/third_party/libero-cf/openpi-cf/src"
-  "$PY" -m pytest -q -p no:cacheprovider tests/test_controls_v2.py tests/test_pi05_multi_math.py \
-    tests/test_pi05_multi_model.py tests/test_kv_tools.py tests/test_pi05_cfgpp.py tests/test_pi05_absent.py
-) > "$OUT/model_tests.log" 2>&1
-echo "model tests exit $? : $(tail -1 "$OUT/model_tests.log")" >> "$SUMMARY"
+  for file in test_controls_v2 test_pi05_multi_math test_pi05_multi_model test_kv_tools test_pi05_cfgpp test_pi05_absent; do
+    "$PY" -m pytest -q -p no:cacheprovider "tests/$file.py" > "$OUT/$file.log" 2>&1
+    echo "$file exit $? : $(tail -1 "$OUT/$file.log")" >> "$SUMMARY"
+  done
+)
 
 aa() {
   GPUS="${GPUS[1]}" SLOTS=2 TASKS=0 TRIALS=2 PORT_BASE=8100 scripts/run_pi05_cells.sh "b0/aa$1_1" baseline,negative-step_w2 &
