@@ -21,9 +21,9 @@ OUT = HERE / "figures"
 INK, MUTED, GRID, SURFACE = "#191919", "#666666", "#e3e3e3", "#ffffff"
 BLUE, ORANGE, AQUA, NEUTRAL = "#257de0", "#f47230", "#00b894", "#8a8a8a"
 SEQUENTIAL = LinearSegmentedColormap.from_list("blue", ["#ffffff", "#cce3fd", "#84b9f3", "#338ced", "#1757ac", "#0e3d7e"])
-FAMILY = {"none": NEUTRAL, "final chunk": ORANGE, "per step": BLUE, "per step, gated": AQUA}
+FAMILY = {"no guidance": NEUTRAL, "final chunk": ORANGE, "per step": BLUE, "per step, gated": AQUA}
 EXISTING = [
-    ("baseline", "none", 26, 500, 494, 500),
+    ("baseline", "no guidance", 26, 500, 494, 500),
     ("mask w1.5", "final chunk", 40, 500, 474, 500),
     ("negative w2", "final chunk", 82, 500, 388, 500),
     ("paraphrase w2", "final chunk", 97, 500, 396, 500),
@@ -81,7 +81,9 @@ def pareto(args):
         ax.errorbar(x, y, xerr=[[x - 100 * xlo], [100 * xhi - x]], yerr=[[y - 100 * ylo], [100 * yhi - y]],
                     color=FAMILY[family], linewidth=1, zorder=2)
         ax.scatter([x], [y], s=64, color=FAMILY[family], edgecolor=SURFACE, linewidth=2, zorder=3)
-        ax.annotate(label, (x, y), textcoords="offset points", xytext=(8, 6), color=INK, fontsize=9)
+        right = x > 97
+        ax.annotate(label, (x, y), textcoords="offset points", xytext=(-8, 9) if right else (8, 6),
+                    ha="right" if right else "left", color=INK, fontsize=9)
     handles = [plt.Line2D([], [], marker="o", linestyle="", color=c, markersize=8, label=f) for f, c in FAMILY.items()
                if any(p[1] == f for p in points)]
     handles.append(plt.Line2D([], [], color=MUTED, linewidth=1.2, linestyle=(0, (4, 3)), label="Pareto frontier"))
