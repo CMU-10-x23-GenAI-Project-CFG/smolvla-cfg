@@ -14,6 +14,11 @@ TRIALS="${TRIALS:-10}"
 TASKS="${TASKS:-0 1 2 3 4 5 6 7 8 9}"
 SUITE="${SUITE:-libero_cf_object}"
 OUT="$REPO/results/$ROOT"
+JOB_PORTS=0
+if [ -n "${SLURM_JOB_ID:-}" ]; then
+  JOB_PORTS=$((2000 + (SLURM_JOB_ID % 1000) * 50))
+  sleep $(( (${PORT_BASE:-8000} - 8000) * 2 ))
+fi
 mkdir -p "$OUT"
 
 cell() {
@@ -72,7 +77,7 @@ for w in $(seq 0 $((n - 1))); do
   (
     for i in $(seq "$w" "$n" $((${#cells[@]} - 1))); do
       set -- ${cells[$i]}
-      cell "$1" "$2" "${workers[$w]}" $((${PORT_BASE:-8000} + w))
+      cell "$1" "$2" "${workers[$w]}" $((${PORT_BASE:-8000} + JOB_PORTS + w))
     done
   ) &
 done
