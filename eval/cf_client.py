@@ -79,16 +79,31 @@ def render(env, camera, size):
 
 def watch_sampling(env):
     inner = env.env
+    holder = getattr(inner, "_cf_sampling", None)
+    if holder is None:
+        holder = {"pre": None, "forced": False, "qpos": None}
+        pre_action, update = inner._pre_action, inner._update_observables
+
+        def watched_pre_action(action, policy_step=False):
+            holder["pre"] = inner.sim.data.qpos.copy()
+            return pre_action(action, policy_step)
+
+        def watched_update(force=False):
+            holder["forced"] = force
+            update(force=force)
+            holder["forced"] = False
+
+        inner._pre_action, inner._update_observables, inner._cf_sampling = watched_pre_action, watched_update, holder
     observable = inner._observables["agentview_image"]
     original = observable._sensor
-    holder = {"qpos": inner.sim.data.qpos.copy()}
 
     @functools.wraps(original)
     def sensor(obs_cache):
-        holder["qpos"] = inner.sim.data.qpos.copy()
+        holder["qpos"] = inner.sim.data.qpos.copy() if holder["forced"] or holder["pre"] is None else holder["pre"]
         return original(obs_cache)
 
     observable._sensor = sensor
+    holder["qpos"] = inner.sim.data.qpos.copy()
     return holder
 
 
