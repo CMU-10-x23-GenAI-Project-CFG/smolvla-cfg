@@ -264,7 +264,13 @@ def down(args):
     entry = state.pop(args.profile, None)
     if entry is None:
         raise SystemExit(f"no {args.profile} instance recorded")
-    vast("destroy", "instance", str(entry["id"]), raw=False)
+    vast("destroy", "instance", str(entry["id"]), "-y", raw=False)
+    for _ in range(12):
+        if all(i["id"] != entry["id"] for i in vast("show", "instances")):
+            break
+        time.sleep(5)
+    else:
+        raise SystemExit(f"instance {entry['id']} is still listed after destroy; check the vast.ai console")
     hours = (time.time() - entry["started"]) / 3600
     COSTS.parent.mkdir(parents=True, exist_ok=True)
     with open(COSTS, "a") as f:
