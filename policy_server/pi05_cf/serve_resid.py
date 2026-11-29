@@ -33,13 +33,13 @@ class Pi05Resid(Pi05Multi):
         self.tool = resid.Resid(self)
         self.vectors = dict(np.load(DIRECTIONS)) if DIRECTIONS.exists() else None
 
-    def delta(self, obs, prefix, arm, layer, scale):
+    def delta(self, obs, inputs, prefix, arm, layer, scale):
         if arm == "residsae":
             objects = [str(o) for o in self.vectors["objects"]]
             name = str(obs.get("instructed") or "") or self.scene(obs)["instructed"]
             direction = self.vectors[f"seen_dir{layer}"][objects.index(name)]
             return scale * float(self.vectors[f"norm{layer}"]) * direction.reshape(1, 1, -1)
-        other = self.tool.prefix([self.prepare(obs, self.null_prompt(obs, ARMS[arm]))])
+        other = self.tool.prefix([self.null_inputs(obs, inputs, ARMS[arm])])
         _, mine = self.tool.states(prefix, taps=(layer,), stop=layer)
         _, theirs = self.tool.states(other, taps=(layer,), stop=layer)
         gap = np.array(mine[layer].astype(jnp.float32) - theirs[layer].astype(jnp.float32))
@@ -52,7 +52,7 @@ class Pi05Resid(Pi05Multi):
         arm, layer = parse(null)
         inputs = self.prepare(obs)
         prefix = self.tool.prefix([inputs])
-        cache, _ = self.tool.states(prefix, delta=self.delta(obs, prefix, arm, layer, scale), layer=layer)
+        cache, _ = self.tool.states(prefix, delta=self.delta(obs, inputs, prefix, arm, layer, scale), layer=layer)
         return self.infer_caches(inputs, [cache], np.ones((STEPS, 1), dtype=np.float32))
 
 
