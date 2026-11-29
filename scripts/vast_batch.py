@@ -32,7 +32,8 @@ EXCLUDES = ["/envs", "/.git", "/rollouts", "/reports", "/research_notes", "/thir
             "/PLAN.md", "/DESIGN.md", "/handover*.md", "/results_so_far.md"]
 CODE_IN_RESULTS = ["analysis_v2", "pi05_probe"]
 GENERATED = ["*.npz", "/results/pi05_probe/obs", "/results/pi05_probe/chunks", "/results/pi05_probe/routes",
-             "/results/pi05_probe/logs", "/results/pi05_probe/report.md", "/results/analysis_v2/figures"]
+             "/results/pi05_probe/logs", "/results/pi05_probe/*.md", "/results/pi05_probe/*.json",
+             "/results/pi05_probe/transplant", "/results/analysis_v2/figures"]
 FETCH = {
     "tokenizer": "download.maybe_download('gs://big_vision/paligemma_tokenizer.model', gs={'token': 'anon'})",
     "pi05_libero": "download.maybe_download('gs://openpi-assets/checkpoints/pi05_libero')",
