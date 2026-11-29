@@ -17,5 +17,12 @@ GPUS="$CF_GPUS" SLOTS="$SLOTS" PORT_BASE=8000 SUITE=libero_cf_object scripts/run
 GPUS="$STD_GPUS" SLOTS="$SLOTS" PORT_BASE=8100 SUITE=libero_object scripts/run_pi05_cells.sh "$STD_ROOT" \
   baseline,swapsame1_w1,swapsame2_w1,swapother1_w1,swapother2_w1,negative-gate_w3,opgmask_w2 &
 wait
-GPUS="$ALL_GPUS" SLOTS=1 PORT_BASE=8200 SUITE=libero_cf_object scripts/run_pi05_cells.sh "$CF_ROOT" va_w1.5
+echo "$(date '+%F %T') B1 PHASE 1 DONE" >> "$REPO/results/$CF_ROOT/cells.log"
+first="${CF_GPUS%% *}"
+VA_GPU="$first" TEST_GPU="$first" scripts/b0_va.sh
+if grep -q "test_pi05_va exit 0" "$REPO/results/b0/summary.txt" && grep -q "smoke_va: ok=1 failed=0" "$REPO/results/b0/summary.txt"; then
+  GPUS="$ALL_GPUS" SLOTS=1 PORT_BASE=8200 SUITE=libero_cf_object scripts/run_pi05_cells.sh "$CF_ROOT" va_w1.5
+else
+  echo "$(date '+%F %T') VA checks failed, va_w1.5 not run" >> "$REPO/results/$CF_ROOT/cells.log"
+fi
 echo "$(date '+%F %T') B1 DONE" >> "$REPO/results/$CF_ROOT/cells.log"
