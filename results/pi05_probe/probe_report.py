@@ -137,8 +137,8 @@ def binding(tasks, k=8, phase=0):
                 cells += ["-", "-"]
                 continue
             cover = data["patches"][rows][:, names.index(body(obj))].reshape(rows.sum(), -1)
-            top = cover.max(axis=1, keepdims=True)
-            mask = (cover >= np.minimum(0.25, 0.5 * top)) & (top > 0)
+            peak = cover.max(axis=1, keepdims=True)
+            mask = (cover >= np.minimum(0.25, 0.5 * peak)) & (peak > 0)
             hit = np.take_along_axis(mask, top, axis=1).mean()
             cells += [f"{100 * hit:.1f}%", f"{100 * mask.mean():.1f}%"]
             if obj == entry["instructed"]:
