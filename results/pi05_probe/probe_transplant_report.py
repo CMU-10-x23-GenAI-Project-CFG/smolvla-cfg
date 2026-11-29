@@ -164,6 +164,45 @@ def report_transplant(files, holds):
           "fidelity" + (": " + ", ".join(faithful) if faithful else ""))
 
 
+def report_prompt_dependence(files, arms):
+    rows = {}
+    for path in files:
+        data = np.load(path)
+        if "raw/instr/x" not in data.files or "raw/trained/x" not in data.files:
+            continue
+        entry = V2["tasks"][str(data["task_key"])]
+        names = [str(n) for n in data["names"]]
+        shared, first, second = np.intersect1d(data["index/instr"], data["index/trained"], return_indices=True)
+        if not len(shared):
+            continue
+        eef = data["eef/instr"][first]
+        positions = data["positions/instr"][first]
+        targets = {"instructed": positions[:, names.index(body(entry["instructed"]))] - eef,
+                   "scene target": positions[:, names.index(body(entry["distractor"]))] - eef}
+        for arm in arms:
+            keys = [f"raw/instr/{arm}", f"raw/trained/{arm}", f"norm/instr/{arm}", f"norm/trained/{arm}"]
+            if not all(key in data.files for key in keys):
+                continue
+            row = rows.setdefault(arm, {"stuck": [], "moving": []})
+            values = [float(cosine(data[keys[i]][[first, second][i]], targets[t], 10).mean())
+                      for i in range(2) for t in ("instructed", "scene target")]
+            values.append(distance(data[keys[2]][first], data[keys[3]][second]))
+            row["stuck" if is_stuck(path.stem) else "moving"].append(values)
+    if not rows:
+        return
+    print("\n**T3 control: does a transplant arm still follow the prompt?** (same CF start states and noise under the "
+          "instructed prompt and under the scene's trained prompt; cosine of the 10-step plan to each object; the last "
+          "column is the distance between the arm's two chunks, which for `x` is the size of the prompt's effect)\n")
+    print("| Arm | Tasks | instructed prompt: cos to instructed | cos to scene target | trained prompt: cos to instructed | "
+          "cos to scene target | distance between the two prompts |")
+    print("|---|---|---|---|---|---|---|")
+    for arm, groups in rows.items():
+        for group, values in groups.items():
+            if values:
+                mean = np.mean(values, axis=0)
+                print(f"| {arm} | {group} | {mean[0]:+.2f} | {mean[1]:+.2f} | {mean[2]:+.2f} | {mean[3]:+.2f} | {mean[4]:.2f} |")
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--root", default=str(HERE / "transplant"))
@@ -174,6 +213,9 @@ def main():
     files = sorted((root / "swap").glob("*.npz"))
     holds = report_fidelity(files)
     report_transplant(files, holds)
+    report_prompt_dependence(files, ["x", "state|direct|image|all|KV", "state|direct|image|all|V", "plain|direct|image|all|KV",
+                                     "state|mapped|image|all|KV", "state|linear|image|all|KV", "state|direct|image|12-17|KV",
+                                     "state|direct|base|all|KV", "state|linear|base|all|KV"])
 
 
 if __name__ == "__main__":
