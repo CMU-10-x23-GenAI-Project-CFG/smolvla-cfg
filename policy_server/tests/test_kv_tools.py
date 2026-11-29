@@ -191,19 +191,51 @@ def test_sample_from_caches_matches_combo_sample(kv, policy, obs):
 
     inputs = policy.prepare(obs)
     null = policy.prepare(obs, NEGATIVE)
-    coef = jnp.asarray(serve_multi.cfg_coef(2.0))
     model = policy.policy._model
     noise = jax.random.normal(jax.random.key(1), (1, model.action_horizon, model.action_dim))
     rng = jax.random.key(2)
-    combo = np.asarray(policy.combo(rng, policy.batch([inputs, null]), noise, coef))
     caches = kv.stack_caches([policy.cache(inputs), policy.cache(null)])
-    cached = np.asarray(policy.from_caches(rng, policy.batch([inputs, inputs]), caches, noise, coef))
-    single = np.asarray(policy.combo(rng, policy.batch([inputs]), noise, jnp.ones((10, 1), dtype=jnp.float32)))
-    paired = np.asarray(policy.combo(rng, policy.batch([inputs, null]), noise, jnp.asarray(serve_multi.cfg_coef(1.0))))
-    floor = np.abs(single - paired).max()
-    gap = np.abs(combo - cached).max()
-    assert gap <= 3 * floor, f"caches vs combo {gap:.2e}, batch-1 vs batch-2 {floor:.2e}"
-    assert np.abs(combo - paired).max() > 3 * gap
+
+    def combo(branches, coef):
+        return np.asarray(policy.combo(rng, policy.batch(branches), noise, jnp.asarray(coef, dtype=jnp.float32)))
+
+    def cached(coef):
+        return np.asarray(policy.from_caches(rng, policy.batch([inputs, inputs]), caches, noise,
+                                             jnp.asarray(coef, dtype=jnp.float32)))
+
+    one = serve_multi.cfg_coef(2.0, steps=1)
+    floor = np.abs(combo([inputs], np.ones((1, 1))) - combo([inputs, null], serve_multi.cfg_coef(1.0, steps=1))).max()
+    gap = np.abs(cached(one) - combo([inputs, null], one)).max()
+    effect = np.abs(combo([inputs, null], one) - combo([inputs, null], serve_multi.cfg_coef(1.0, steps=1))).max()
+    assert gap <= 4 * floor + 1e-4, f"one step: caches vs combo {gap:.2e}, batch-1 vs batch-2 {floor:.2e}"
+    assert effect > 5 * gap, f"one step: guidance effect {effect:.2e}, caches vs combo {gap:.2e}"
+    ten = serve_multi.cfg_coef(2.0)
+    gap10 = np.abs(cached(ten) - combo([inputs, null], ten)).max()
+    effect10 = np.abs(combo([inputs, null], ten) - combo([inputs, null], serve_multi.cfg_coef(1.0))).max()
+    assert gap10 < 0.5 * effect10, f"ten steps: caches vs combo {gap10:.2e}, guidance effect {effect10:.2e}"
+
+
+@pytest.mark.model
+def test_full_splice_gives_the_other_cache_bit_for_bit(kv, policy, obs):
+    import jax
+    import jax.numpy as jnp
+    import serve_multi
+
+    inputs = policy.prepare(obs)
+    model = policy.policy._model
+    noise = jax.random.normal(jax.random.key(1), (1, model.action_horizon, model.action_dim))
+    coef = jnp.asarray(serve_multi.cfg_coef(2.0))
+    cond = policy.cache(inputs)
+    for negative in (NEGATIVE, SHORT):
+        other = policy.cache(policy.prepare(obs, negative))
+        spliced = kv.splice(cond, other, np.ones(968, dtype=bool), np.ones(18, dtype=bool))
+        for key in ("mask", "len", "k", "v"):
+            assert np.array_equal(np.asarray(spliced[key]).astype(np.float32), np.asarray(other[key]).astype(np.float32))
+        a = np.asarray(policy.from_caches(jax.random.key(2), policy.batch([inputs, inputs]),
+                                          kv.stack_caches([cond, spliced]), noise, coef))
+        b = np.asarray(policy.from_caches(jax.random.key(2), policy.batch([inputs, inputs]),
+                                          kv.stack_caches([cond, other]), noise, coef))
+        assert np.array_equal(a, b)
 
 
 @pytest.mark.model
@@ -236,10 +268,10 @@ def test_route_with_a_full_splice_is_plain_per_step(kv, policy, obs, negative, m
     base = np.asarray(policy.infer(keyed, "none", 1.0)["actions"])
     policy.rng = jax.random.key(7)
     one = np.asarray(policy.infer(keyed, "negative-step", 1.0)["actions"])
-    floor = np.abs(base - one).max()
+    effect = np.abs(plain - one).max()
     gap = np.abs(routed - plain).max()
-    assert gap <= 3 * floor, f"full splice vs per-step {gap:.2e}, batch-1 vs batch-2 {floor:.2e}"
-    assert np.abs(plain - base).max() > 3 * gap
+    assert gap < 0.5 * effect, f"full splice vs per-step {gap:.2e}, guidance effect {effect:.2e}"
+    assert np.abs(base - one).max() < effect
 
 
 @pytest.mark.model

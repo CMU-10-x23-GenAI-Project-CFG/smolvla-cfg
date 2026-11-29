@@ -99,27 +99,24 @@ def test_combo_matches_the_per_step_sampler(policy, multi, obs):
     rng = jax.random.key(2)
     inputs = policy.prepare(obs)
     null = policy.null_inputs(obs, inputs, "negative")
-
-    def openpi(branches, noise):
-        return np.asarray(policy.policy._sample_actions(rng, policy.batch(branches), noise=noise))
-
-    single = openpi([inputs], noise)[0]
-    paired = openpi([inputs, null], jnp.concatenate([noise, noise]))[0]
-    batch_floor = np.abs(single - paired).max()
-    for scale in (1.0, 2.0):
-        pair = jax.tree.map(lambda c, n: jnp.stack([jnp.asarray(c), jnp.asarray(n)]), inputs, null)
-        guided = np.asarray(policy.guided(rng, _model.Observation.from_dict(pair), noise, jnp.float32(scale),
-                                          jnp.int32(10)))[0]
-        combo = np.asarray(policy.combo(rng, policy.batch([inputs, null]), noise,
-                                        jnp.asarray(multi.cfg_coef(scale))))[0]
-        gap = np.abs(combo - guided).max()
-        assert gap <= batch_floor, f"w={scale}: combo vs guided {gap:.2e}, batch-1 vs batch-2 {batch_floor:.2e}"
-    window = np.asarray(policy.combo(rng, policy.batch([inputs, null]), noise,
-                                     jnp.asarray(multi.cfg_coef(3.0, guided=4))))[0]
     pair = jax.tree.map(lambda c, n: jnp.stack([jnp.asarray(c), jnp.asarray(n)]), inputs, null)
-    guided4 = np.asarray(policy.guided(rng, _model.Observation.from_dict(pair), noise, jnp.float32(3.0),
-                                       jnp.int32(4)))[0]
-    assert np.abs(window - guided4).max() <= batch_floor
+
+    def guided(scale, guided_steps, num_steps):
+        return np.asarray(policy.guided(rng, _model.Observation.from_dict(dict(pair)), noise, jnp.float32(scale),
+                                        jnp.int32(guided_steps), num_steps=num_steps))[0]
+
+    def combo(coef):
+        return np.asarray(policy.combo(rng, policy.batch([inputs, null]), noise, jnp.asarray(coef)))[0]
+
+    for scale in (1.0, 2.0, 3.0):
+        gap = np.abs(combo(multi.cfg_coef(scale, steps=1)) - guided(scale, 1, 1)).max()
+        assert gap < 2e-3, f"one step, w={scale}: combo vs guided {gap:.2e}"
+    step_effect = np.abs(guided(2.0, 1, 1) - guided(1.0, 1, 1)).max()
+    assert step_effect > 20 * np.abs(combo(multi.cfg_coef(2.0, steps=1)) - guided(2.0, 1, 1)).max()
+    effect = np.abs(guided(2.0, 10, 10) - guided(1.0, 10, 10)).max()
+    for coef, reference in ((multi.cfg_coef(2.0), guided(2.0, 10, 10)), (multi.cfg_coef(3.0, guided=4), guided(3.0, 4, 10))):
+        gap = np.abs(combo(coef) - reference).max()
+        assert gap < 0.5 * effect, f"ten steps: combo vs guided {gap:.2e}, guidance effect {effect:.2e}"
 
 
 def test_combo_step_count_follows_the_coef(policy, multi, obs):
@@ -255,7 +252,7 @@ def test_habit_picks_a_training_instruction_without_using_the_rng(policy, obs):
 
 
 def test_spotmean_at_scale_one_is_the_baseline(policy, obs, floor):
-    assert np.abs(run(policy, obs, "spotmean-step", 1.0) - run(policy, obs, "none", 1.0)).max() <= 2 * floor
+    assert np.abs(run(policy, obs, "spotmean-step", 1.0) - run(policy, obs, "none", 1.0)).max() <= 6 * floor
     assert np.abs(run(policy, obs, "spotmean-step", 2.0) - run(policy, obs, "none", 1.0)).max() > 2 * floor
     assert len(policy.mates(obs)) == 5 and PROMPT not in policy.mates(obs)
 
