@@ -188,7 +188,7 @@ def fetch(args):
     if calls:
         ssh(entry, f"cd {openpi} && .venv/bin/python -c {shlex.quote('from openpi.shared import download; ' + calls)}")
     if "va" in wanted:
-        ssh(entry, f"cd {openpi} && .venv/bin/python -c \"from huggingface_hub import snapshot_download; "
+        ssh(entry, f"cd {openpi} && HF_HUB_DISABLE_XET=1 .venv/bin/python -c \"from huggingface_hub import snapshot_download; "
                    "snapshot_download('VLA-CF/pi05-libero-VA', local_dir='/root/.cache/openpi/VLA-CF/pi05-libero-VA')\"")
 
 
