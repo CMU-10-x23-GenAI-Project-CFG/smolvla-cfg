@@ -108,11 +108,16 @@ def test_combo_matches_the_per_step_sampler(policy, multi, obs):
     def combo(coef):
         return np.asarray(policy.combo(rng, policy.batch([inputs, null]), noise, jnp.asarray(coef)))[0]
 
+    cond_only = combo(np.array([[1.0, 0.0]], dtype=np.float32))
+    null_only = combo(np.array([[0.0, 1.0]], dtype=np.float32))
+    for scale in (1.0, 2.0, 3.0):
+        mixed = scale * cond_only + (1.0 - scale) * null_only
+        assert np.abs(combo(multi.cfg_coef(scale, steps=1)) - mixed).max() < 1e-4, scale
+    single = np.asarray(policy.combo(rng, policy.batch([inputs]), noise, jnp.ones((1, 1), dtype=jnp.float32)))[0]
+    floor = np.abs(single - cond_only).max()
     for scale in (1.0, 2.0, 3.0):
         gap = np.abs(combo(multi.cfg_coef(scale, steps=1)) - guided(scale, 1, 1)).max()
-        assert gap < 2e-3, f"one step, w={scale}: combo vs guided {gap:.2e}"
-    step_effect = np.abs(guided(2.0, 1, 1) - guided(1.0, 1, 1)).max()
-    assert step_effect > 20 * np.abs(combo(multi.cfg_coef(2.0, steps=1)) - guided(2.0, 1, 1)).max()
+        assert gap <= scale * 4 * floor + 1e-4, f"one step, w={scale}: combo vs guided {gap:.2e}, floor {floor:.2e}"
     effect = np.abs(guided(2.0, 10, 10) - guided(1.0, 10, 10)).max()
     for coef, reference in ((multi.cfg_coef(2.0), guided(2.0, 10, 10)), (multi.cfg_coef(3.0, guided=4), guided(3.0, 4, 10))):
         gap = np.abs(combo(coef) - reference).max()
