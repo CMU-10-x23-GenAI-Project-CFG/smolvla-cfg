@@ -13,6 +13,7 @@ SPOTS = {k: np.array(v) for k, v in V2["spots"].items()}
 POSITIONS = HERE / "init_positions.json"
 EPISODE = re.compile(r"rollout_(.+)_(\d{3})_(success|failure)")
 CELL = re.compile(r"attempt_t(\d+)(?:_(.+))?$")
+RECEPTACLES = ("basket_1", "plate_1")
 ON = 0.04
 NEAR = 0.08
 _positions = None
@@ -39,7 +40,7 @@ def init_positions(task_key, episode):
         _positions = json.loads(POSITIONS.read_text()) if POSITIONS.exists() else {}
     per_episode = _positions.get(task_key)
     if per_episode is not None and episode < len(per_episode):
-        return {name: np.array(xy[:2]) for name, xy in per_episode[episode].items()}
+        return {name: np.array(xy[:2]) for name, xy in per_episode[episode].items() if name not in RECEPTACLES}
     return {body(name): np.array(xy) for name, xy in TASKS[task_key].get("positions", {}).items()}
 
 

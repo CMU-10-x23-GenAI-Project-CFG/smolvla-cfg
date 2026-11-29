@@ -244,6 +244,13 @@ def pull(args):
         down(args)
 
 
+def put(args):
+    entry = instance(args.profile)
+    for root in args.roots:
+        rsync(entry, f"{REPO}/results/{root}", f"root@{entry['host']}:{REMOTE}/results/",
+              ["--exclude=*.mp4", "--exclude=*.ply", "--exclude=server.log", "--copy-links"])
+
+
 def get(args):
     entry = instance(args.profile)
     pathlib.Path(args.target).parent.mkdir(parents=True, exist_ok=True)
@@ -287,6 +294,8 @@ def main():
     p = sub.add_parser("pull")
     p.add_argument("roots", nargs="+")
     p.add_argument("--keep", action="store_true")
+    p = sub.add_parser("put")
+    p.add_argument("roots", nargs="+")
     p = sub.add_parser("get")
     p.add_argument("source")
     p.add_argument("target")
@@ -295,7 +304,7 @@ def main():
     if getattr(args, "command", None) and args.command[0] == "--":
         args.command = args.command[1:]
     {"up": up, "setup": setup, "fetch": fetch, "sync": sync, "exec": execute, "run": run, "status": status,
-     "pull": pull, "get": get, "down": down}[args.action](args)
+     "pull": pull, "put": put, "get": get, "down": down}[args.action](args)
 
 
 if __name__ == "__main__":
