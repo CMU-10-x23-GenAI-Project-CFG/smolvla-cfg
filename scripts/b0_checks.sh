@@ -95,13 +95,9 @@ smoke+=($!)
 wait "${smoke[@]}"
 wait "$tests"
 
-while [ -n "${VA_WAIT_LOG:-}" ] && ! grep -q VA_DONE "$VA_WAIT_LOG"; do
-  sleep 20
-done
-: > "$OUT/vram.log"
-model_test test_pi05_multi_model test_pi05_va -k va_mix
-GPUS="${GPUS[1]}" SLOTS=1 TASKS=0 TRIALS=2 PORT_BASE=8600 scripts/run_pi05_cells.sh b0/smoke_va va_w1.5
-echo "  va_w1.5: $(peak "${GPUS[1]}" "$OUT/vram.log")" >> "$SUMMARY"
+if [ -z "${SKIP_VA:-}" ]; then
+  VA_GPU="${GPUS[1]}" TEST_GPU="${GPUS[0]}" scripts/b0_va.sh
+fi
 kill "$sampler" 2>/dev/null
 
 for log in "$OUT"/smoke*/cells.log "$OUT"/vram/cells.log; do
