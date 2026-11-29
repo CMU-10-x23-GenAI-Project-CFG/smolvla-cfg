@@ -27,6 +27,7 @@ for suite in libero_cf_object libero_object; do
 done
 wait
 echo "$(date '+%F %T') dumps: $(ls "$PROBE/obs" | wc -l) files" >> "$PROBE/logs/progress.txt"
+[ -n "${DUMP_ONLY:-}" ] && exit 0
 
 export PYTHONPATH="$REPO/third_party/libero-cf/openpi-cf/src" XLA_PYTHON_CLIENT_PREALLOCATE=false HF_HUB_OFFLINE=1
 for s in $(seq 0 $((n - 1))); do
