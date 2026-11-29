@@ -57,11 +57,11 @@ cell() {
       grep -q "Final results for task" "$log" && status=ok || status="client exited"
     fi
   done
-  vram=$(nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader 2>/dev/null | grep "^$server," | cut -d' ' -f2-)
+  vram=$(nvidia-smi --query-gpu=memory.used --format=csv,noheader -i "$gpu" 2>/dev/null)
   kill "$client" "$server" 2>/dev/null; sleep 2; kill -9 "$client" "$server" 2>/dev/null
   wait "$client" "$server" 2>/dev/null
   minutes=$(( ($(date +%s) - start) / 60 ))
-  echo "$(date '+%F %T') $status after ${minutes} min, vram ${vram:-unknown}" >> "$out/cell.txt"
+  echo "$(date '+%F %T') $status after ${minutes} min, gpu memory ${vram:-unknown}" >> "$out/cell.txt"
   echo "$(date '+%F %T') $config ${name#attempt_} gpu=$gpu $status ${minutes}min" >> "$OUT/cells.log"
 }
 

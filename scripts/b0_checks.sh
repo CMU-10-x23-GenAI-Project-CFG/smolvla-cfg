@@ -13,11 +13,8 @@ export SERVER=serve_multi.py
 
 (
   while true; do
-    nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader | while IFS=, read -r pid mem; do
-      job=$(tr '\0' ' ' < "/proc/$pid/cmdline" 2>/dev/null | grep -o -- '--jobs [^ ]*' | cut -d: -f2)
-      [ -n "$job" ] && echo "$(date '+%T') $job$mem"
-    done >> "$OUT/vram.log"
-    sleep 15
+    nvidia-smi --query-gpu=index,memory.used --format=csv,noheader,nounits | sed "s/^/$(date '+%T') /" >> "$OUT/vram.log"
+    sleep 5
   done
 ) &
 sampler=$!
@@ -46,6 +43,23 @@ if ! aa ""; then
   echo "XLA_FLAGS=$XLA_FLAGS for the smoke runs" >> "$SUMMARY"
 fi
 
+VRAM_CONFIGS=(baseline negative-step_w2 did-step_w2 spotmean-step_w2 selfneg-step_w2)
+: > "$OUT/vram_map.txt"
+for i in 0 1 2 3 4; do
+  gpu="${GPUS[$((i + 3))]}"
+  echo "$gpu ${VRAM_CONFIGS[$i]}" >> "$OUT/vram_map.txt"
+  GPUS="$gpu" SLOTS=1 PAIRS=0 TRIALS=1 PORT_BASE=$((8900 + 10 * i)) scripts/run_cells_v2.sh b0/vram "${VRAM_CONFIGS[$i]}" &
+done
+echo "${GPUS[0]} va_w1.5" >> "$OUT/vram_map.txt"
+GPUS="${GPUS[0]}" SLOTS=1 TASKS=0 TRIALS=1 PORT_BASE=8990 scripts/run_pi05_cells.sh b0/vram_va va_w1.5 &
+wait
+cp "$OUT/vram.log" "$OUT/vram_single.log"
+echo "peak GPU memory with one server and one client per GPU (MiB):" >> "$SUMMARY"
+while read -r gpu config; do
+  peak=$(awk -F'[ ,]+' -v g="$gpu" '$2 == g && $3 > m {m = $3} END {print m}' "$OUT/vram_single.log")
+  echo "  $config: $peak" >> "$SUMMARY"
+done < "$OUT/vram_map.txt"
+
 rest="${GPUS[*]:3}"
 GPUS="$rest" SLOTS=2 TASKS=0 TRIALS=2 PORT_BASE=8300 scripts/run_pi05_cells.sh b0/smoke_cf_object \
   absentsame1-step_w2,absentsame2-step_w2,absentother1-step_w2,absentother2-step_w2,oov-step_w2,negation_w1,baseline20_w1,negative-gate_w3,opgmask_w2 &
@@ -66,6 +80,4 @@ for log in "$OUT"/smoke*/cells.log; do
   echo "$(basename "$(dirname "$log")"): ok=$(grep -c ' ok ' "$log") failed=$(grep -cE 'exited|exception' "$log")" >> "$SUMMARY"
 done
 grep -h "episode .* starts" "$OUT"/smoke*/negative-gate_w3/attempt_t00/server.log | sort | uniq -c >> "$SUMMARY"
-echo "peak VRAM per job (MiB):" >> "$SUMMARY"
-awk '{m[$2] = ($3 > m[$2]) ? $3 : m[$2]} END {for (j in m) print "  " j, m[j]}' "$OUT/vram.log" | sort >> "$SUMMARY"
 echo "B0 DONE $(date '+%F %T')" >> "$SUMMARY"
