@@ -132,7 +132,7 @@ def cache_methods(policy, obs, entry, caches, inputs, record, names):
     instructed = entry.get("instructed")
     body = instructed.replace(" ", "_") + "_1" if instructed else None
     if body in names:
-        patches = record["patches"][names.index(body)] > 0.25
+        patches = kv_tools.object_patches(record["patches"][names.index(body)])
         extra["seg"] = policy.cache(inputs, kv_tools.keep_from_patches(patches, num_tokens=tokens))
         plan["segmask-step"] = (["cond", "seg"], pair)
     return extra, plan, scores

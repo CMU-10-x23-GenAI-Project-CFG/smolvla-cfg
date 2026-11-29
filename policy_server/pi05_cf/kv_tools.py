@@ -200,6 +200,12 @@ def patch_grid(mask, size=224):
     return resized.reshape(GRID, cell, GRID, cell).mean(axis=(1, 3))
 
 
+def object_patches(cover, floor=0.25):
+    cover = np.asarray(cover, dtype=np.float32)
+    top = float(cover.max())
+    return cover >= min(floor, 0.5 * top) if top > 0 else np.zeros(cover.shape, dtype=bool)
+
+
 def find_span(tokens, part):
     tokens, part = [int(t) for t in tokens], [int(t) for t in part]
     starts = [i for i in range(len(tokens) - len(part) + 1) if tokens[i:i + len(part)] == part]

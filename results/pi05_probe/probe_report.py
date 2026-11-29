@@ -136,7 +136,9 @@ def binding(tasks, k=8, phase=0):
             if obj is None:
                 cells += ["-", "-"]
                 continue
-            mask = data["patches"][rows][:, names.index(body(obj))].reshape(rows.sum(), -1) > 0.25
+            cover = data["patches"][rows][:, names.index(body(obj))].reshape(rows.sum(), -1)
+            top = cover.max(axis=1, keepdims=True)
+            mask = (cover >= np.minimum(0.25, 0.5 * top)) & (top > 0)
             hit = np.take_along_axis(mask, top, axis=1).mean()
             cells += [f"{100 * hit:.1f}%", f"{100 * mask.mean():.1f}%"]
             if obj == entry["instructed"]:
@@ -226,21 +228,29 @@ def procrustes(base_path, libero_path):
     base, tuned = np.load(base_path)["vocabulary"].astype(np.float64), np.load(libero_path)["vocabulary"].astype(np.float64)
     if base.size == 0 or tuned.size == 0:
         return
-    print(f"\n**Procrustes fit, base to LIBERO name-token K and V** ({base.shape[0]} nouns; R² of the best rotation "
-          "fitted on half the nouns, scored on the other half)\n")
-    print("| Layer | K | V |")
+    rank = min(32, base.shape[0] // 4)
+    print(f"\n**Base to LIBERO name-token K and V** ({base.shape[0]} nouns; linear CKA over all nouns, and R² of an "
+          f"orthogonal Procrustes map in the top-{rank} principal subspace, fitted on half the nouns and scored on the "
+          "other half)\n")
+    print("| Layer | K: CKA / Procrustes R² | V: CKA / Procrustes R² |")
     print("|---|---|---|")
     half = np.arange(base.shape[0]) % 2 == 0
     for layer in range(base.shape[1]):
         cells = []
         for part in range(2):
             a, b = base[:, layer, part], tuned[:, layer, part]
+            ac, bc = a - a.mean(0), b - b.mean(0)
+            cka = np.linalg.norm(ac.T @ bc) ** 2 / (np.linalg.norm(ac.T @ ac) * np.linalg.norm(bc.T @ bc))
             ma, mb = a[half].mean(0), b[half].mean(0)
-            u, _, vt = np.linalg.svd((a[half] - ma).T @ (b[half] - mb))
-            predicted = (a[~half] - ma) @ (u @ vt) + mb
-            residual = ((b[~half] - predicted) ** 2).sum()
-            total = ((b[~half] - b[~half].mean(0)) ** 2).sum()
-            cells.append(f"{1 - residual / total:.3f}")
+            pa = np.linalg.svd(a[half] - ma, full_matrices=False)[2][:rank].T
+            pb = np.linalg.svd(b[half] - mb, full_matrices=False)[2][:rank].T
+            xa, xb = (a - ma) @ pa, (b - mb) @ pb
+            u, _, vt = np.linalg.svd(xa[half].T @ xb[half])
+            scale = np.trace((xa[half] @ u @ vt).T @ xb[half]) / np.trace(xa[half].T @ xa[half])
+            predicted = scale * xa[~half] @ (u @ vt)
+            residual = ((xb[~half] - predicted) ** 2).sum()
+            total = ((xb[~half] - xb[~half].mean(0)) ** 2).sum()
+            cells.append(f"{cka:.3f} / {1 - residual / total:.3f}")
         print(f"| {layer} | " + " | ".join(cells) + " |")
 
 

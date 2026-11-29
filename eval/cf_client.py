@@ -143,7 +143,9 @@ def patch_grid(mask):
 def object_patches(env, obs, name):
     segmentation = np.asarray(obs["agentview_segmentation_instance"]).squeeze()
     mask = segmentation == env.instance_to_id[name]
-    return patch_grid(np.ascontiguousarray(mask[::-1, ::-1])) > PATCH_COVER
+    cover = patch_grid(np.ascontiguousarray(mask[::-1, ::-1]))
+    top = float(cover.max())
+    return cover >= min(PATCH_COVER, 0.5 * top) if top > 0 else np.zeros(cover.shape, dtype=bool)
 
 
 def make_element(obs, prompt, size):
