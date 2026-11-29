@@ -91,11 +91,13 @@ def phase_units(phase, args=None):
         u += units(REPLICATION, "libero_cf_object", (10, 50), capture="success")
         u += units(REPLICATION, "libero_cf_spatial", (0, 50))
         return u
-    if phase == "p1-followup":
-        u = []
-        for name, (spec, tasks) in fitted_specs().items():  # fitted: screen (0-10) + confirm (10-50) together
+    if phase == "p1-fitted":  # fitted schedules: screen (0-10) + confirm (10-50) together; own job files because the
+        u = []                # fits finished after p1-followup was dealt to boxes
+        for name, (spec, tasks) in fitted_specs().items():
             u += units({name: spec}, "libero_cf_object", (0, 50), tasks=tasks)
-        u += units(CONFIRM, "libero_cf_object", (10, 50))
+        return u
+    if phase == "p1-followup":
+        u = units(CONFIRM, "libero_cf_object", (10, 50))
         u += units(TRANSFER_CF_SPATIAL, "libero_cf_spatial", (0, 20))
         u += units(TRANSFER_LIBERO_OBJECT, "libero_object", (0, 20))
         return u

@@ -1,0 +1,708 @@
+{
+ "model": "pi05",
+ "servers": 2,
+ "workers": 7,
+ "out": "results/part1",
+ "units": [
+  {
+   "name": "fitted-capture_tasks0-4",
+   "spec": "method=cfg,neg=train,sched=table,table=1.329:1.338:1.336:1.347:1.356:1.395:1.459:1.509:1.563:1.510",
+   "suite": "libero_cf_object",
+   "tasks": [
+    5
+   ],
+   "trials": [
+    0,
+    10
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "fitted-capture_tasks0-4",
+   "spec": "method=cfg,neg=train,sched=table,table=1.329:1.338:1.336:1.347:1.356:1.395:1.459:1.509:1.563:1.510",
+   "suite": "libero_cf_object",
+   "tasks": [
+    7
+   ],
+   "trials": [
+    0,
+    10
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "fitted-capture_tasks0-4",
+   "spec": "method=cfg,neg=train,sched=table,table=1.329:1.338:1.336:1.347:1.356:1.395:1.459:1.509:1.563:1.510",
+   "suite": "libero_cf_object",
+   "tasks": [
+    9
+   ],
+   "trials": [
+    0,
+    10
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "fitted-capture_tasks0-4",
+   "spec": "method=cfg,neg=train,sched=table,table=1.329:1.338:1.336:1.347:1.356:1.395:1.459:1.509:1.563:1.510",
+   "suite": "libero_cf_object",
+   "tasks": [
+    6
+   ],
+   "trials": [
+    10,
+    20
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "fitted-capture_tasks0-4",
+   "spec": "method=cfg,neg=train,sched=table,table=1.329:1.338:1.336:1.347:1.356:1.395:1.459:1.509:1.563:1.510",
+   "suite": "libero_cf_object",
+   "tasks": [
+    8
+   ],
+   "trials": [
+    10,
+    20
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "fitted-capture_tasks0-4",
+   "spec": "method=cfg,neg=train,sched=table,table=1.329:1.338:1.336:1.347:1.356:1.395:1.459:1.509:1.563:1.510",
+   "suite": "libero_cf_object",
+   "tasks": [
+    5
+   ],
+   "trials": [
+    20,
+    30
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "fitted-capture_tasks0-4",
+   "spec": "method=cfg,neg=train,sched=table,table=1.329:1.338:1.336:1.347:1.356:1.395:1.459:1.509:1.563:1.510",
+   "suite": "libero_cf_object",
+   "tasks": [
+    7
+   ],
+   "trials": [
+    20,
+    30
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "fitted-capture_tasks0-4",
+   "spec": "method=cfg,neg=train,sched=table,table=1.329:1.338:1.336:1.347:1.356:1.395:1.459:1.509:1.563:1.510",
+   "suite": "libero_cf_object",
+   "tasks": [
+    9
+   ],
+   "trials": [
+    20,
+    30
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "fitted-capture_tasks0-4",
+   "spec": "method=cfg,neg=train,sched=table,table=1.329:1.338:1.336:1.347:1.356:1.395:1.459:1.509:1.563:1.510",
+   "suite": "libero_cf_object",
+   "tasks": [
+    6
+   ],
+   "trials": [
+    30,
+    40
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "fitted-capture_tasks0-4",
+   "spec": "method=cfg,neg=train,sched=table,table=1.329:1.338:1.336:1.347:1.356:1.395:1.459:1.509:1.563:1.510",
+   "suite": "libero_cf_object",
+   "tasks": [
+    8
+   ],
+   "trials": [
+    30,
+    40
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "fitted-capture_tasks0-4",
+   "spec": "method=cfg,neg=train,sched=table,table=1.329:1.338:1.336:1.347:1.356:1.395:1.459:1.509:1.563:1.510",
+   "suite": "libero_cf_object",
+   "tasks": [
+    5
+   ],
+   "trials": [
+    40,
+    50
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "fitted-capture_tasks0-4",
+   "spec": "method=cfg,neg=train,sched=table,table=1.329:1.338:1.336:1.347:1.356:1.395:1.459:1.509:1.563:1.510",
+   "suite": "libero_cf_object",
+   "tasks": [
+    7
+   ],
+   "trials": [
+    40,
+    50
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "fitted-capture_tasks0-4",
+   "spec": "method=cfg,neg=train,sched=table,table=1.329:1.338:1.336:1.347:1.356:1.395:1.459:1.509:1.563:1.510",
+   "suite": "libero_cf_object",
+   "tasks": [
+    9
+   ],
+   "trials": [
+    40,
+    50
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "fitted-capture_tasks5-9",
+   "spec": "method=cfg,neg=train,sched=table,table=1.266:1.268:1.267:1.267:1.257:1.273:1.276:1.283:1.320:1.328",
+   "suite": "libero_cf_object",
+   "tasks": [
+    1
+   ],
+   "trials": [
+    0,
+    10
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "fitted-capture_tasks5-9",
+   "spec": "method=cfg,neg=train,sched=table,table=1.266:1.268:1.267:1.267:1.257:1.273:1.276:1.283:1.320:1.328",
+   "suite": "libero_cf_object",
+   "tasks": [
+    3
+   ],
+   "trials": [
+    0,
+    10
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "fitted-capture_tasks5-9",
+   "spec": "method=cfg,neg=train,sched=table,table=1.266:1.268:1.267:1.267:1.257:1.273:1.276:1.283:1.320:1.328",
+   "suite": "libero_cf_object",
+   "tasks": [
+    0
+   ],
+   "trials": [
+    10,
+    20
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "fitted-capture_tasks5-9",
+   "spec": "method=cfg,neg=train,sched=table,table=1.266:1.268:1.267:1.267:1.257:1.273:1.276:1.283:1.320:1.328",
+   "suite": "libero_cf_object",
+   "tasks": [
+    2
+   ],
+   "trials": [
+    10,
+    20
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "fitted-capture_tasks5-9",
+   "spec": "method=cfg,neg=train,sched=table,table=1.266:1.268:1.267:1.267:1.257:1.273:1.276:1.283:1.320:1.328",
+   "suite": "libero_cf_object",
+   "tasks": [
+    4
+   ],
+   "trials": [
+    10,
+    20
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "fitted-capture_tasks5-9",
+   "spec": "method=cfg,neg=train,sched=table,table=1.266:1.268:1.267:1.267:1.257:1.273:1.276:1.283:1.320:1.328",
+   "suite": "libero_cf_object",
+   "tasks": [
+    1
+   ],
+   "trials": [
+    20,
+    30
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "fitted-capture_tasks5-9",
+   "spec": "method=cfg,neg=train,sched=table,table=1.266:1.268:1.267:1.267:1.257:1.273:1.276:1.283:1.320:1.328",
+   "suite": "libero_cf_object",
+   "tasks": [
+    3
+   ],
+   "trials": [
+    20,
+    30
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "fitted-capture_tasks5-9",
+   "spec": "method=cfg,neg=train,sched=table,table=1.266:1.268:1.267:1.267:1.257:1.273:1.276:1.283:1.320:1.328",
+   "suite": "libero_cf_object",
+   "tasks": [
+    0
+   ],
+   "trials": [
+    30,
+    40
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "fitted-capture_tasks5-9",
+   "spec": "method=cfg,neg=train,sched=table,table=1.266:1.268:1.267:1.267:1.257:1.273:1.276:1.283:1.320:1.328",
+   "suite": "libero_cf_object",
+   "tasks": [
+    2
+   ],
+   "trials": [
+    30,
+    40
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "fitted-capture_tasks5-9",
+   "spec": "method=cfg,neg=train,sched=table,table=1.266:1.268:1.267:1.267:1.257:1.273:1.276:1.283:1.320:1.328",
+   "suite": "libero_cf_object",
+   "tasks": [
+    4
+   ],
+   "trials": [
+    30,
+    40
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "fitted-capture_tasks5-9",
+   "spec": "method=cfg,neg=train,sched=table,table=1.266:1.268:1.267:1.267:1.257:1.273:1.276:1.283:1.320:1.328",
+   "suite": "libero_cf_object",
+   "tasks": [
+    1
+   ],
+   "trials": [
+    40,
+    50
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "fitted-capture_tasks5-9",
+   "spec": "method=cfg,neg=train,sched=table,table=1.266:1.268:1.267:1.267:1.257:1.273:1.276:1.283:1.320:1.328",
+   "suite": "libero_cf_object",
+   "tasks": [
+    3
+   ],
+   "trials": [
+    40,
+    50
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "fitted-cf_demos",
+   "spec": "method=cfg,neg=train,sched=table,table=0.794:0.791:0.786:0.775:0.748:0.725:0.782:0.833:0.772:0.528",
+   "suite": "libero_cf_object",
+   "tasks": [
+    0
+   ],
+   "trials": [
+    0,
+    10
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "fitted-cf_demos",
+   "spec": "method=cfg,neg=train,sched=table,table=0.794:0.791:0.786:0.775:0.748:0.725:0.782:0.833:0.772:0.528",
+   "suite": "libero_cf_object",
+   "tasks": [
+    2
+   ],
+   "trials": [
+    0,
+    10
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "fitted-cf_demos",
+   "spec": "method=cfg,neg=train,sched=table,table=0.794:0.791:0.786:0.775:0.748:0.725:0.782:0.833:0.772:0.528",
+   "suite": "libero_cf_object",
+   "tasks": [
+    4
+   ],
+   "trials": [
+    0,
+    10
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "fitted-cf_demos",
+   "spec": "method=cfg,neg=train,sched=table,table=0.794:0.791:0.786:0.775:0.748:0.725:0.782:0.833:0.772:0.528",
+   "suite": "libero_cf_object",
+   "tasks": [
+    6
+   ],
+   "trials": [
+    0,
+    10
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "fitted-cf_demos",
+   "spec": "method=cfg,neg=train,sched=table,table=0.794:0.791:0.786:0.775:0.748:0.725:0.782:0.833:0.772:0.528",
+   "suite": "libero_cf_object",
+   "tasks": [
+    8
+   ],
+   "trials": [
+    0,
+    10
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "fitted-cf_demos",
+   "spec": "method=cfg,neg=train,sched=table,table=0.794:0.791:0.786:0.775:0.748:0.725:0.782:0.833:0.772:0.528",
+   "suite": "libero_cf_object",
+   "tasks": [
+    0
+   ],
+   "trials": [
+    10,
+    20
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "fitted-cf_demos",
+   "spec": "method=cfg,neg=train,sched=table,table=0.794:0.791:0.786:0.775:0.748:0.725:0.782:0.833:0.772:0.528",
+   "suite": "libero_cf_object",
+   "tasks": [
+    2
+   ],
+   "trials": [
+    10,
+    20
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "fitted-cf_demos",
+   "spec": "method=cfg,neg=train,sched=table,table=0.794:0.791:0.786:0.775:0.748:0.725:0.782:0.833:0.772:0.528",
+   "suite": "libero_cf_object",
+   "tasks": [
+    4
+   ],
+   "trials": [
+    10,
+    20
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "fitted-cf_demos",
+   "spec": "method=cfg,neg=train,sched=table,table=0.794:0.791:0.786:0.775:0.748:0.725:0.782:0.833:0.772:0.528",
+   "suite": "libero_cf_object",
+   "tasks": [
+    6
+   ],
+   "trials": [
+    10,
+    20
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "fitted-cf_demos",
+   "spec": "method=cfg,neg=train,sched=table,table=0.794:0.791:0.786:0.775:0.748:0.725:0.782:0.833:0.772:0.528",
+   "suite": "libero_cf_object",
+   "tasks": [
+    8
+   ],
+   "trials": [
+    10,
+    20
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "fitted-cf_demos",
+   "spec": "method=cfg,neg=train,sched=table,table=0.794:0.791:0.786:0.775:0.748:0.725:0.782:0.833:0.772:0.528",
+   "suite": "libero_cf_object",
+   "tasks": [
+    0
+   ],
+   "trials": [
+    20,
+    30
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "fitted-cf_demos",
+   "spec": "method=cfg,neg=train,sched=table,table=0.794:0.791:0.786:0.775:0.748:0.725:0.782:0.833:0.772:0.528",
+   "suite": "libero_cf_object",
+   "tasks": [
+    2
+   ],
+   "trials": [
+    20,
+    30
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "fitted-cf_demos",
+   "spec": "method=cfg,neg=train,sched=table,table=0.794:0.791:0.786:0.775:0.748:0.725:0.782:0.833:0.772:0.528",
+   "suite": "libero_cf_object",
+   "tasks": [
+    4
+   ],
+   "trials": [
+    20,
+    30
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "fitted-cf_demos",
+   "spec": "method=cfg,neg=train,sched=table,table=0.794:0.791:0.786:0.775:0.748:0.725:0.782:0.833:0.772:0.528",
+   "suite": "libero_cf_object",
+   "tasks": [
+    6
+   ],
+   "trials": [
+    20,
+    30
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "fitted-cf_demos",
+   "spec": "method=cfg,neg=train,sched=table,table=0.794:0.791:0.786:0.775:0.748:0.725:0.782:0.833:0.772:0.528",
+   "suite": "libero_cf_object",
+   "tasks": [
+    8
+   ],
+   "trials": [
+    20,
+    30
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "fitted-cf_demos",
+   "spec": "method=cfg,neg=train,sched=table,table=0.794:0.791:0.786:0.775:0.748:0.725:0.782:0.833:0.772:0.528",
+   "suite": "libero_cf_object",
+   "tasks": [
+    0
+   ],
+   "trials": [
+    30,
+    40
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "fitted-cf_demos",
+   "spec": "method=cfg,neg=train,sched=table,table=0.794:0.791:0.786:0.775:0.748:0.725:0.782:0.833:0.772:0.528",
+   "suite": "libero_cf_object",
+   "tasks": [
+    2
+   ],
+   "trials": [
+    30,
+    40
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "fitted-cf_demos",
+   "spec": "method=cfg,neg=train,sched=table,table=0.794:0.791:0.786:0.775:0.748:0.725:0.782:0.833:0.772:0.528",
+   "suite": "libero_cf_object",
+   "tasks": [
+    4
+   ],
+   "trials": [
+    30,
+    40
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "fitted-cf_demos",
+   "spec": "method=cfg,neg=train,sched=table,table=0.794:0.791:0.786:0.775:0.748:0.725:0.782:0.833:0.772:0.528",
+   "suite": "libero_cf_object",
+   "tasks": [
+    6
+   ],
+   "trials": [
+    30,
+    40
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "fitted-cf_demos",
+   "spec": "method=cfg,neg=train,sched=table,table=0.794:0.791:0.786:0.775:0.748:0.725:0.782:0.833:0.772:0.528",
+   "suite": "libero_cf_object",
+   "tasks": [
+    8
+   ],
+   "trials": [
+    30,
+    40
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "fitted-cf_demos",
+   "spec": "method=cfg,neg=train,sched=table,table=0.794:0.791:0.786:0.775:0.748:0.725:0.782:0.833:0.772:0.528",
+   "suite": "libero_cf_object",
+   "tasks": [
+    0
+   ],
+   "trials": [
+    40,
+    50
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "fitted-cf_demos",
+   "spec": "method=cfg,neg=train,sched=table,table=0.794:0.791:0.786:0.775:0.748:0.725:0.782:0.833:0.772:0.528",
+   "suite": "libero_cf_object",
+   "tasks": [
+    2
+   ],
+   "trials": [
+    40,
+    50
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "fitted-cf_demos",
+   "spec": "method=cfg,neg=train,sched=table,table=0.794:0.791:0.786:0.775:0.748:0.725:0.782:0.833:0.772:0.528",
+   "suite": "libero_cf_object",
+   "tasks": [
+    4
+   ],
+   "trials": [
+    40,
+    50
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "fitted-cf_demos",
+   "spec": "method=cfg,neg=train,sched=table,table=0.794:0.791:0.786:0.775:0.748:0.725:0.782:0.833:0.772:0.528",
+   "suite": "libero_cf_object",
+   "tasks": [
+    6
+   ],
+   "trials": [
+    40,
+    50
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "fitted-cf_demos",
+   "spec": "method=cfg,neg=train,sched=table,table=0.794:0.791:0.786:0.775:0.748:0.725:0.782:0.833:0.772:0.528",
+   "suite": "libero_cf_object",
+   "tasks": [
+    8
+   ],
+   "trials": [
+    40,
+    50
+   ],
+   "capture": "none",
+   "video": 0
+  }
+ ]
+}

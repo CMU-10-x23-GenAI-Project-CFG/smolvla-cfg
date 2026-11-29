@@ -1,0 +1,429 @@
+{
+ "model": "smolvla",
+ "servers": 2,
+ "workers": 7,
+ "out": "results/part2/swapped",
+ "units": [
+  {
+   "name": "none",
+   "spec": "method=none",
+   "suite": "libero_object",
+   "tasks": [
+    0
+   ],
+   "trials": [
+    20,
+    30
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "none",
+   "spec": "method=none",
+   "suite": "libero_object",
+   "tasks": [
+    1
+   ],
+   "trials": [
+    20,
+    30
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "none",
+   "spec": "method=none",
+   "suite": "libero_object",
+   "tasks": [
+    2
+   ],
+   "trials": [
+    20,
+    30
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "none",
+   "spec": "method=none",
+   "suite": "libero_object",
+   "tasks": [
+    3
+   ],
+   "trials": [
+    20,
+    30
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "none",
+   "spec": "method=none",
+   "suite": "libero_object",
+   "tasks": [
+    4
+   ],
+   "trials": [
+    20,
+    30
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "none",
+   "spec": "method=none",
+   "suite": "libero_object",
+   "tasks": [
+    5
+   ],
+   "trials": [
+    20,
+    30
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "none",
+   "spec": "method=none",
+   "suite": "libero_object",
+   "tasks": [
+    6
+   ],
+   "trials": [
+    20,
+    30
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "none",
+   "spec": "method=none",
+   "suite": "libero_object",
+   "tasks": [
+    7
+   ],
+   "trials": [
+    20,
+    30
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "none",
+   "spec": "method=none",
+   "suite": "libero_object",
+   "tasks": [
+    8
+   ],
+   "trials": [
+    20,
+    30
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "none",
+   "spec": "method=none",
+   "suite": "libero_object",
+   "tasks": [
+    9
+   ],
+   "trials": [
+    20,
+    30
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "none",
+   "spec": "method=none",
+   "suite": "libero_object",
+   "tasks": [
+    0
+   ],
+   "trials": [
+    30,
+    40
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "none",
+   "spec": "method=none",
+   "suite": "libero_object",
+   "tasks": [
+    1
+   ],
+   "trials": [
+    30,
+    40
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "none",
+   "spec": "method=none",
+   "suite": "libero_object",
+   "tasks": [
+    2
+   ],
+   "trials": [
+    30,
+    40
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "none",
+   "spec": "method=none",
+   "suite": "libero_object",
+   "tasks": [
+    3
+   ],
+   "trials": [
+    30,
+    40
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "none",
+   "spec": "method=none",
+   "suite": "libero_object",
+   "tasks": [
+    4
+   ],
+   "trials": [
+    30,
+    40
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "none",
+   "spec": "method=none",
+   "suite": "libero_object",
+   "tasks": [
+    5
+   ],
+   "trials": [
+    30,
+    40
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "none",
+   "spec": "method=none",
+   "suite": "libero_object",
+   "tasks": [
+    6
+   ],
+   "trials": [
+    30,
+    40
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "none",
+   "spec": "method=none",
+   "suite": "libero_object",
+   "tasks": [
+    7
+   ],
+   "trials": [
+    30,
+    40
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "none",
+   "spec": "method=none",
+   "suite": "libero_object",
+   "tasks": [
+    8
+   ],
+   "trials": [
+    30,
+    40
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "none",
+   "spec": "method=none",
+   "suite": "libero_object",
+   "tasks": [
+    9
+   ],
+   "trials": [
+    30,
+    40
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "none",
+   "spec": "method=none",
+   "suite": "libero_object",
+   "tasks": [
+    0
+   ],
+   "trials": [
+    40,
+    50
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "none",
+   "spec": "method=none",
+   "suite": "libero_object",
+   "tasks": [
+    1
+   ],
+   "trials": [
+    40,
+    50
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "none",
+   "spec": "method=none",
+   "suite": "libero_object",
+   "tasks": [
+    2
+   ],
+   "trials": [
+    40,
+    50
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "none",
+   "spec": "method=none",
+   "suite": "libero_object",
+   "tasks": [
+    3
+   ],
+   "trials": [
+    40,
+    50
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "none",
+   "spec": "method=none",
+   "suite": "libero_object",
+   "tasks": [
+    4
+   ],
+   "trials": [
+    40,
+    50
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "none",
+   "spec": "method=none",
+   "suite": "libero_object",
+   "tasks": [
+    5
+   ],
+   "trials": [
+    40,
+    50
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "none",
+   "spec": "method=none",
+   "suite": "libero_object",
+   "tasks": [
+    6
+   ],
+   "trials": [
+    40,
+    50
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "none",
+   "spec": "method=none",
+   "suite": "libero_object",
+   "tasks": [
+    7
+   ],
+   "trials": [
+    40,
+    50
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "none",
+   "spec": "method=none",
+   "suite": "libero_object",
+   "tasks": [
+    8
+   ],
+   "trials": [
+    40,
+    50
+   ],
+   "capture": "none",
+   "video": 0
+  },
+  {
+   "name": "none",
+   "spec": "method=none",
+   "suite": "libero_object",
+   "tasks": [
+    9
+   ],
+   "trials": [
+    40,
+    50
+   ],
+   "capture": "none",
+   "video": 0
+  }
+ ],
+ "checkpoint": "/home/ubuntu/runs/swapped/checkpoints/last/pretrained_model"
+}

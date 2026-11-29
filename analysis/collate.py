@@ -152,6 +152,15 @@ def schedule_figure(fits, path):
     plt.close(fig)
 
 
+XFIT = ("fitted-capture_tasks0-4", "fitted-capture_tasks5-9")
+
+
+def merge_xfit(rows):
+    """The capture fits are cross-fit halves (fit on tasks 0-4, run on 5-9 and vice versa); together they cover every
+    task once with a schedule fitted on other tasks, so report them as one config."""
+    return [{**r, "tag": "fitted-capture-xfit"} if r["tag"] in XFIT else r for r in rows]
+
+
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("--root", default="results")
@@ -181,7 +190,7 @@ def main():
                           f"{pr['success_F']} | {pr['success_B']} | {touch[m][0]:.1f} / {touch[m][1]:.1f} | "
                           f"{pr['grounding_F']} / {pr['grounding_B']} | {r['n']} |")
         md.append("")
-        screen = load(p1, "libero_cf_object", (0, 10))
+        screen = merge_xfit(load(p1, "libero_cf_object", (0, 10)))
         t = table(screen)
         write_csv(t, out / "p1_screen_cf_object.csv")
         md.append("### Screen: libero_cf_object, trials 0-9 (100 episodes per config)\n")
@@ -190,7 +199,7 @@ def main():
         md.append("![strength](p1_strength.png)\n")
         grasp_figure(screen, [r["config"] for r in t], out / "p1_first_grasp.png", "pi0.5: first grasp (screen)")
         md.append("![first grasp](p1_first_grasp.png)\n")
-        full = load(p1, "libero_cf_object", (0, 50))
+        full = merge_xfit(load(p1, "libero_cf_object", (0, 50)))
         counts = collections.Counter(r["tag"] for r in full)
         confirmed = [c for c, n in counts.items() if n >= 450]
         if confirmed:
