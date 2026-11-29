@@ -67,17 +67,17 @@ def report_fit(path):
     if not pathlib.Path(path).exists():
         return
     data = np.load(path)
-    print("\n**T1: base-to-LIBERO maps at image tokens** (orthogonal map plus scale and means, fitted on even episodes; "
-          "R² on odd episodes for the mapped base state and for the base state used as is; K is fitted before RoPE)\n")
+    print("\n**T1: base-to-LIBERO maps at image tokens** (fitted on even episodes; R² on odd episodes for the orthogonal "
+          "map with scale and means, for a ridge linear map, and for the base state used as is; K is fitted before RoPE)\n")
     columns = [(style, part) for style in ("state", "plain") for part in ("k", "v")]
-    print("| Layer | " + " | ".join(f"{s} format {p.upper()}: mapped / direct" for s, p in columns) + " |")
+    print("| Layer | " + " | ".join(f"{s} format {p.upper()}: orthogonal / linear / direct" for s, p in columns) + " |")
     print("|---|" + "---|" * len(columns))
     layers = data["state/k/errors"].shape[1]
     for layer in range(layers):
         cells = []
         for style, part in columns:
-            mapped, direct, total = data[f"{style}/{part}/errors"][:, layer]
-            cells.append(f"{1 - mapped / total:.3f} / {1 - direct / total:.3f}")
+            mapped, direct, total, linear = data[f"{style}/{part}/errors"][:, layer]
+            cells.append(f"{1 - mapped / total:.3f} / {1 - linear / total:.3f} / {1 - direct / total:.3f}")
         print(f"| {layer} | " + " | ".join(cells) + " |")
 
 

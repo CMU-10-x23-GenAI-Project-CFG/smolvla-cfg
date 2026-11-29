@@ -76,7 +76,7 @@ def flat(cache, part):
 
 def moments(a, b):
     out = {"n": np.float64(a.shape[1]), "sa": a.sum(1), "sb": b.sum(1), "sab": jnp.einsum("ltd,lte->lde", a, b),
-           "saa": (a * a).sum((1, 2)), "sbb": (b * b).sum((1, 2))}
+           "saa": jnp.einsum("ltd,lte->lde", a, a)}
     return {k: np.asarray(v, dtype=np.float64) for k, v in out.items()}
 
 
@@ -85,8 +85,18 @@ def solve(m):
     mua, mub = m["sa"] / n, m["sb"] / n
     cross = m["sab"] - n * mua[:, :, None] * mub[:, None, :]
     u, s, vt = np.linalg.svd(cross)
-    spread = m["saa"] - n * (mua * mua).sum(1)
+    spread = np.trace(m["saa"], axis1=1, axis2=2) - n * (mua * mua).sum(1)
     return {"q": u @ vt, "scale": s.sum(1) / spread, "mua": mua, "mub": mub}
+
+
+def solve_linear(m, ridge=1e-3):
+    n = m["n"]
+    mua, mub = m["sa"] / n, m["sb"] / n
+    cross = m["sab"] - n * mua[:, :, None] * mub[:, None, :]
+    inner = m["saa"] - n * mua[:, :, None] * mua[:, None, :]
+    dim = inner.shape[-1]
+    damp = ridge * np.trace(inner, axis1=1, axis2=2)[:, None, None] / dim * np.eye(dim)
+    return {"q": np.linalg.solve(inner + damp, cross), "scale": np.ones(len(mua)), "mua": mua, "mub": mub}
 
 
 def apply_map(a, m):
@@ -136,30 +146,32 @@ def fit(pair, paths, out, limit, phases):
                 for k, v in m.items():
                     total[k] += v
         print(f"fit {path.name}", flush=True)
-    maps = {key: solve(m) for key, m in sums.items()}
-    errors = {key: np.zeros((3, maps[key]["q"].shape[0])) for key in maps}
+    maps = {key: {"mapped": solve(m), "linear": solve_linear(m)} for key, m in sums.items()}
+    errors = {key: np.zeros((4, maps[key]["mapped"]["q"].shape[0])) for key in maps}
     for path in paths:
         entry, arrays, _ = read(path)
         for i in pick(arrays, 1, limit, phases):
             _, own, others = pair.caches(observation(arrays, i), entry["prompt"])
-            for (style, part), m in maps.items():
+            for (style, part), kinds in maps.items():
                 a, b = flat(others[style], part), flat(own, part)
-                rows = [((b - apply_map(a, m)) ** 2).sum((1, 2)), ((b - a) ** 2).sum((1, 2)),
-                        ((b - jnp.asarray(m["mub"], dtype=jnp.float32)[:, None, :]) ** 2).sum((1, 2))]
+                centre = jnp.asarray(kinds["mapped"]["mub"], dtype=jnp.float32)[:, None, :]
+                rows = [((b - apply_map(a, kinds["mapped"])) ** 2).sum((1, 2)), ((b - a) ** 2).sum((1, 2)),
+                        ((b - centre) ** 2).sum((1, 2)), ((b - apply_map(a, kinds["linear"])) ** 2).sum((1, 2))]
                 errors[(style, part)] += np.asarray(jnp.stack(rows), dtype=np.float64)
         print(f"score {path.name}", flush=True)
     arrays = {}
-    for (style, part), m in maps.items():
-        for name, value in m.items():
-            arrays[f"{style}/{part}/{name}"] = value
+    for (style, part), kinds in maps.items():
+        for kind, m in kinds.items():
+            for name, value in m.items():
+                arrays[f"{style}/{part}/{kind}/{name}"] = value
         arrays[f"{style}/{part}/errors"] = errors[(style, part)]
     np.savez_compressed(out, **arrays)
 
 
 def load_maps(path):
     data = np.load(path)
-    return {style: {part: {name: data[f"{style}/{part}/{name}"] for name in ("q", "scale", "mua", "mub")}
-                    for part in PARTS} for style in STYLES}
+    return {style: {kind: {part: {name: data[f"{style}/{part}/{kind}/{name}"] for name in ("q", "scale", "mua", "mub")}
+                           for part in PARTS} for kind in ("mapped", "linear")} for style in STYLES}
 
 
 def bind(pair, paths, out, limit):
@@ -201,7 +213,8 @@ def arms(own, others, maps, entry, prompt, names, patches, sp, rng, guided):
             sets["object"] = cells
     caches, plan = {"x": own}, {"x": (["x"], [1.0]), "self": (["x"], [1.0])}
     sources = {(style, "direct"): others[style] for style in STYLES}
-    sources.update({(style, "mapped"): mapped_cache(others[style], maps[style]) for style in STYLES})
+    sources.update({(style, "mapped"): mapped_cache(others[style], maps[style]["mapped"]) for style in STYLES})
+    sources[("state", "linear")] = mapped_cache(others["state"], maps["state"]["linear"])
     for (style, kind), source in sources.items():
         for band, part, name in itertools.product(BANDS if style == "state" else ["all"], SPLICES, sets):
             key = f"{style}|{kind}|{name}|{band}|{part}"
@@ -223,7 +236,8 @@ def arms(own, others, maps, entry, prompt, names, patches, sp, rng, guided):
         plan[key] = ([key], [1.0])
     if guided:
         for key in ("state|mapped|image|all|KV", "state|mapped|image|all|V", "state|direct|image|all|KV",
-                    "state|mapped|object|all|KV", "state|mapped|image|12-17|KV"):
+                    "state|mapped|object|all|KV", "state|mapped|image|12-17|KV", "state|linear|image|all|KV",
+                    "state|linear|image|12-17|KV"):
             if key in caches:
                 plan[f"cfg:{key}"] = ([key, "x"], [2.0, -1.0])
     return caches, plan
