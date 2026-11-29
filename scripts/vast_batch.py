@@ -20,6 +20,16 @@ PROFILES = {
                  "disk_space>=250 inet_down>=300 rentable=true geolocation notin [CN]",
         "disk": 250, "label": "genai-gpu", "fetch": "tokenizer,pi05_libero,va,pi05_base",
     },
+    "gpu4": {
+        "query": "num_gpus=4 gpu_name=RTX_4090 gpu_ram>=40 cpu_cores>=48 cpu_ram>=250 cuda_vers>=12.2 reliability>0.98 "
+                 "disk_space>=250 inet_down>=300 rentable=true geolocation notin [CN]",
+        "disk": 250, "label": "genai-gpu4", "fetch": "tokenizer,pi05_libero",
+    },
+    "gpu8": {
+        "query": "num_gpus=8 gpu_name=RTX_3090 cpu_cores>=60 cpu_ram>=200 cuda_vers>=12.2 reliability>0.98 "
+                 "disk_space>=250 inet_down>=700 rentable=true verified=true geolocation in [US,CA]",
+        "disk": 250, "label": "genai-gpu8", "fetch": "tokenizer,pi05_libero",
+    },
     "cpu": {
         "query": "num_gpus=1 cpu_cores_effective>=8 cpu_ram>=30 cuda_vers>=12.2 reliability>0.98 disk_space>=80 "
                  "inet_down>=300 dph<0.15 rentable=true verified=true geolocation notin [CN]",
@@ -33,7 +43,8 @@ EXCLUDES = ["/envs", "/.git", "/rollouts", "/reports", "/research_notes", "/thir
 CODE_IN_RESULTS = ["analysis_v2", "pi05_probe"]
 GENERATED = ["*.npz", "/results/pi05_probe/obs", "/results/pi05_probe/chunks", "/results/pi05_probe/routes",
              "/results/pi05_probe/logs", "/results/pi05_probe/*.md", "/results/pi05_probe/*.json",
-             "/results/pi05_probe/transplant", "/results/analysis_v2/figures"]
+             "/results/pi05_probe/transplant", "/results/pi05_probe/obs_place", "/results/pi05_probe/bind",
+             "/results/pi05_probe/resid", "/results/analysis_v2/figures"]
 FETCH = {
     "tokenizer": "download.maybe_download('gs://big_vision/paligemma_tokenizer.model', gs={'token': 'anon'})",
     "pi05_libero": "download.maybe_download('gs://openpi-assets/checkpoints/pi05_libero')",

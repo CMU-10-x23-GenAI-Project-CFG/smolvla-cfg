@@ -1,0 +1,700 @@
+{
+ "cells": [
+  {
+   "tag": "sweep_d00",
+   "kind": "sweep",
+   "task_id": 7,
+   "object": "cream cheese",
+   "distance": 0.0,
+   "clearance": 0.112,
+   "place": {
+    "cream_cheese_1": [
+     0.05,
+     -0.1
+    ]
+   },
+   "swap": []
+  },
+  {
+   "tag": "sweep_d05",
+   "kind": "sweep",
+   "task_id": 7,
+   "object": "cream cheese",
+   "distance": 0.05,
+   "clearance": 0.151,
+   "place": {
+    "cream_cheese_1": [
+     0.0261,
+     -0.0561
+    ]
+   },
+   "swap": []
+  },
+  {
+   "tag": "sweep_d10",
+   "kind": "sweep",
+   "task_id": 7,
+   "object": "cream cheese",
+   "distance": 0.1,
+   "clearance": 0.154,
+   "place": {
+    "cream_cheese_1": [
+     0.0021,
+     -0.0122
+    ]
+   },
+   "swap": []
+  },
+  {
+   "tag": "sweep_d15",
+   "kind": "sweep",
+   "task_id": 7,
+   "object": "cream cheese",
+   "distance": 0.15,
+   "clearance": 0.131,
+   "place": {
+    "cream_cheese_1": [
+     -0.0218,
+     0.0317
+    ]
+   },
+   "swap": []
+  },
+  {
+   "tag": "sweep_d20",
+   "kind": "sweep",
+   "task_id": 7,
+   "object": "cream cheese",
+   "distance": 0.2,
+   "clearance": 0.105,
+   "place": {
+    "cream_cheese_1": [
+     -0.0458,
+     0.0756
+    ]
+   },
+   "swap": []
+  },
+  {
+   "tag": "sweep_d25",
+   "kind": "sweep",
+   "task_id": 7,
+   "object": "cream cheese",
+   "distance": 0.25,
+   "clearance": 0.1,
+   "place": {
+    "cream_cheese_1": [
+     -0.0697,
+     0.1195
+    ]
+   },
+   "swap": []
+  },
+  {
+   "tag": "sweep_d00",
+   "kind": "sweep",
+   "task_id": 4,
+   "object": "bbq sauce",
+   "distance": 0.0,
+   "clearance": 0.112,
+   "place": {
+    "bbq_sauce_1": [
+     0.05,
+     -0.1
+    ]
+   },
+   "swap": []
+  },
+  {
+   "tag": "sweep_d05",
+   "kind": "sweep",
+   "task_id": 4,
+   "object": "bbq sauce",
+   "distance": 0.05,
+   "clearance": 0.151,
+   "place": {
+    "bbq_sauce_1": [
+     0.0261,
+     -0.0561
+    ]
+   },
+   "swap": []
+  },
+  {
+   "tag": "sweep_d10",
+   "kind": "sweep",
+   "task_id": 4,
+   "object": "bbq sauce",
+   "distance": 0.1,
+   "clearance": 0.154,
+   "place": {
+    "bbq_sauce_1": [
+     0.0021,
+     -0.0122
+    ]
+   },
+   "swap": []
+  },
+  {
+   "tag": "sweep_d15",
+   "kind": "sweep",
+   "task_id": 4,
+   "object": "bbq sauce",
+   "distance": 0.15,
+   "clearance": 0.131,
+   "place": {
+    "bbq_sauce_1": [
+     -0.0218,
+     0.0317
+    ]
+   },
+   "swap": []
+  },
+  {
+   "tag": "sweep_d20",
+   "kind": "sweep",
+   "task_id": 4,
+   "object": "bbq sauce",
+   "distance": 0.2,
+   "clearance": 0.105,
+   "place": {
+    "bbq_sauce_1": [
+     -0.0458,
+     0.0756
+    ]
+   },
+   "swap": []
+  },
+  {
+   "tag": "sweep_d25",
+   "kind": "sweep",
+   "task_id": 4,
+   "object": "bbq sauce",
+   "distance": 0.25,
+   "clearance": 0.1,
+   "place": {
+    "bbq_sauce_1": [
+     -0.0697,
+     0.1195
+    ]
+   },
+   "swap": []
+  },
+  {
+   "tag": "sweep_d00",
+   "kind": "sweep",
+   "task_id": 9,
+   "object": "butter",
+   "distance": 0.0,
+   "clearance": 0.179,
+   "place": {
+    "butter_1": [
+     -0.12,
+     -0.24
+    ]
+   },
+   "swap": []
+  },
+  {
+   "tag": "sweep_d05",
+   "kind": "sweep",
+   "task_id": 9,
+   "object": "butter",
+   "distance": 0.05,
+   "clearance": 0.145,
+   "place": {
+    "butter_1": [
+     -0.1072,
+     -0.1917
+    ]
+   },
+   "swap": []
+  },
+  {
+   "tag": "sweep_d10",
+   "kind": "sweep",
+   "task_id": 9,
+   "object": "butter",
+   "distance": 0.1,
+   "clearance": 0.123,
+   "place": {
+    "butter_1": [
+     -0.0944,
+     -0.1433
+    ]
+   },
+   "swap": []
+  },
+  {
+   "tag": "sweep_d15",
+   "kind": "sweep",
+   "task_id": 9,
+   "object": "butter",
+   "distance": 0.15,
+   "clearance": 0.119,
+   "place": {
+    "butter_1": [
+     -0.0816,
+     -0.095
+    ]
+   },
+   "swap": []
+  },
+  {
+   "tag": "sweep_d20",
+   "kind": "sweep",
+   "task_id": 9,
+   "object": "butter",
+   "distance": 0.2,
+   "clearance": 0.13,
+   "place": {
+    "butter_1": [
+     -0.0688,
+     -0.0467
+    ]
+   },
+   "swap": []
+  },
+  {
+   "tag": "sweep_d25",
+   "kind": "sweep",
+   "task_id": 9,
+   "object": "butter",
+   "distance": 0.25,
+   "clearance": 0.111,
+   "place": {
+    "butter_1": [
+     -0.056,
+     0.0017
+    ]
+   },
+   "swap": []
+  },
+  {
+   "tag": "sweep_d00",
+   "kind": "sweep",
+   "task_id": 5,
+   "object": "milk",
+   "distance": 0.0,
+   "clearance": 0.179,
+   "place": {
+    "milk_1": [
+     -0.12,
+     -0.24
+    ]
+   },
+   "swap": []
+  },
+  {
+   "tag": "sweep_d05",
+   "kind": "sweep",
+   "task_id": 5,
+   "object": "milk",
+   "distance": 0.05,
+   "clearance": 0.145,
+   "place": {
+    "milk_1": [
+     -0.1072,
+     -0.1917
+    ]
+   },
+   "swap": []
+  },
+  {
+   "tag": "sweep_d10",
+   "kind": "sweep",
+   "task_id": 5,
+   "object": "milk",
+   "distance": 0.1,
+   "clearance": 0.123,
+   "place": {
+    "milk_1": [
+     -0.0944,
+     -0.1433
+    ]
+   },
+   "swap": []
+  },
+  {
+   "tag": "sweep_d15",
+   "kind": "sweep",
+   "task_id": 5,
+   "object": "milk",
+   "distance": 0.15,
+   "clearance": 0.119,
+   "place": {
+    "milk_1": [
+     -0.0816,
+     -0.095
+    ]
+   },
+   "swap": []
+  },
+  {
+   "tag": "sweep_d20",
+   "kind": "sweep",
+   "task_id": 5,
+   "object": "milk",
+   "distance": 0.2,
+   "clearance": 0.13,
+   "place": {
+    "milk_1": [
+     -0.0688,
+     -0.0467
+    ]
+   },
+   "swap": []
+  },
+  {
+   "tag": "sweep_d25",
+   "kind": "sweep",
+   "task_id": 5,
+   "object": "milk",
+   "distance": 0.25,
+   "clearance": 0.111,
+   "place": {
+    "milk_1": [
+     -0.056,
+     0.0017
+    ]
+   },
+   "swap": []
+  },
+  {
+   "tag": "swap_butter",
+   "kind": "swap",
+   "task_id": 0,
+   "object": "milk",
+   "partner": "butter",
+   "from": [
+    0.1,
+    -0.2
+   ],
+   "to": [
+    -0.2,
+    -0.08
+   ],
+   "distance_before": 0.224,
+   "distance": 0.179,
+   "place": {},
+   "swap": [
+    [
+     "milk_1",
+     "butter_1"
+    ]
+   ]
+  },
+  {
+   "tag": "swap_milk",
+   "kind": "swap",
+   "task_id": 0,
+   "object": "butter",
+   "partner": "milk",
+   "from": [
+    -0.2,
+    -0.08
+   ],
+   "to": [
+    0.1,
+    -0.2
+   ],
+   "distance_before": 0.179,
+   "distance": 0.224,
+   "place": {},
+   "swap": [
+    [
+     "milk_1",
+     "butter_1"
+    ]
+   ]
+  },
+  {
+   "tag": "swap_orange_juice",
+   "kind": "swap",
+   "task_id": 7,
+   "object": "tomato sauce",
+   "partner": "orange juice",
+   "from": [
+    -0.15,
+    0.06
+   ],
+   "to": [
+    0.15,
+    0.03
+   ],
+   "distance_before": 0.256,
+   "distance": 0.164,
+   "place": {},
+   "swap": [
+    [
+     "tomato_sauce_1",
+     "orange_juice_1"
+    ]
+   ]
+  },
+  {
+   "tag": "swap_tomato_sauce",
+   "kind": "swap",
+   "task_id": 7,
+   "object": "orange juice",
+   "partner": "tomato sauce",
+   "from": [
+    0.15,
+    0.03
+   ],
+   "to": [
+    -0.15,
+    0.06
+   ],
+   "distance_before": 0.164,
+   "distance": 0.256,
+   "place": {},
+   "swap": [
+    [
+     "tomato_sauce_1",
+     "orange_juice_1"
+    ]
+   ]
+  },
+  {
+   "tag": "swap_salad_dressing",
+   "kind": "swap",
+   "task_id": 4,
+   "object": "cream cheese",
+   "partner": "salad dressing",
+   "from": [
+    0.15,
+    0.03
+   ],
+   "to": [
+    -0.15,
+    0.06
+   ],
+   "distance_before": 0.164,
+   "distance": 0.256,
+   "place": {},
+   "swap": [
+    [
+     "cream_cheese_1",
+     "salad_dressing_1"
+    ]
+   ]
+  },
+  {
+   "tag": "swap_cream_cheese",
+   "kind": "swap",
+   "task_id": 4,
+   "object": "salad dressing",
+   "partner": "cream cheese",
+   "from": [
+    -0.15,
+    0.06
+   ],
+   "to": [
+    0.15,
+    0.03
+   ],
+   "distance_before": 0.256,
+   "distance": 0.164,
+   "place": {},
+   "swap": [
+    [
+     "cream_cheese_1",
+     "salad_dressing_1"
+    ]
+   ]
+  },
+  {
+   "tag": "swap_orange_juice",
+   "kind": "swap",
+   "task_id": 5,
+   "object": "bbq sauce",
+   "partner": "orange juice",
+   "from": [
+    -0.2,
+    -0.08
+   ],
+   "to": [
+    0.1,
+    -0.2
+   ],
+   "distance_before": 0.251,
+   "distance": 0.112,
+   "place": {},
+   "swap": [
+    [
+     "bbq_sauce_1",
+     "orange_juice_1"
+    ]
+   ]
+  },
+  {
+   "tag": "swap_bbq_sauce",
+   "kind": "swap",
+   "task_id": 5,
+   "object": "orange juice",
+   "partner": "bbq sauce",
+   "from": [
+    0.1,
+    -0.2
+   ],
+   "to": [
+    -0.2,
+    -0.08
+   ],
+   "distance_before": 0.112,
+   "distance": 0.251,
+   "place": {},
+   "swap": [
+    [
+     "bbq_sauce_1",
+     "orange_juice_1"
+    ]
+   ]
+  },
+  {
+   "tag": "swap_alphabet_soup",
+   "kind": "swap",
+   "task_id": 4,
+   "object": "milk",
+   "partner": "alphabet soup",
+   "from": [
+    -0.2,
+    -0.08
+   ],
+   "to": [
+    0.1,
+    -0.2
+   ],
+   "distance_before": 0.179,
+   "distance": 0.224,
+   "place": {},
+   "swap": [
+    [
+     "milk_1",
+     "alphabet_soup_1"
+    ]
+   ]
+  },
+  {
+   "tag": "swap_milk",
+   "kind": "swap",
+   "task_id": 4,
+   "object": "alphabet soup",
+   "partner": "milk",
+   "from": [
+    0.1,
+    -0.2
+   ],
+   "to": [
+    -0.2,
+    -0.08
+   ],
+   "distance_before": 0.224,
+   "distance": 0.179,
+   "place": {},
+   "swap": [
+    [
+     "milk_1",
+     "alphabet_soup_1"
+    ]
+   ]
+  },
+  {
+   "tag": "swap_orange_juice",
+   "kind": "swap",
+   "task_id": 1,
+   "object": "butter",
+   "partner": "orange juice",
+   "from": [
+    0.15,
+    0.03
+   ],
+   "to": [
+    -0.2,
+    -0.08
+   ],
+   "distance_before": 0.382,
+   "distance": 0.179,
+   "place": {},
+   "swap": [
+    [
+     "butter_1",
+     "orange_juice_1"
+    ]
+   ]
+  },
+  {
+   "tag": "swap_butter",
+   "kind": "swap",
+   "task_id": 1,
+   "object": "orange juice",
+   "partner": "butter",
+   "from": [
+    -0.2,
+    -0.08
+   ],
+   "to": [
+    0.15,
+    0.03
+   ],
+   "distance_before": 0.251,
+   "distance": 0.164,
+   "place": {},
+   "swap": [
+    [
+     "butter_1",
+     "orange_juice_1"
+    ]
+   ]
+  },
+  {
+   "tag": "swap_cream_cheese",
+   "kind": "swap",
+   "task_id": 2,
+   "object": "tomato sauce",
+   "partner": "cream cheese",
+   "from": [
+    -0.2,
+    -0.08
+   ],
+   "to": [
+    0.1,
+    -0.2
+   ],
+   "distance_before": 0.251,
+   "distance": 0.112,
+   "place": {},
+   "swap": [
+    [
+     "tomato_sauce_1",
+     "cream_cheese_1"
+    ]
+   ]
+  },
+  {
+   "tag": "swap_tomato_sauce",
+   "kind": "swap",
+   "task_id": 2,
+   "object": "cream cheese",
+   "partner": "tomato sauce",
+   "from": [
+    0.1,
+    -0.2
+   ],
+   "to": [
+    -0.2,
+    -0.08
+   ],
+   "distance_before": 0.112,
+   "distance": 0.251,
+   "place": {},
+   "swap": [
+    [
+     "tomato_sauce_1",
+     "cream_cheese_1"
+    ]
+   ]
+  }
+ ]
+}

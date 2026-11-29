@@ -1,0 +1,504 @@
+{
+ "pairs": [
+  {
+   "task_id": 0,
+   "object": "salad dressing",
+   "support": 10,
+   "base": 20,
+   "guided": 20,
+   "base_placed": 19,
+   "guided_placed": 18,
+   "trials": 20
+  },
+  {
+   "task_id": 0,
+   "object": "cream cheese",
+   "support": 3,
+   "base": 0,
+   "guided": 12,
+   "base_placed": 0,
+   "guided_placed": 9,
+   "trials": 20
+  },
+  {
+   "task_id": 0,
+   "object": "milk",
+   "support": 0,
+   "base": 0,
+   "guided": 0,
+   "base_placed": 0,
+   "guided_placed": 0,
+   "trials": 20
+  },
+  {
+   "task_id": 0,
+   "object": "tomato sauce",
+   "support": 0,
+   "base": 0,
+   "guided": 6,
+   "base_placed": 0,
+   "guided_placed": 4,
+   "trials": 20
+  },
+  {
+   "task_id": 0,
+   "object": "butter",
+   "support": 2,
+   "base": 7,
+   "guided": 18,
+   "base_placed": 3,
+   "guided_placed": 6,
+   "trials": 20
+  },
+  {
+   "task_id": 1,
+   "object": "alphabet soup",
+   "support": 10,
+   "base": 20,
+   "guided": 20,
+   "base_placed": 19,
+   "guided_placed": 17,
+   "trials": 20
+  },
+  {
+   "task_id": 1,
+   "object": "milk",
+   "support": 0,
+   "base": 0,
+   "guided": 0,
+   "base_placed": 0,
+   "guided_placed": 0,
+   "trials": 20
+  },
+  {
+   "task_id": 1,
+   "object": "tomato sauce",
+   "support": 10,
+   "base": 20,
+   "guided": 16,
+   "base_placed": 6,
+   "guided_placed": 7,
+   "trials": 20
+  },
+  {
+   "task_id": 1,
+   "object": "butter",
+   "support": 0,
+   "base": 0,
+   "guided": 0,
+   "base_placed": 0,
+   "guided_placed": 0,
+   "trials": 20
+  },
+  {
+   "task_id": 1,
+   "object": "orange juice",
+   "support": 3,
+   "base": 3,
+   "guided": 16,
+   "base_placed": 0,
+   "guided_placed": 5,
+   "trials": 20
+  },
+  {
+   "task_id": 2,
+   "object": "ketchup",
+   "support": 10,
+   "base": 20,
+   "guided": 20,
+   "base_placed": 20,
+   "guided_placed": 12,
+   "trials": 20
+  },
+  {
+   "task_id": 2,
+   "object": "alphabet soup",
+   "support": 0,
+   "base": 0,
+   "guided": 1,
+   "base_placed": 0,
+   "guided_placed": 1,
+   "trials": 20
+  },
+  {
+   "task_id": 2,
+   "object": "cream cheese",
+   "support": 9,
+   "base": 17,
+   "guided": 17,
+   "base_placed": 16,
+   "guided_placed": 14,
+   "trials": 20
+  },
+  {
+   "task_id": 2,
+   "object": "milk",
+   "support": 0,
+   "base": 0,
+   "guided": 0,
+   "base_placed": 0,
+   "guided_placed": 0,
+   "trials": 20
+  },
+  {
+   "task_id": 2,
+   "object": "tomato sauce",
+   "support": 0,
+   "base": 0,
+   "guided": 0,
+   "base_placed": 0,
+   "guided_placed": 0,
+   "trials": 20
+  },
+  {
+   "task_id": 3,
+   "object": "chocolate pudding",
+   "support": 10,
+   "base": 20,
+   "guided": 20,
+   "base_placed": 20,
+   "guided_placed": 20,
+   "trials": 20
+  },
+  {
+   "task_id": 3,
+   "object": "ketchup",
+   "support": 0,
+   "base": 0,
+   "guided": 0,
+   "base_placed": 0,
+   "guided_placed": 0,
+   "trials": 20
+  },
+  {
+   "task_id": 3,
+   "object": "salad dressing",
+   "support": 1,
+   "base": 7,
+   "guided": 15,
+   "base_placed": 5,
+   "guided_placed": 14,
+   "trials": 20
+  },
+  {
+   "task_id": 3,
+   "object": "alphabet soup",
+   "support": 0,
+   "base": 0,
+   "guided": 1,
+   "base_placed": 0,
+   "guided_placed": 0,
+   "trials": 20
+  },
+  {
+   "task_id": 3,
+   "object": "cream cheese",
+   "support": 7,
+   "base": 9,
+   "guided": 16,
+   "base_placed": 11,
+   "guided_placed": 15,
+   "trials": 20
+  },
+  {
+   "task_id": 4,
+   "object": "bbq sauce",
+   "support": 10,
+   "base": 20,
+   "guided": 20,
+   "base_placed": 20,
+   "guided_placed": 17,
+   "trials": 20
+  },
+  {
+   "task_id": 4,
+   "object": "salad dressing",
+   "support": 0,
+   "base": 0,
+   "guided": 0,
+   "base_placed": 0,
+   "guided_placed": 0,
+   "trials": 20
+  },
+  {
+   "task_id": 4,
+   "object": "alphabet soup",
+   "support": 1,
+   "base": 1,
+   "guided": 10,
+   "base_placed": 1,
+   "guided_placed": 4,
+   "trials": 20
+  },
+  {
+   "task_id": 4,
+   "object": "cream cheese",
+   "support": 0,
+   "base": 2,
+   "guided": 19,
+   "base_placed": 2,
+   "guided_placed": 18,
+   "trials": 20
+  },
+  {
+   "task_id": 4,
+   "object": "milk",
+   "support": 0,
+   "base": 0,
+   "guided": 0,
+   "base_placed": 0,
+   "guided_placed": 0,
+   "trials": 20
+  },
+  {
+   "task_id": 5,
+   "object": "milk",
+   "support": 10,
+   "base": 19,
+   "guided": 20,
+   "base_placed": 18,
+   "guided_placed": 16,
+   "trials": 20
+  },
+  {
+   "task_id": 5,
+   "object": "butter",
+   "support": 3,
+   "base": 5,
+   "guided": 6,
+   "base_placed": 0,
+   "guided_placed": 3,
+   "trials": 20
+  },
+  {
+   "task_id": 5,
+   "object": "orange juice",
+   "support": 3,
+   "base": 6,
+   "guided": 15,
+   "base_placed": 3,
+   "guided_placed": 6,
+   "trials": 20
+  },
+  {
+   "task_id": 5,
+   "object": "chocolate pudding",
+   "support": 0,
+   "base": 0,
+   "guided": 0,
+   "base_placed": 0,
+   "guided_placed": 0,
+   "trials": 20
+  },
+  {
+   "task_id": 5,
+   "object": "bbq sauce",
+   "support": 0,
+   "base": 0,
+   "guided": 0,
+   "base_placed": 0,
+   "guided_placed": 0,
+   "trials": 20
+  },
+  {
+   "task_id": 6,
+   "object": "tomato sauce",
+   "support": 10,
+   "base": 20,
+   "guided": 20,
+   "base_placed": 20,
+   "guided_placed": 15,
+   "trials": 20
+  },
+  {
+   "task_id": 6,
+   "object": "orange juice",
+   "support": 0,
+   "base": 0,
+   "guided": 1,
+   "base_placed": 0,
+   "guided_placed": 0,
+   "trials": 20
+  },
+  {
+   "task_id": 6,
+   "object": "chocolate pudding",
+   "support": 0,
+   "base": 0,
+   "guided": 0,
+   "base_placed": 0,
+   "guided_placed": 0,
+   "trials": 20
+  },
+  {
+   "task_id": 6,
+   "object": "bbq sauce",
+   "support": 0,
+   "base": 0,
+   "guided": 2,
+   "base_placed": 0,
+   "guided_placed": 0,
+   "trials": 20
+  },
+  {
+   "task_id": 6,
+   "object": "ketchup",
+   "support": 2,
+   "base": 3,
+   "guided": 6,
+   "base_placed": 2,
+   "guided_placed": 2,
+   "trials": 20
+  },
+  {
+   "task_id": 7,
+   "object": "cream cheese",
+   "support": 10,
+   "base": 20,
+   "guided": 20,
+   "base_placed": 20,
+   "guided_placed": 19,
+   "trials": 20
+  },
+  {
+   "task_id": 7,
+   "object": "tomato sauce",
+   "support": 0,
+   "base": 0,
+   "guided": 1,
+   "base_placed": 0,
+   "guided_placed": 1,
+   "trials": 20
+  },
+  {
+   "task_id": 7,
+   "object": "butter",
+   "support": 2,
+   "base": 3,
+   "guided": 1,
+   "base_placed": 1,
+   "guided_placed": 0,
+   "trials": 20
+  },
+  {
+   "task_id": 7,
+   "object": "orange juice",
+   "support": 0,
+   "base": 0,
+   "guided": 19,
+   "base_placed": 0,
+   "guided_placed": 7,
+   "trials": 20
+  },
+  {
+   "task_id": 7,
+   "object": "chocolate pudding",
+   "support": 1,
+   "base": 1,
+   "guided": 3,
+   "base_placed": 0,
+   "guided_placed": 1,
+   "trials": 20
+  },
+  {
+   "task_id": 8,
+   "object": "orange juice",
+   "support": 10,
+   "base": 20,
+   "guided": 20,
+   "base_placed": 19,
+   "guided_placed": 16,
+   "trials": 20
+  },
+  {
+   "task_id": 8,
+   "object": "bbq sauce",
+   "support": 0,
+   "base": 1,
+   "guided": 1,
+   "base_placed": 0,
+   "guided_placed": 1,
+   "trials": 20
+  },
+  {
+   "task_id": 8,
+   "object": "ketchup",
+   "support": 0,
+   "base": 0,
+   "guided": 0,
+   "base_placed": 0,
+   "guided_placed": 0,
+   "trials": 20
+  },
+  {
+   "task_id": 8,
+   "object": "salad dressing",
+   "support": 0,
+   "base": 0,
+   "guided": 16,
+   "base_placed": 0,
+   "guided_placed": 9,
+   "trials": 20
+  },
+  {
+   "task_id": 8,
+   "object": "alphabet soup",
+   "support": 4,
+   "base": 4,
+   "guided": 11,
+   "base_placed": 5,
+   "guided_placed": 9,
+   "trials": 20
+  },
+  {
+   "task_id": 9,
+   "object": "butter",
+   "support": 10,
+   "base": 20,
+   "guided": 20,
+   "base_placed": 20,
+   "guided_placed": 17,
+   "trials": 20
+  },
+  {
+   "task_id": 9,
+   "object": "chocolate pudding",
+   "support": 0,
+   "base": 0,
+   "guided": 0,
+   "base_placed": 0,
+   "guided_placed": 0,
+   "trials": 20
+  },
+  {
+   "task_id": 9,
+   "object": "bbq sauce",
+   "support": 3,
+   "base": 3,
+   "guided": 8,
+   "base_placed": 0,
+   "guided_placed": 0,
+   "trials": 20
+  },
+  {
+   "task_id": 9,
+   "object": "ketchup",
+   "support": 0,
+   "base": 0,
+   "guided": 0,
+   "base_placed": 0,
+   "guided_placed": 0,
+   "trials": 20
+  },
+  {
+   "task_id": 9,
+   "object": "salad dressing",
+   "support": 0,
+   "base": 0,
+   "guided": 3,
+   "base_placed": 0,
+   "guided_placed": 2,
+   "trials": 20
+  }
+ ]
+}
