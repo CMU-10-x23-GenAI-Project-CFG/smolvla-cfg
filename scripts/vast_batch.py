@@ -31,6 +31,8 @@ EXCLUDES = ["/envs", "/.git", "/rollouts", "/reports", "/research_notes", "/thir
             "__pycache__", "*.pyc", ".pytest_cache", "*.egg-info", "*.pdf", "/.claude", "/.vscode", "/.libero",
             "/PLAN.md", "/DESIGN.md", "/handover*.md", "/results_so_far.md"]
 CODE_IN_RESULTS = ["analysis_v2", "pi05_probe"]
+GENERATED = ["*.npz", "/results/pi05_probe/obs", "/results/pi05_probe/chunks", "/results/pi05_probe/routes",
+             "/results/pi05_probe/logs", "/results/pi05_probe/report.md", "/results/analysis_v2/figures"]
 FETCH = {
     "tokenizer": "download.maybe_download('gs://big_vision/paligemma_tokenizer.model', gs={'token': 'anon'})",
     "pi05_libero": "download.maybe_download('gs://openpi-assets/checkpoints/pi05_libero')",
@@ -155,7 +157,7 @@ def up(args):
 
 def sync(args):
     entry = instance(args.profile)
-    rules = [f"--exclude={pattern}" for pattern in EXCLUDES]
+    rules = [f"--exclude={pattern}" for pattern in [*EXCLUDES, *GENERATED]]
     rules += ["--include=/results/", *[f"--include=/results/{name}/***" for name in CODE_IN_RESULTS],
               "--exclude=/results/*"]
     rsync(entry, f"{REPO}/", f"root@{entry['host']}:{REMOTE}/", ["--delete", *rules])

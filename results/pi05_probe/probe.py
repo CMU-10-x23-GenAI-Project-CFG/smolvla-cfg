@@ -177,6 +177,7 @@ def probe_task(policy, sample, path, out_dir, seeds, limit, phases):
 
 
 def main():
+    global GROUP_BATCH
     parser = argparse.ArgumentParser()
     parser.add_argument("--obs", default=str(HERE / "obs"))
     parser.add_argument("--out", default=str(HERE / "chunks"))
@@ -186,7 +187,6 @@ def main():
     parser.add_argument("--shard", default="0/1")
     parser.add_argument("--batch", type=int, default=GROUP_BATCH)
     args = parser.parse_args()
-    global GROUP_BATCH
     GROUP_BATCH = args.batch
     shard, shards = map(int, args.shard.split("/"))
     out_dir = pathlib.Path(args.out)
