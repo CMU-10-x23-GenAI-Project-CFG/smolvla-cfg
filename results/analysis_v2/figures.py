@@ -81,9 +81,29 @@ def pareto(args):
         ax.errorbar(x, y, xerr=[[x - 100 * xlo], [100 * xhi - x]], yerr=[[y - 100 * ylo], [100 * yhi - y]],
                     color=FAMILY[family], linewidth=1, zorder=2)
         ax.scatter([x], [y], s=64, color=FAMILY[family], edgecolor=SURFACE, linewidth=2, zorder=3)
-        right = x > 97
-        ax.annotate(label, (x, y), textcoords="offset points", xytext=(-8, 9) if right else (8, 6),
-                    ha="right" if right else "left", color=INK, fontsize=9)
+    ax.set_ylim(0, None)
+    fig.canvas.draw()
+    renderer = fig.canvas.get_renderer()
+    marks = [ax.transData.transform(p) for p in xy]
+    boxes = []
+    spots = ((8, 6, "left", "bottom"), (8, -6, "left", "top"), (-8, 6, "right", "bottom"), (-8, -6, "right", "top"),
+             (0, 12, "center", "bottom"), (0, -12, "center", "top"))
+    for (label, *_), (x, y) in zip(points, xy):
+        best = None
+        for dx, dy, ha, va in spots:
+            text = ax.annotate(label, (x, y), textcoords="offset points", xytext=(dx, dy), ha=ha, va=va, color=INK,
+                               fontsize=9)
+            box = text.get_window_extent(renderer).expanded(1.05, 1.25)
+            clash = sum(box.overlaps(b) for b in boxes) + sum(box.contains(*m) for m in marks)
+            if best is None or clash < best[0]:
+                if best is not None:
+                    best[1].remove()
+                best = (clash, text, box)
+            else:
+                text.remove()
+            if clash == 0:
+                break
+        boxes.append(best[2])
     handles = [plt.Line2D([], [], marker="o", linestyle="", color=c, markersize=8, label=f) for f, c in FAMILY.items()
                if any(p[1] == f for p in points)]
     handles.append(plt.Line2D([], [], color=MUTED, linewidth=1.2, linestyle=(0, (4, 3)), label="Pareto frontier"))
@@ -122,7 +142,7 @@ def bars(args):
     handles = [plt.Rectangle((0, 0), 1, 1, color=c, label=l) for l, c in seen.items()]
     if len(handles) > 1:
         axes[0][0].legend(handles=handles, frameon=False, fontsize=9, labelcolor=INK)
-    fig.suptitle(args.title or args.root, color=INK, fontsize=12, x=0.02, ha="left")
+    fig.suptitle(args.title or args.root, color=INK, fontsize=12, x=0.02, y=1.04, ha="left")
     save(fig, args.name or f"bars_{args.root}")
 
 
@@ -176,7 +196,7 @@ def trajectories(args):
             ax.plot(eef[:close + 1, 1], eef[:close + 1, 0], color=BLUE if hit else NEUTRAL, linewidth=1, alpha=0.5)
         for spot, (x, y) in load.V2["spots"].items():
             ax.scatter([y], [x], marker="s", s=150, facecolor="none", edgecolor=INK, linewidth=1.2, zorder=3)
-            ax.annotate(f"spot {spot}", (y, x), textcoords="offset points", xytext=(9, -3), color=INK, fontsize=8)
+            ax.annotate(f"spot {spot}", (y, x), textcoords="offset points", xytext=(10, -10), color=INK, fontsize=8)
         if entry and "positions" in entry:
             for obj, (x, y) in entry["positions"].items():
                 role = obj == entry.get("instructed")
@@ -187,7 +207,8 @@ def trajectories(args):
     handles = [plt.Line2D([], [], color=BLUE, linewidth=1.5, label="reach ends at the instructed object"),
                plt.Line2D([], [], color=NEUTRAL, linewidth=1.5, label="reach ends elsewhere"),
                plt.Line2D([], [], marker="o", linestyle="", color=ORANGE, label="instructed object")]
-    fig.legend(handles=handles, frameon=False, fontsize=9, labelcolor=INK, loc="lower center", ncol=3)
+    fig.legend(handles=handles, frameon=False, fontsize=9, labelcolor=INK, loc="upper center", ncol=3,
+               bbox_to_anchor=(0.5, 0.0))
     fig.suptitle(args.title or f"End-effector path until the first grasp, task {args.task + 1:02d}", color=INK,
                  fontsize=12, x=0.02, ha="left")
     save(fig, args.name or f"trajectories_{args.root}_t{args.task:02d}")
