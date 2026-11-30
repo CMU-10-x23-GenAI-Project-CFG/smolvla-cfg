@@ -21,7 +21,8 @@ OUT = HERE / "figures"
 INK, MUTED, GRID, SURFACE = "#191919", "#666666", "#e3e3e3", "#ffffff"
 BLUE, ORANGE, AQUA, NEUTRAL = "#257de0", "#f47230", "#00b894", "#8a8a8a"
 SEQUENTIAL = LinearSegmentedColormap.from_list("blue", ["#ffffff", "#cce3fd", "#84b9f3", "#338ced", "#1757ac", "#0e3d7e"])
-FAMILY = {"no guidance": NEUTRAL, "final chunk": ORANGE, "per step": BLUE, "per step, gated": AQUA}
+FAMILY = {"no guidance": NEUTRAL, "final chunk": ORANGE, "per step": BLUE, "per step, gated": AQUA,
+          "inside the model": "#7b4fd6", "inside the model, gated": "#d6336c"}
 EXISTING = [
     ("baseline", "no guidance", 26, 500, 494, 500),
     ("mask w1.5", "final chunk", 40, 500, 474, 500),
@@ -107,7 +108,7 @@ def pareto(args):
     handles = [plt.Line2D([], [], marker="o", linestyle="", color=c, markersize=8, label=f) for f, c in FAMILY.items()
                if any(p[1] == f for p in points)]
     handles.append(plt.Line2D([], [], color=MUTED, linewidth=1.2, linestyle=(0, (4, 3)), label="Pareto frontier"))
-    ax.legend(handles=handles, frameon=False, fontsize=9, labelcolor=INK, loc="lower left")
+    ax.legend(handles=handles, frameon=False, fontsize=9, labelcolor=INK, loc="center left", bbox_to_anchor=(1.02, 0.5))
     ax.set_ylim(0, None)
     save(fig, args.name or "pareto")
 
