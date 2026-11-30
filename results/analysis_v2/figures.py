@@ -108,7 +108,7 @@ def pareto(args):
     handles = [plt.Line2D([], [], marker="o", linestyle="", color=c, markersize=8, label=f) for f, c in FAMILY.items()
                if any(p[1] == f for p in points)]
     handles.append(plt.Line2D([], [], color=MUTED, linewidth=1.2, linestyle=(0, (4, 3)), label="Pareto frontier"))
-    ax.legend(handles=handles, frameon=False, fontsize=9, labelcolor=INK, loc="center left", bbox_to_anchor=(1.02, 0.5))
+    ax.legend(handles=handles, frameon=False, fontsize=9, labelcolor=INK, loc="upper center", bbox_to_anchor=(0.5, -0.14), ncol=4)
     ax.set_ylim(0, None)
     save(fig, args.name or "pareto")
 
