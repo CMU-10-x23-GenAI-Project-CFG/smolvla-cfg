@@ -44,7 +44,7 @@ CODE_IN_RESULTS = ["analysis_v2", "pi05_probe"]
 GENERATED = ["*.npz", "/results/pi05_probe/obs", "/results/pi05_probe/chunks", "/results/pi05_probe/routes",
              "/results/pi05_probe/logs", "/results/pi05_probe/*.md", "/results/pi05_probe/*.json",
              "/results/pi05_probe/transplant", "/results/pi05_probe/obs_place", "/results/pi05_probe/bind",
-             "/results/pi05_probe/resid", "/results/analysis_v2/figures"]
+             "/results/pi05_probe/resid", "/results/pi05_probe/steer2", "/results/analysis_v2/figures"]
 FETCH = {
     "tokenizer": "download.maybe_download('gs://big_vision/paligemma_tokenizer.model', gs={'token': 'anon'})",
     "pi05_libero": "download.maybe_download('gs://openpi-assets/checkpoints/pi05_libero')",
