@@ -59,9 +59,10 @@ def test_occupant_of_the_trained_spot(steer):
 
 def test_heading_names_the_object_in_the_plan_direction(steer):
     positions = V2["tasks"][STUCK_KEY]["positions"]
-    obs = {"task_key": STUCK_KEY, "observation/state": np.zeros(8)}
+    eef = np.array([0.31, 0.37])
+    obs = {"task_key": STUCK_KEY, "observation/state": np.concatenate([eef, np.zeros(6)])}
     for name, xy in positions.items():
-        plans = np.tile(np.array(xy) * 0.1, (4, 1))
+        plans = np.tile((np.array(xy) - eef) * 0.1, (4, 1))
         assert steer.Pi05Steer.heading(None, obs, plans) == name
 
 
