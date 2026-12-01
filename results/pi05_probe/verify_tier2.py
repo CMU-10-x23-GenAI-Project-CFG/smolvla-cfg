@@ -21,7 +21,7 @@ ARMS = ["s.neg.L11.gate", "s.did.L11.gate", "s.objev.L11.gate", "s.mask.L11.gate
         "s.spotc.L11.gate", "s.selfspot.L11.gate", "s.negation.L11.gate", "s.para.L11.gate", "s.wrong.L11.gate",
         "s.rand.L11.gate", "s.shuf.L11.gate", "s.neg.L11.gate.np", "s.neg.L11.gate.two8", "s.neg.L11.gate.ml8",
         "s.neg.L11.gate.top30", "s.gen.L11.gate.bind8", "s.neg.L11.gate.seg", "s.neg.L11.gate.orth",
-        "s.neg.L11.gate.base", "s.neg.L11.gate.wrist", "s.neg.L11.gate.imgtxt",
+        "s.neg.L11.gate.base", "s.neg.L11.gate.wrist", "s.neg.L11.gate.fast", "s.neg.L11.gate.imgtxt",
         "s.neg.L11.gate.hybrpp100", "s.neg.L11.gate.hybacfg200", "s.neg.L11.gate.hybopg100", "s.neg.L11.gate.hyb150.vanti",
         "v.negative.rpp.gate", "v.negative.acfg.gate", "v.negative.opg.gate", "v.negative.pp.gate", "v.negation.cfg.gate",
         "v.segmask.cfg.gate", "v.bindmask.cfg.gate", "v.objev.cfg.gate", "v.mask.cfg.gate", "did-gate", "segmask-gate"]
@@ -74,7 +74,10 @@ def steering_check(policy, obs):
     mine = policy.fast.lower(prefix, 11)
     theirs = policy.lowers(obs, [policy.other_prompt(obs, "negative")], 11)
     gap = policy.fast_gap(mine, theirs, 11)
-    reference = policy.fast.cache(prefix, mine, 11, 2.0 * gap)
+    if policy.verified:
+        reference = policy.fast.cache(prefix, mine, 11, 2.0 * gap)
+    else:
+        reference = policy.tool.states(prefix, delta=2.0 * gap, layer=11)[0]
     ours = policy.steered(obs, inputs, prefix, spec, 2.0, {})
     return max(gap_of(reference["k"], ours["k"]), gap_of(reference["v"], ours["v"]))
 

@@ -1,6 +1,7 @@
 import argparse
 import asyncio
 import collections
+import os
 import re
 import types
 
@@ -32,7 +33,7 @@ VELOCITY_KINDS = ("negative", "generic", "negation", "paraphrase", "wrong", "emp
 VELOCITY_SAMPLERS = ("cfg", "pp", *samplers_cache.METHODS)
 GATED_OLD = (*STEP_NULLS, *COMBO_NULLS, *CACHE_NULLS)
 Spec = collections.namedtuple("Spec", "base layer filt gate arg hybrid table negative norm stage stage_layer tokens top "
-                                      "patches orth")
+                                      "patches orth fast")
 Velocity = collections.namedtuple("Velocity", "kind sampler gate")
 
 
@@ -44,7 +45,7 @@ def parse(null):
     if layer >= resid.DEPTH:
         raise ValueError(f"layer {layer} out of range in {null!r}")
     f = dict(base=parts[1], layer=layer, filt=None, gate=None, arg=None, hybrid=None, table="const", negative="target",
-             norm=False, stage=None, stage_layer=None, tokens="image", top=None, patches=None, orth=False)
+             norm=False, stage=None, stage_layer=None, tokens="image", top=None, patches=None, orth=False, fast=False)
     for part in parts[3:]:
         timed = re.fullmatch(r"(rel|first)(\d+)", part)
         mixed = re.fullmatch(r"hyb(pp|int|rpp|acfg|opg)?(\d+)", part)
@@ -75,6 +76,8 @@ def parse(null):
             f["patches"] = ("seg", None)
         elif part == "orth":
             f["orth"] = True
+        elif part == "fast":
+            f["fast"] = True
         else:
             raise ValueError(f"unknown option {part!r} in {null!r}")
     if f["negative"] != "target" and f["hybrid"] is None:
@@ -114,6 +117,7 @@ class Pi05Tier2(Pi05Combo):
     def __init__(self):
         super().__init__()
         model = self.policy._model
+        self.verified = os.environ.get("STEER_FAST") == "1"
         self.fast = self.fast or resid_fast.Fast(self.tool)
         self.more = resid_more.More(self.tool, self.fast)
         self.sampler = nnx_utils.module_jit(types.MethodType(samplers_cache.guided_from_caches, model),
@@ -227,10 +231,15 @@ class Pi05Tier2(Pi05Combo):
         out = state + delta.astype(state.dtype)
         return steer_ops.renorm(state, out, allowed) if spec.norm else out
 
+    def needs_fast(self, spec):
+        return self.verified or spec.fast or spec.norm or spec.stage is not None
+
     def steered(self, obs, inputs, prefix, spec, scale, memo, sign=1.0):
         mine = self.fast.lower(prefix, spec.layer)
         if spec.stage is None:
             delta, allowed = self.delta(obs, inputs, prefix, mine, spec, sign * scale, memo, spec.layer)
+            if not self.needs_fast(spec):
+                return self.tool.states(prefix, delta=delta, layer=spec.layer)[0]
             return self.more.finish(prefix, [mine], self.moved(mine["state"], delta, allowed, spec), spec.layer)
         first = self.fast.lower(prefix, spec.stage_layer)
         part = 0.5 if spec.stage == "ml" else 1.0
@@ -251,6 +260,8 @@ class Pi05Tier2(Pi05Combo):
         return self.more.two_layers(prefix, first, spec.stage_layer, spec.layer, start, second)
 
     def plain(self, prefix, spec):
+        if not self.needs_fast(spec):
+            return self.tool.states(prefix)[0]
         lower = self.fast.lower(prefix, spec.layer)
         return self.more.finish(prefix, [lower], lower["state"], spec.layer)
 

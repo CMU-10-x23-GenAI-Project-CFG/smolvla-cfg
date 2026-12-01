@@ -45,6 +45,7 @@ def test_new_bases_and_options(tier2):
     assert tier2.parse("s.neg.L11.gate.hybrpp100").table == "rpp"
     assert tier2.parse("s.neg.L11.gate.hybopg200").hybrid == 2.0
     assert tier2.parse("s.selfspot.L11.gate.orth").orth
+    assert tier2.parse("s.neg.L11.gate.fast").fast and not tier2.parse("s.neg.L11.gate").fast
 
 
 def test_bad_names_fail(tier2):
