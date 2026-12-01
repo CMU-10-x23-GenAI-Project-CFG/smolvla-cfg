@@ -12,7 +12,7 @@ note() { echo "$(date '+%F %T') $*" >> "$LOGS/vast_progress.txt"; }
 
 if [ "${SKIP_CHECK:-0}" != 1 ]; then
   CUDA_VISIBLE_DEVICES="${GPUS%% *}" PYTHONPATH="$OPENPI/src" XLA_PYTHON_CLIENT_PREALLOCATE=false \
-    XLA_FLAGS=--xla_gpu_autotune_level=0 HF_HUB_OFFLINE=1 "$OPENPI/.venv/bin/python" results/pi05_probe/verify_tier2.py \
+    XLA_FLAGS=--xla_gpu_autotune_level=0 HF_HUB_OFFLINE=1 "$OPENPI/.venv/bin/python" results/pi05_probe/verify_tier3.py \
     > "$LOGS/verify_tier2.log" 2>&1
   if ! grep -q "TIER2 OK" "$LOGS/verify_tier2.log"; then
     note "model check failed: $(tail -1 "$LOGS/verify_tier2.log")"

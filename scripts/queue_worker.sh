@@ -30,9 +30,9 @@ while true; do
   line="$(take)"
   if [ -z "$line" ]; then sleep 30; continue; fi
   if [ "$line" = STOP ]; then note "STOP"; break; fi
-  IFS='|' read -r label root configs suite first trials tasks client <<< "$line"
-  note "start $label $configs"
-  SERVER="${SERVER:-serve_tier2.py}" SUITE="$suite" FIRST_TRIAL="$first" TRIALS="$trials" \
+  IFS='|' read -r label root configs suite first trials tasks client extra <<< "$line"
+  note "start $label $configs ${extra:-}"
+  env ${extra:-} SERVER="${SERVER:-serve_tier3.py}" SUITE="$suite" FIRST_TRIAL="$first" TRIALS="$trials" \
     TASKS="${tasks:-0 1 2 3 4 5 6 7 8 9}" CLIENT_ARGS="$client" WORKERS="${WORKERS:-6}" \
     "$REPO/scripts/run_pool_cells_args.sh" "$root" "$configs"
   note "done $label $configs: $(grep -c ' ok ' "results/$root/cells.log") ok in root"
