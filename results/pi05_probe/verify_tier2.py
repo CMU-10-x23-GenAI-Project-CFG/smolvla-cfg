@@ -37,7 +37,7 @@ def observation(path, index):
     key = str(data["task_key"])
     instructed = TASKS[key]["instructed"]
     names = [str(n) for n in data["names"]]
-    cover = data["patches"][index][names.index(instructed)]
+    cover = data["patches"][index][names.index(instructed.replace(" ", "_") + "_1")]
     return {"observation/image": data["image"][index], "observation/wrist_image": data["wrist"][index],
             "observation/state": data["state"][index], "prompt": str(data["prompt"]), "task_key": key,
             "episode": int(data["episode"][index]), "instructed": instructed,
