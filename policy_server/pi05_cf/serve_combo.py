@@ -1,15 +1,18 @@
 import argparse
 import asyncio
 import collections
+import os
 import re
 
+import jax.numpy as jnp
 import numpy as np
 
 import serve_steer
+import resid_fast
 from serve_cfgpp import effective_scale
 from serve_multi import GATE_OPENING, check_coef, gate_is_open, opening
 from serve_pool import Pi05Pool, serve
-from serve_steer import FILTERS, STEPS
+from serve_steer import FILTERS, IMAGE_TOKENS, STEPS
 
 GATES = ("gate", "open")
 VELOCITY_NEGATIVES = ("vplain", "vgen", "vanti")
@@ -70,24 +73,53 @@ def steering_on(spec, memo, state):
 
 
 class Pi05Combo(Pi05Pool):
-    def velocity_negative(self, obs, spec, prefix, gap, scale):
+    def __init__(self):
+        super().__init__()
+        self.fast = resid_fast.Fast(self.tool) if os.environ.get("STEER_FAST") == "1" else None
+        print(f"fast path {'on' if self.fast else 'off'}", flush=True)
+
+    def lowers(self, obs, prompts, layer):
+        return {prompt: (prefix, self.fast.lower(prefix, layer))
+                for prompt in prompts for prefix in [self.tool.prefix([self.prepare(obs, prompt)])]}
+
+    def fast_gap(self, mine, theirs, layer):
+        total = sum(lower["state"].astype(jnp.float32) for _, lower in theirs.values())
+        gap = mine["state"].astype(jnp.float32) - total / len(theirs)
+        mask = jnp.zeros((1, gap.shape[1], 1), dtype=jnp.float32).at[:, :IMAGE_TOKENS].set(1.0)
+        return gap * mask
+
+    def velocity_negative(self, obs, spec, prefix, gap, scale, mine=None, theirs=None):
         if spec.negative == "vplain":
-            return self.tool.states(prefix)[0]
+            return self.fast.cache(prefix, mine, spec.layer) if self.fast else self.tool.states(prefix)[0]
         if spec.negative == "vanti":
+            if self.fast:
+                return self.fast.cache(prefix, mine, spec.layer, -scale * gap)
             return self.tool.states(prefix, delta=-scale * gap, layer=spec.layer)[0]
-        kind = "generic" if spec.negative == "vgen" else "negative"
-        return self.cache(self.prepare(obs, self.other_prompt(obs, kind)))
+        prompt = self.other_prompt(obs, "generic" if spec.negative == "vgen" else "negative")
+        if theirs and prompt in theirs:
+            return self.fast.cache(*theirs[prompt], spec.layer)
+        return self.cache(self.prepare(obs, prompt))
 
     def plan(self, obs, spec, scale, memo):
         inputs = self.prepare(obs)
         prefix = self.tool.prefix([inputs])
-        gap = self.filtered(obs, self.gap(obs, prefix, self.others(obs, inputs, spec, memo, prefix), spec.layer), spec)
+        prompts = self.others(obs, inputs, spec, memo, prefix)
+        mine, theirs = None, None
+        if self.fast:
+            mine, theirs = self.fast.lower(prefix, spec.layer), self.lowers(obs, prompts, spec.layer)
+            gap = self.filtered(obs, self.fast_gap(mine, theirs, spec.layer), spec)
+        else:
+            gap = self.filtered(obs, self.gap(obs, prefix, prompts, spec.layer), spec)
         if spec.base == "adapt":
             scale = scale * self.level(obs, inputs, prefix, gap, spec, scale, memo)
-        cache, _ = self.tool.states(prefix, delta=scale * gap, layer=spec.layer)
+        if self.fast:
+            cache = self.fast.cache(prefix, mine, spec.layer, scale * gap)
+        else:
+            cache, _ = self.tool.states(prefix, delta=scale * gap, layer=spec.layer)
         if spec.hybrid is None:
             return inputs, [cache], np.ones((STEPS, 1), dtype=np.float32)
-        return inputs, [cache, self.velocity_negative(obs, spec, prefix, gap, scale)], strengths(spec.table, spec.hybrid)
+        negative = self.velocity_negative(obs, spec, prefix, gap, scale, mine, theirs)
+        return inputs, [cache, negative], strengths(spec.table, spec.hybrid)
 
     def infer(self, obs, null, scale):
         if not null.startswith("s."):
