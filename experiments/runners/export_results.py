@@ -2,14 +2,14 @@ import argparse
 import csv
 import io
 import json
+import os
 import pathlib
 import re
 import shutil
 import tarfile
 
-HOME = pathlib.Path.home()
-RESULTS = HOME / "GenAI" / "results"
-PRANEET = HOME / "GenAI-praneet" / "vast_results" / "results"
+RESULTS = pathlib.Path(__file__).resolve().parents[2] / "results"
+PRANEET = pathlib.Path(os.environ.get("PRANEET_RESULTS", RESULTS / "praneet"))
 
 RUNS = [
     ("pi05", "pi05_cf_object_n50", RESULTS / "pi05_cf_object_n50", "libero_cf_object", "Modal, NVIDIA L4"),

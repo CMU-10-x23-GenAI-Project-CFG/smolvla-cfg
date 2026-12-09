@@ -103,7 +103,7 @@ def main():
     taus = np.array([1.0 - i / n for i in range(n)], dtype=np.float32)
     num, den, count = np.zeros(n), np.zeros(n), 0
     # also the per-tau MSE of the conditional velocity (w=1) and of the fitted mix, for reporting
-    mse_c, mse_fit_parts = np.zeros(n), []
+    mse_c = np.zeros(n)
     rng = np.random.default_rng(0)
 
     def prep(sample, prompt=None, mask=False):

@@ -21,3 +21,6 @@ build-backend = "hatchling.build"
 
 [tool.hatch.build.targets.wheel]
 packages = ["smolvla_cf"]
+
+[tool.pytest.ini_options]
+markers = ["model: loads a policy checkpoint and needs a GPU"]

@@ -2,7 +2,7 @@ import argparse
 import pathlib
 import subprocess
 
-REPO = pathlib.Path.home() / "GenAI"
+REPO = pathlib.Path(__file__).resolve().parents[2]
 
 
 def finished(root, config, task):

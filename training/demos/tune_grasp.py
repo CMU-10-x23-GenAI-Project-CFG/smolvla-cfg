@@ -1,8 +1,8 @@
 """Grid-search the scripted grasp per object category: grasp height offset x yaw convention. Writes grasp_table.json."""
-import itertools, json, pathlib, sys
+import json, pathlib, sys
 import numpy as np
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-from scripted import Scene, run_episode, REPO
+from scripted import Scene, run_episode
 from cfgvla import tasks as cf_tasks
 
 trials = int(sys.argv[1]) if len(sys.argv) > 1 else 3

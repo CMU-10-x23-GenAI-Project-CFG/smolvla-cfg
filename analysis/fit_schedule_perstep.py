@@ -6,7 +6,7 @@ Reads a .npz with four arrays, each shaped (num_steps, samples, chunk, dim):
     cond_vels -- conditional velocities v_cond
     null_vels -- null velocities v_null
 and writes a JSON list of one w* per Euler step (proposal Eq. 2), ready for
-``serve.py --schedule fitted --fitted-file ws.json``.
+``serve_perstep.py --schedule fitted --fitted-file ws.json``.
 
 Usage:
     PYTHONPATH=policy_server python analysis/fit_schedule_perstep.py samples.npz ws.json

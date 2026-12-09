@@ -1,5 +1,4 @@
 import argparse
-import json
 import pathlib
 import sys
 import types

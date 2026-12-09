@@ -1,5 +1,6 @@
 import argparse
 import json
+import os
 import pathlib
 import shlex
 import subprocess
@@ -8,7 +9,7 @@ import time
 
 REPO = pathlib.Path(__file__).resolve().parents[2]
 VAST = str(pathlib.Path.home() / ".local/bin/vastai")
-KEY = str(pathlib.Path.home() / ".ssh/id_akshit")
+KEY = os.environ.get("VAST_SSH_KEY", str(pathlib.Path.home() / ".ssh/id_akshit"))
 REMOTE = "/root/GenAI"
 STATE = REPO / "results" / "vast_instances.json"
 COSTS = REPO / "results" / "vast_costs.log"

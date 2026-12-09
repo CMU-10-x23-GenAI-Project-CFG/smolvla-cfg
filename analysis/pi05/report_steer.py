@@ -4,7 +4,6 @@ import sys
 
 HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-import load  # noqa: E402
 from report import CF_FIELDS, compare, describe, get, per_task, table  # noqa: E402
 
 STUCK = (1, 2, 4, 5, 9)

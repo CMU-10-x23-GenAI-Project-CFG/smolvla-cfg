@@ -3,7 +3,7 @@
 These are the two checks the proposal requires before any schedule result
 is trusted:
   1. A constant schedule at w == 1 reproduces the ungided baseline exactly.
-  2. A single guided step matches the final-chunk CAG mix in policy.py.
+  2. A single guided step matches the final-chunk CAG mix in policy_perstep.py.
 
 They load the SmolVLA checkpoint (CPU is fine, just slow) and are skipped if
 lerobot or the checkpoint is unavailable, so the fast synthetic tests in

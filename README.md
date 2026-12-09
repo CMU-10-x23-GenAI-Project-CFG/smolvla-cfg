@@ -39,8 +39,64 @@ instruction names one object while another object stands where the policy learne
 | `pi05_cf/serve_pool.py`, `serve_combo.py` | Pooled steering server, steering combined with velocity guidance |
 | `pi05_cf/serve_tier2.py`, `serve_tier3.py`, `samplers_cache.py`, `kv_tools.py` | Final servers: gates, CFG only when unsure, cached lower layers, velocity schedules |
 | `pi05_cf/make_controls*.py`, `make_place.py` | Control prompts and moved-object placements (`controls*.json`, `place_v1.json`) |
-| `smolvla_cf/guided.py`, `policy.py`, `serve.py` | The π0.5 per-step sampler in torch |
+| `smolvla_cf/guided.py`, `policy.py`, `serve.py` | Per-step guided SmolVLA sampler (torch port of `pi05_cf/guided.py`), its policy wrapper and server |
 | `smolvla_cf/guidance.py`, `policy_perstep.py`, `serve_perstep.py` | Per-step CFG with strength schedules (constant, early-k, fitted) and the original final-chunk CAG |
+
+## Which code ran which experiment
+
+| Report part | Code |
+|---|---|
+| Replication | `experiments/replication/` (first runs against the paper's baseline and CAG servers), then `run_pi05_cells.sh` with `serve_all.py` on Delta (`experiments/cluster/delta_*`) for the 50-trial runs |
+| Pilot on SmolVLA | `experiments/runners/run_sweep.py` with `smolvla_cf/serve_perstep.py`, then `analysis/early_sweep/` (first grasps, object positions, input swaps, guidance direction) |
+| Velocity guidance, negatives, schedules, A-CFG | π0.5: `serve_step.py` and `serve_cfgpp.py`, run on Modal (`experiments/cluster/modal_cf.py`) and Delta. Paired comparison: `cfgvla/`, `pi05_cf/guided.py`, `serve.py`, `plan.py`, `runner.py`, `eval/run_cf.py`, `analysis/collate.py`, `analysis/fit_schedule.py`. SmolVLA schedules: `smolvla_cf/guidance.py`, `analysis/first_grasp.py`, `analysis/fit_schedule_perstep.py` |
+| Why the training prompt works | `serve_multi.py` and `make_controls*.py`, run by `stages/b1_batch.sh`, `b2_rollouts.sh` and `b3_matrix.sh` through `run_pi05_cells.sh` and `run_cells_v2.sh` |
+| Probes that did not work (research log) | `probes/`, run by `stages/b2_probes.sh` (KV routes), `d_probe.sh` (residual stream, sparse autoencoders, binding) and `t_transplant.sh` (keys from the base checkpoint) |
+| Steering inside the model | `serve_resid.py`, `serve_steer.py` and `steer_ops.py`, screened offline by `stages/e_steer.sh` and run through the cell runners with `SERVER=serve_resid.py` or `serve_steer.py` |
+| Main results | `serve_pool.py` (`stages/f_local.sh`), `serve_combo.py` (`stages/g_local.sh`, tier 1), `serve_tier2.py` and `serve_tier3.py` (tiers 2 to 4 through the queue runners), reported with `analysis/pi05/report_pooled.py` and `stats.py` |
+| Error analysis, moved objects | `make_place.py`, `stages/d_place.sh`, `run_place_cells.sh`, `eval/cf_client_place.py`, `analysis/pi05/report_place.py`, `positions.py` |
+| Hardware and timing | `probes/latency.py` |
+| SmolVLA fine-tune | `training/` |
+| Figures | `figures/make_figures.py`, `analysis/pi05/figures.py` |
+
+### Cell runners (`experiments/runners/`)
+
+| Script | Use |
+|---|---|
+| `run_pi05_cells.sh` | One server per batch of cells, upstream LIBERO-CF evaluator. Modal and Delta runs (`delta_cells.slurm`) |
+| `run_cells_v2.sh` | Same, with `eval/cf_client.py` (first grasp, trial ranges). Stage b runs |
+| `run_place_cells.sh` | Moved-object placements with `eval/cf_client_place.py` |
+| `run_pool_cells.sh` | One pooled server and several evaluator workers per GPU. Stages f and g |
+| `run_pool_cells_args.sh` | Same, plus per-line client arguments. Used by the queue runners |
+| `run_sweep.py`, `sweep_watchdog.py`, `queue_screen.sh` | First SmolVLA and π0.5 sweeps. The watchdog stops runs when memory or temperature limits are hit |
+| `resume_local.sh` | Restarts the local stage chains after a reboot |
+| `export_results.py` | Packs per-episode results into CSV files for sharing |
+
+### Stage scripts (`experiments/stages/`)
+
+Each round of π0.5 experiments has a chain script. They run in order and write under `results/`.
+
+| Script | What it ran |
+|---|---|
+| `b0_checks.sh`, `b0_va.sh`, `aa_check.py` | Checks on a new host: tests, two identical runs compared step by step (`aa_check.py`), and the CAG-VA checkpoint |
+| `b1_batch.sh` | First control and negative-prompt runs on CF-Object and standard LIBERO-Object |
+| `b2_probes.sh`, `b2_rollouts.sh` | KV-route probes, and CF-Spatial runs |
+| `b3_matrix.sh` | Every (scene, object) pair, for the support analysis |
+| `d_checks.sh`, `d_probe.sh`, `d_place.sh` | Tests, residual-stream and sparse-autoencoder probes, and moved-object runs |
+| `e_steer.sh` | Conceptor steering probes and screen |
+| `f_local.sh` | Pooled steering screens and confirmations |
+| `g_local.sh` | Steering combined with velocity guidance (tier 1) |
+| `t_transplant.sh` | Key transplant from the base checkpoint |
+
+### Notes
+
+- Scripts in `analysis/` that import `cfgvla`, `smolvla_cf` or `pi05_cf` need `PYTHONPATH=.:policy_server`, plus
+  `third_party/libero-cf/openpi-cf/src` for π0.5 code.
+- `experiments/cluster/delta_cells.slurm` sources `~/GenAI/delta_env.sh` on Delta, which sets `REPO` and the checkpoint
+  cache (`OPENPI_DATA_HOME`). The Slurm account is the course allocation. `VAST_SSH_KEY`, `MODAL_PROFILE` and
+  `PRANEET_RESULTS` override machine-specific defaults.
+- The shell runners use `set -uo pipefail` without `-e` so that one failed cell does not stop a batch.
+- `experiments/jobs/*.json`, `policy_server/uv.lock`, `pi05_cf/controls*.json`, `pi05_cf/place_v1.json` and
+  `analysis/pi05/*.json` are generated data, not code.
 
 ## Setup (Ubuntu + NVIDIA GPU)
 
@@ -55,18 +111,24 @@ sourcing `env.sh`.
 ## π0.5 steering and guidance
 
 `run_pool_cells_args.sh` starts one server with a port per config, runs the evaluator for every task and config, and
-writes `results/<root>/<config>/`. A config is `<negative>_w<scale>`. The best method in the report (steering, plus
+writes `results/<root>/<config>/`. A config is `<negative>_w<scale>`. Trials run from `FIRST_TRIAL` up to, not
+including, `TRIALS`, and cells that already finished are skipped, so rerunning a command only redoes failed cells. The best method in the report (steering, plus
 CFG only when the policy is unsure) on the held-out trials:
 
 ```bash
-SERVER=serve_tier3.py FIRST_TRIAL=10 TRIALS=40 \
+SERVER=serve_tier3.py FIRST_TRIAL=10 TRIALS=50 \
   experiments/runners/run_pool_cells_args.sh pi05_heldout baseline,s.neg.L11.gate.unsure.hyb200_w2
 python3 analysis/pi05/report_pooled.py pi05_heldout --trials 10-49
 ```
 
-For many runs, put lines in a queue file and start one worker per GPU with `experiments/runners/queue_local.sh` (one
-host) or `experiments/cluster/vast_tier2.sh` (rented hosts). Each line is
+For many runs, put lines in a queue file. Each line is
 `label|root|configs|suite|first_trial|trials|tasks|client_args|env`.
+
+- `experiments/runners/queue_worker.sh` takes lines from `results/local_logs/queue_vast.txt` and runs them on one GPU.
+  `experiments/cluster/vast_tier2.sh` starts one worker per GPU on a rented host. Only this worker reads the `env` field.
+- `experiments/runners/queue_local.sh` is a single runner for one local GPU. It reads `results/local_logs/queue.txt`
+  and ignores the `env` field.
+- `experiments/runners/queue_push.sh` puts lines at the top of a queue under its lock.
 
 The paper replication runs `experiments/replication/paper_queue.sh` against two servers on ports 8000 and 8001, and
 `paper_compare.py` puts the result next to the paper's numbers.

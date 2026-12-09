@@ -14,7 +14,7 @@ import re
 import sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-from summarize import load, table, wilson  # noqa: E402
+from summarize import load, table  # noqa: E402
 
 COLS = [("n", "n"), ("instructed_%", "instructed"), ("instructed_ci", "95% CI"), ("distractor_%", "distractor"),
         ("other_%", "third obj."), ("grasp_instructed_%", "1st grasp: instr."),

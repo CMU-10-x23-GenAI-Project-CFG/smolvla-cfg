@@ -1,6 +1,6 @@
 """Per-step classifier-free guidance for SmolVLA's flow-matching sampler.
 
-The committed ``policy.py`` mixes only the final action chunk
+Without a schedule, ``policy_perstep.py`` mixes only the final action chunk
 (``a = a_null + w * (a_cond - a_null)``). This module lifts that to a
 guided velocity applied at *every* Euler step,
 
@@ -17,13 +17,13 @@ step evaluate both velocities from the shared ``x_t`` and mix them.
 Correctness contract (verified in tests, CPU-only, no checkpoint needed
 for the schedule math):
   * ``w(tau) == 1`` for all tau reproduces the ungided baseline exactly.
-  * A single mixing step matches the final-chunk CAG mix in ``policy.py``.
+  * A single mixing step matches the final-chunk CAG mix in ``policy_perstep.py``.
   * ``fitted_w`` matches a brute-force argmin of the per-step velocity MSE.
 """
 
 from __future__ import annotations
 
-from typing import Callable, Optional
+from typing import Callable
 
 import torch
 

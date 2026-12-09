@@ -7,7 +7,6 @@
   5. early-only with k=10 equals constant; table schedule of all-w equals constant
 """
 
-import dataclasses
 
 import jax
 import jax.numpy as jnp

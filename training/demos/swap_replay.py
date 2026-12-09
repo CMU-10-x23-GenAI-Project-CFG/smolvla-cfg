@@ -19,7 +19,7 @@ import numpy as np
 
 REPO = pathlib.Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO))
-sys.path.insert(0, str(REPO / "demos"))
+sys.path.insert(0, str(REPO / "training" / "demos"))
 
 from cfgvla import tasks as cf_tasks  # noqa: E402
 from scripted import Scene, drop_noops, held_out_pairs, record_obs  # noqa: E402

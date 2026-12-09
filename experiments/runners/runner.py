@@ -1,6 +1,6 @@
 """Run a batch of evaluation units on one GPU box.
 
-    python3 experiments/runners/runner.py experiments/jobs/screen_a.json
+    python3 experiments/runners/runner.py experiments/jobs/p1-screen_cfg-b.json
 
 Job file:
 {

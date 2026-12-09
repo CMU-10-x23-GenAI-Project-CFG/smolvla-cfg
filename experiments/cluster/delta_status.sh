@@ -1,5 +1,5 @@
 #!/bin/bash
-cd "$HOME/GenAI/results"
+cd "$(dirname "${BASH_SOURCE[0]}")/../../results"
 echo "$(date '+%F %T') jobs: $(squeue -u "$USER" -h -o '%T' | sort | uniq -c | tr '\n' ' ')"
 for root in "$@"; do
   [ -d "$root" ] || continue

@@ -121,7 +121,6 @@ def run_episode(scene, obj, init_idx, rng, grasp, max_steps=400, wait=10):
 
     lo, hi = scene.object_extent(obj)
     center = (lo + hi) / 2
-    size = hi - lo
     top = hi[2]
     basket = scene.body_pos("basket_1")
     r0 = quat_to_mat(obs["robot0_eef_quat"])  # initial, top-down orientation
@@ -145,7 +144,6 @@ def run_episode(scene, obj, init_idx, rng, grasp, max_steps=400, wait=10):
         ("settle", None, -1.0, None, 30),
     ]
     frames = []
-    success_step = None
     t = 0
     for name, target, grip, tol, budget in phases:
         if name == "lift":
@@ -168,7 +166,6 @@ def run_episode(scene, obj, init_idx, rng, grasp, max_steps=400, wait=10):
             obs, _, _, _ = env.step(action.tolist())
             t += 1
             if name == "settle" and scene.placed(obj):
-                success_step = t
                 break
             if tol is not None and np.linalg.norm(err) < tol:
                 break

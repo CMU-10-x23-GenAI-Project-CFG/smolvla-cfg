@@ -33,7 +33,6 @@ Usage:
 import argparse
 import json
 import pathlib
-import statistics
 
 
 def gripper_closed(gripper_qpos, threshold):
