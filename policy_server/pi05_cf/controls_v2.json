@@ -1,0 +1,2247 @@
+{
+ "spots": {
+  "A": [
+   0.05,
+   -0.1
+  ],
+  "B": [
+   -0.12,
+   -0.24
+  ]
+ },
+ "trained_spot": {
+  "alphabet soup": "B",
+  "bbq sauce": "A",
+  "butter": "B",
+  "chocolate pudding": "B",
+  "cream cheese": "A",
+  "ketchup": "B",
+  "milk": "B",
+  "orange juice": "A",
+  "salad dressing": "A",
+  "tomato sauce": "A"
+ },
+ "oov": "stapler",
+ "prompts": {
+  "absentsame1": {
+   "pick up the cream cheese and place it in the basket": "pick up the chocolate pudding and place it in the basket",
+   "pick up the butter and place it in the basket": "pick up the bbq sauce and place it in the basket",
+   "pick up the tomato sauce and place it in the basket": "pick up the bbq sauce and place it in the basket",
+   "pick up the salad dressing and place it in the basket": "pick up the orange juice and place it in the basket",
+   "pick up the milk and place it in the basket": "pick up the butter and place it in the basket",
+   "pick up the bbq sauce and place it in the basket": "pick up the cream cheese and place it in the basket",
+   "pick up the ketchup and place it in the basket": "pick up the alphabet soup and place it in the basket",
+   "pick up the orange juice and place it in the basket": "pick up the alphabet soup and place it in the basket",
+   "pick up the alphabet soup and place it in the basket": "pick up the butter and place it in the basket",
+   "pick up the chocolate pudding and place it in the basket": "pick up the cream cheese and place it in the basket"
+  },
+  "absentsame2": {
+   "pick up the cream cheese and place it in the basket": "pick up the ketchup and place it in the basket",
+   "pick up the butter and place it in the basket": "pick up the salad dressing and place it in the basket",
+   "pick up the tomato sauce and place it in the basket": "pick up the orange juice and place it in the basket",
+   "pick up the salad dressing and place it in the basket": "pick up the tomato sauce and place it in the basket",
+   "pick up the milk and place it in the basket": "pick up the chocolate pudding and place it in the basket",
+   "pick up the bbq sauce and place it in the basket": "pick up the salad dressing and place it in the basket",
+   "pick up the ketchup and place it in the basket": "pick up the milk and place it in the basket",
+   "pick up the orange juice and place it in the basket": "pick up the ketchup and place it in the basket",
+   "pick up the alphabet soup and place it in the basket": "pick up the milk and place it in the basket",
+   "pick up the chocolate pudding and place it in the basket": "pick up the tomato sauce and place it in the basket"
+  },
+  "absentother1": {
+   "pick up the cream cheese and place it in the basket": "pick up the bbq sauce and place it in the basket",
+   "pick up the butter and place it in the basket": "pick up the chocolate pudding and place it in the basket",
+   "pick up the tomato sauce and place it in the basket": "pick up the butter and place it in the basket",
+   "pick up the salad dressing and place it in the basket": "pick up the butter and place it in the basket",
+   "pick up the milk and place it in the basket": "pick up the orange juice and place it in the basket",
+   "pick up the bbq sauce and place it in the basket": "pick up the alphabet soup and place it in the basket",
+   "pick up the ketchup and place it in the basket": "pick up the cream cheese and place it in the basket",
+   "pick up the orange juice and place it in the basket": "pick up the bbq sauce and place it in the basket",
+   "pick up the alphabet soup and place it in the basket": "pick up the cream cheese and place it in the basket",
+   "pick up the chocolate pudding and place it in the basket": "pick up the alphabet soup and place it in the basket"
+  },
+  "absentother2": {
+   "pick up the cream cheese and place it in the basket": "pick up the orange juice and place it in the basket",
+   "pick up the butter and place it in the basket": "pick up the ketchup and place it in the basket",
+   "pick up the tomato sauce and place it in the basket": "pick up the chocolate pudding and place it in the basket",
+   "pick up the salad dressing and place it in the basket": "pick up the milk and place it in the basket",
+   "pick up the milk and place it in the basket": "pick up the tomato sauce and place it in the basket",
+   "pick up the bbq sauce and place it in the basket": "pick up the ketchup and place it in the basket",
+   "pick up the ketchup and place it in the basket": "pick up the salad dressing and place it in the basket",
+   "pick up the orange juice and place it in the basket": "pick up the salad dressing and place it in the basket",
+   "pick up the alphabet soup and place it in the basket": "pick up the tomato sauce and place it in the basket",
+   "pick up the chocolate pudding and place it in the basket": "pick up the milk and place it in the basket"
+  },
+  "oov": {
+   "pick up the cream cheese and place it in the basket": "pick up the stapler and place it in the basket",
+   "pick up the butter and place it in the basket": "pick up the stapler and place it in the basket",
+   "pick up the tomato sauce and place it in the basket": "pick up the stapler and place it in the basket",
+   "pick up the salad dressing and place it in the basket": "pick up the stapler and place it in the basket",
+   "pick up the milk and place it in the basket": "pick up the stapler and place it in the basket",
+   "pick up the bbq sauce and place it in the basket": "pick up the stapler and place it in the basket",
+   "pick up the ketchup and place it in the basket": "pick up the stapler and place it in the basket",
+   "pick up the orange juice and place it in the basket": "pick up the stapler and place it in the basket",
+   "pick up the alphabet soup and place it in the basket": "pick up the stapler and place it in the basket",
+   "pick up the chocolate pudding and place it in the basket": "pick up the stapler and place it in the basket"
+  },
+  "negation": {
+   "pick up the cream cheese and place it in the basket": "pick up the cream cheese and place it in the basket, do not pick up the alphabet soup",
+   "pick up the butter and place it in the basket": "pick up the butter and place it in the basket, do not pick up the cream cheese",
+   "pick up the tomato sauce and place it in the basket": "pick up the tomato sauce and place it in the basket, do not pick up the salad dressing",
+   "pick up the salad dressing and place it in the basket": "pick up the salad dressing and place it in the basket, do not pick up the bbq sauce",
+   "pick up the milk and place it in the basket": "pick up the milk and place it in the basket, do not pick up the ketchup",
+   "pick up the bbq sauce and place it in the basket": "pick up the bbq sauce and place it in the basket, do not pick up the tomato sauce",
+   "pick up the ketchup and place it in the basket": "pick up the ketchup and place it in the basket, do not pick up the butter",
+   "pick up the orange juice and place it in the basket": "pick up the orange juice and place it in the basket, do not pick up the milk",
+   "pick up the alphabet soup and place it in the basket": "pick up the alphabet soup and place it in the basket, do not pick up the chocolate pudding",
+   "pick up the chocolate pudding and place it in the basket": "pick up the chocolate pudding and place it in the basket, do not pick up the orange juice"
+  },
+  "swapsame1": {
+   "pick up the alphabet soup and place it in the basket": "pick up the chocolate pudding and place it in the basket",
+   "pick up the cream cheese and place it in the basket": "pick up the bbq sauce and place it in the basket",
+   "pick up the salad dressing and place it in the basket": "pick up the bbq sauce and place it in the basket",
+   "pick up the bbq sauce and place it in the basket": "pick up the orange juice and place it in the basket",
+   "pick up the ketchup and place it in the basket": "pick up the butter and place it in the basket",
+   "pick up the tomato sauce and place it in the basket": "pick up the cream cheese and place it in the basket",
+   "pick up the butter and place it in the basket": "pick up the alphabet soup and place it in the basket",
+   "pick up the milk and place it in the basket": "pick up the alphabet soup and place it in the basket",
+   "pick up the chocolate pudding and place it in the basket": "pick up the butter and place it in the basket",
+   "pick up the orange juice and place it in the basket": "pick up the cream cheese and place it in the basket"
+  },
+  "swapsame2": {
+   "pick up the alphabet soup and place it in the basket": "pick up the ketchup and place it in the basket",
+   "pick up the cream cheese and place it in the basket": "pick up the salad dressing and place it in the basket",
+   "pick up the salad dressing and place it in the basket": "pick up the orange juice and place it in the basket",
+   "pick up the bbq sauce and place it in the basket": "pick up the tomato sauce and place it in the basket",
+   "pick up the ketchup and place it in the basket": "pick up the chocolate pudding and place it in the basket",
+   "pick up the tomato sauce and place it in the basket": "pick up the salad dressing and place it in the basket",
+   "pick up the butter and place it in the basket": "pick up the milk and place it in the basket",
+   "pick up the milk and place it in the basket": "pick up the ketchup and place it in the basket",
+   "pick up the chocolate pudding and place it in the basket": "pick up the milk and place it in the basket",
+   "pick up the orange juice and place it in the basket": "pick up the tomato sauce and place it in the basket"
+  },
+  "swapother1": {
+   "pick up the alphabet soup and place it in the basket": "pick up the bbq sauce and place it in the basket",
+   "pick up the cream cheese and place it in the basket": "pick up the chocolate pudding and place it in the basket",
+   "pick up the salad dressing and place it in the basket": "pick up the butter and place it in the basket",
+   "pick up the bbq sauce and place it in the basket": "pick up the butter and place it in the basket",
+   "pick up the ketchup and place it in the basket": "pick up the orange juice and place it in the basket",
+   "pick up the tomato sauce and place it in the basket": "pick up the alphabet soup and place it in the basket",
+   "pick up the butter and place it in the basket": "pick up the cream cheese and place it in the basket",
+   "pick up the milk and place it in the basket": "pick up the bbq sauce and place it in the basket",
+   "pick up the chocolate pudding and place it in the basket": "pick up the cream cheese and place it in the basket",
+   "pick up the orange juice and place it in the basket": "pick up the alphabet soup and place it in the basket"
+  },
+  "swapother2": {
+   "pick up the alphabet soup and place it in the basket": "pick up the orange juice and place it in the basket",
+   "pick up the cream cheese and place it in the basket": "pick up the ketchup and place it in the basket",
+   "pick up the salad dressing and place it in the basket": "pick up the chocolate pudding and place it in the basket",
+   "pick up the bbq sauce and place it in the basket": "pick up the milk and place it in the basket",
+   "pick up the ketchup and place it in the basket": "pick up the tomato sauce and place it in the basket",
+   "pick up the tomato sauce and place it in the basket": "pick up the ketchup and place it in the basket",
+   "pick up the butter and place it in the basket": "pick up the salad dressing and place it in the basket",
+   "pick up the milk and place it in the basket": "pick up the salad dressing and place it in the basket",
+   "pick up the chocolate pudding and place it in the basket": "pick up the tomato sauce and place it in the basket",
+   "pick up the orange juice and place it in the basket": "pick up the milk and place it in the basket"
+  }
+ },
+ "tasks": {
+  "libero_cf_object/01-pick_up_the_cream_cheese_and_place_it_in_the_basket": {
+   "suite": "libero_cf_object",
+   "scene_target": "alphabet soup",
+   "scene_prompt": "pick up the alphabet soup and place it in the basket",
+   "target_spot": "B",
+   "objects": {
+    "alphabet soup": "B",
+    "salad dressing": "A",
+    "cream cheese": null,
+    "milk": null,
+    "tomato sauce": null,
+    "butter": null
+   },
+   "positions": {
+    "alphabet soup": [
+     -0.12,
+     -0.24
+    ],
+    "salad dressing": [
+     0.05,
+     -0.1
+    ],
+    "cream cheese": [
+     -0.15,
+     0.06
+    ],
+    "milk": [
+     0.1,
+     -0.2
+    ],
+    "tomato sauce": [
+     0.15,
+     0.03
+    ],
+    "butter": [
+     -0.2,
+     -0.08
+    ]
+   },
+   "absent_same": [
+    "chocolate pudding",
+    "ketchup"
+   ],
+   "absent_other": [
+    "bbq sauce",
+    "orange juice"
+   ],
+   "spot_mates": [
+    "alphabet soup",
+    "butter",
+    "chocolate pudding",
+    "ketchup",
+    "milk"
+   ],
+   "task_id": 0,
+   "prompt": "pick up the cream cheese and place it in the basket",
+   "instructed": "cream cheese",
+   "distractor": "alphabet soup",
+   "nulls": {
+    "negative": "pick up the alphabet soup and place it in the basket",
+    "generic": "pick up the object and place it in the basket",
+    "absentsame1": "pick up the chocolate pudding and place it in the basket",
+    "absentsame2": "pick up the ketchup and place it in the basket",
+    "absentother1": "pick up the bbq sauce and place it in the basket",
+    "absentother2": "pick up the orange juice and place it in the basket",
+    "oov": "pick up the stapler and place it in the basket"
+   }
+  },
+  "libero_cf_object/02-pick_up_the_butter_and_place_it_in_the_basket": {
+   "suite": "libero_cf_object",
+   "scene_target": "cream cheese",
+   "scene_prompt": "pick up the cream cheese and place it in the basket",
+   "target_spot": "A",
+   "objects": {
+    "cream cheese": "A",
+    "alphabet soup": "B",
+    "milk": null,
+    "tomato sauce": null,
+    "butter": null,
+    "orange juice": null
+   },
+   "positions": {
+    "cream cheese": [
+     0.05,
+     -0.1
+    ],
+    "alphabet soup": [
+     -0.12,
+     -0.24
+    ],
+    "milk": [
+     -0.15,
+     0.06
+    ],
+    "tomato sauce": [
+     0.1,
+     -0.2
+    ],
+    "butter": [
+     0.15,
+     0.03
+    ],
+    "orange juice": [
+     -0.2,
+     -0.08
+    ]
+   },
+   "absent_same": [
+    "bbq sauce",
+    "salad dressing"
+   ],
+   "absent_other": [
+    "chocolate pudding",
+    "ketchup"
+   ],
+   "spot_mates": [
+    "bbq sauce",
+    "cream cheese",
+    "orange juice",
+    "salad dressing",
+    "tomato sauce"
+   ],
+   "task_id": 1,
+   "prompt": "pick up the butter and place it in the basket",
+   "instructed": "butter",
+   "distractor": "cream cheese",
+   "nulls": {
+    "negative": "pick up the cream cheese and place it in the basket",
+    "generic": "pick up the object and place it in the basket",
+    "absentsame1": "pick up the bbq sauce and place it in the basket",
+    "absentsame2": "pick up the salad dressing and place it in the basket",
+    "absentother1": "pick up the chocolate pudding and place it in the basket",
+    "absentother2": "pick up the ketchup and place it in the basket",
+    "oov": "pick up the stapler and place it in the basket"
+   }
+  },
+  "libero_cf_object/03-pick_up_the_tomato_sauce_and_place_it_in_the_basket": {
+   "suite": "libero_cf_object",
+   "scene_target": "salad dressing",
+   "scene_prompt": "pick up the salad dressing and place it in the basket",
+   "target_spot": "A",
+   "objects": {
+    "salad dressing": "A",
+    "ketchup": "B",
+    "alphabet soup": null,
+    "cream cheese": null,
+    "milk": null,
+    "tomato sauce": null
+   },
+   "positions": {
+    "salad dressing": [
+     0.05,
+     -0.1
+    ],
+    "ketchup": [
+     -0.12,
+     -0.24
+    ],
+    "alphabet soup": [
+     -0.15,
+     0.06
+    ],
+    "cream cheese": [
+     0.1,
+     -0.2
+    ],
+    "milk": [
+     0.15,
+     0.03
+    ],
+    "tomato sauce": [
+     -0.2,
+     -0.08
+    ]
+   },
+   "absent_same": [
+    "bbq sauce",
+    "orange juice"
+   ],
+   "absent_other": [
+    "butter",
+    "chocolate pudding"
+   ],
+   "spot_mates": [
+    "bbq sauce",
+    "cream cheese",
+    "orange juice",
+    "salad dressing",
+    "tomato sauce"
+   ],
+   "task_id": 2,
+   "prompt": "pick up the tomato sauce and place it in the basket",
+   "instructed": "tomato sauce",
+   "distractor": "salad dressing",
+   "nulls": {
+    "negative": "pick up the salad dressing and place it in the basket",
+    "generic": "pick up the object and place it in the basket",
+    "absentsame1": "pick up the bbq sauce and place it in the basket",
+    "absentsame2": "pick up the orange juice and place it in the basket",
+    "absentother1": "pick up the butter and place it in the basket",
+    "absentother2": "pick up the chocolate pudding and place it in the basket",
+    "oov": "pick up the stapler and place it in the basket"
+   }
+  },
+  "libero_cf_object/04-pick_up_the_salad_dressing_and_place_it_in_the_basket": {
+   "suite": "libero_cf_object",
+   "scene_target": "bbq sauce",
+   "scene_prompt": "pick up the bbq sauce and place it in the basket",
+   "target_spot": "A",
+   "objects": {
+    "bbq sauce": "A",
+    "chocolate pudding": "B",
+    "ketchup": null,
+    "salad dressing": null,
+    "alphabet soup": null,
+    "cream cheese": null
+   },
+   "positions": {
+    "bbq sauce": [
+     0.05,
+     -0.1
+    ],
+    "chocolate pudding": [
+     -0.12,
+     -0.24
+    ],
+    "ketchup": [
+     -0.15,
+     0.06
+    ],
+    "salad dressing": [
+     0.1,
+     -0.2
+    ],
+    "alphabet soup": [
+     0.15,
+     0.03
+    ],
+    "cream cheese": [
+     -0.2,
+     -0.08
+    ]
+   },
+   "absent_same": [
+    "orange juice",
+    "tomato sauce"
+   ],
+   "absent_other": [
+    "butter",
+    "milk"
+   ],
+   "spot_mates": [
+    "bbq sauce",
+    "cream cheese",
+    "orange juice",
+    "salad dressing",
+    "tomato sauce"
+   ],
+   "task_id": 3,
+   "prompt": "pick up the salad dressing and place it in the basket",
+   "instructed": "salad dressing",
+   "distractor": "bbq sauce",
+   "nulls": {
+    "negative": "pick up the bbq sauce and place it in the basket",
+    "generic": "pick up the object and place it in the basket",
+    "absentsame1": "pick up the orange juice and place it in the basket",
+    "absentsame2": "pick up the tomato sauce and place it in the basket",
+    "absentother1": "pick up the butter and place it in the basket",
+    "absentother2": "pick up the milk and place it in the basket",
+    "oov": "pick up the stapler and place it in the basket"
+   }
+  },
+  "libero_cf_object/05-pick_up_the_milk_and_place_it_in_the_basket": {
+   "suite": "libero_cf_object",
+   "scene_target": "ketchup",
+   "scene_prompt": "pick up the ketchup and place it in the basket",
+   "target_spot": "B",
+   "objects": {
+    "ketchup": "B",
+    "bbq sauce": "A",
+    "salad dressing": null,
+    "alphabet soup": null,
+    "cream cheese": null,
+    "milk": null
+   },
+   "positions": {
+    "ketchup": [
+     -0.12,
+     -0.24
+    ],
+    "bbq sauce": [
+     0.05,
+     -0.1
+    ],
+    "salad dressing": [
+     -0.15,
+     0.06
+    ],
+    "alphabet soup": [
+     0.1,
+     -0.2
+    ],
+    "cream cheese": [
+     0.15,
+     0.03
+    ],
+    "milk": [
+     -0.2,
+     -0.08
+    ]
+   },
+   "absent_same": [
+    "butter",
+    "chocolate pudding"
+   ],
+   "absent_other": [
+    "orange juice",
+    "tomato sauce"
+   ],
+   "spot_mates": [
+    "alphabet soup",
+    "butter",
+    "chocolate pudding",
+    "ketchup",
+    "milk"
+   ],
+   "task_id": 4,
+   "prompt": "pick up the milk and place it in the basket",
+   "instructed": "milk",
+   "distractor": "ketchup",
+   "nulls": {
+    "negative": "pick up the ketchup and place it in the basket",
+    "generic": "pick up the object and place it in the basket",
+    "absentsame1": "pick up the butter and place it in the basket",
+    "absentsame2": "pick up the chocolate pudding and place it in the basket",
+    "absentother1": "pick up the orange juice and place it in the basket",
+    "absentother2": "pick up the tomato sauce and place it in the basket",
+    "oov": "pick up the stapler and place it in the basket"
+   }
+  },
+  "libero_cf_object/06-pick_up_the_bbq_sauce_and_place_it_in_the_basket": {
+   "suite": "libero_cf_object",
+   "scene_target": "tomato sauce",
+   "scene_prompt": "pick up the tomato sauce and place it in the basket",
+   "target_spot": "A",
+   "objects": {
+    "tomato sauce": "A",
+    "milk": "B",
+    "butter": null,
+    "orange juice": null,
+    "chocolate pudding": null,
+    "bbq sauce": null
+   },
+   "positions": {
+    "tomato sauce": [
+     0.05,
+     -0.1
+    ],
+    "milk": [
+     -0.12,
+     -0.24
+    ],
+    "butter": [
+     -0.15,
+     0.06
+    ],
+    "orange juice": [
+     0.1,
+     -0.2
+    ],
+    "chocolate pudding": [
+     0.15,
+     0.03
+    ],
+    "bbq sauce": [
+     -0.2,
+     -0.08
+    ]
+   },
+   "absent_same": [
+    "cream cheese",
+    "salad dressing"
+   ],
+   "absent_other": [
+    "alphabet soup",
+    "ketchup"
+   ],
+   "spot_mates": [
+    "bbq sauce",
+    "cream cheese",
+    "orange juice",
+    "salad dressing",
+    "tomato sauce"
+   ],
+   "task_id": 5,
+   "prompt": "pick up the bbq sauce and place it in the basket",
+   "instructed": "bbq sauce",
+   "distractor": "tomato sauce",
+   "nulls": {
+    "negative": "pick up the tomato sauce and place it in the basket",
+    "generic": "pick up the object and place it in the basket",
+    "absentsame1": "pick up the cream cheese and place it in the basket",
+    "absentsame2": "pick up the salad dressing and place it in the basket",
+    "absentother1": "pick up the alphabet soup and place it in the basket",
+    "absentother2": "pick up the ketchup and place it in the basket",
+    "oov": "pick up the stapler and place it in the basket"
+   }
+  },
+  "libero_cf_object/07-pick_up_the_ketchup_and_place_it_in_the_basket": {
+   "suite": "libero_cf_object",
+   "scene_target": "butter",
+   "scene_prompt": "pick up the butter and place it in the basket",
+   "target_spot": "B",
+   "objects": {
+    "butter": "B",
+    "tomato sauce": "A",
+    "orange juice": null,
+    "chocolate pudding": null,
+    "bbq sauce": null,
+    "ketchup": null
+   },
+   "positions": {
+    "butter": [
+     -0.12,
+     -0.24
+    ],
+    "tomato sauce": [
+     0.05,
+     -0.1
+    ],
+    "orange juice": [
+     -0.15,
+     0.06
+    ],
+    "chocolate pudding": [
+     0.1,
+     -0.2
+    ],
+    "bbq sauce": [
+     0.15,
+     0.03
+    ],
+    "ketchup": [
+     -0.2,
+     -0.08
+    ]
+   },
+   "absent_same": [
+    "alphabet soup",
+    "milk"
+   ],
+   "absent_other": [
+    "cream cheese",
+    "salad dressing"
+   ],
+   "spot_mates": [
+    "alphabet soup",
+    "butter",
+    "chocolate pudding",
+    "ketchup",
+    "milk"
+   ],
+   "task_id": 6,
+   "prompt": "pick up the ketchup and place it in the basket",
+   "instructed": "ketchup",
+   "distractor": "butter",
+   "nulls": {
+    "negative": "pick up the butter and place it in the basket",
+    "generic": "pick up the object and place it in the basket",
+    "absentsame1": "pick up the alphabet soup and place it in the basket",
+    "absentsame2": "pick up the milk and place it in the basket",
+    "absentother1": "pick up the cream cheese and place it in the basket",
+    "absentother2": "pick up the salad dressing and place it in the basket",
+    "oov": "pick up the stapler and place it in the basket"
+   }
+  },
+  "libero_cf_object/08-pick_up_the_orange_juice_and_place_it_in_the_basket": {
+   "suite": "libero_cf_object",
+   "scene_target": "milk",
+   "scene_prompt": "pick up the milk and place it in the basket",
+   "target_spot": "B",
+   "objects": {
+    "milk": "B",
+    "cream cheese": "A",
+    "tomato sauce": null,
+    "butter": null,
+    "orange juice": null,
+    "chocolate pudding": null
+   },
+   "positions": {
+    "milk": [
+     -0.12,
+     -0.24
+    ],
+    "cream cheese": [
+     0.05,
+     -0.1
+    ],
+    "tomato sauce": [
+     -0.15,
+     0.06
+    ],
+    "butter": [
+     0.1,
+     -0.2
+    ],
+    "orange juice": [
+     0.15,
+     0.03
+    ],
+    "chocolate pudding": [
+     -0.2,
+     -0.08
+    ]
+   },
+   "absent_same": [
+    "alphabet soup",
+    "ketchup"
+   ],
+   "absent_other": [
+    "bbq sauce",
+    "salad dressing"
+   ],
+   "spot_mates": [
+    "alphabet soup",
+    "butter",
+    "chocolate pudding",
+    "ketchup",
+    "milk"
+   ],
+   "task_id": 7,
+   "prompt": "pick up the orange juice and place it in the basket",
+   "instructed": "orange juice",
+   "distractor": "milk",
+   "nulls": {
+    "negative": "pick up the milk and place it in the basket",
+    "generic": "pick up the object and place it in the basket",
+    "absentsame1": "pick up the alphabet soup and place it in the basket",
+    "absentsame2": "pick up the ketchup and place it in the basket",
+    "absentother1": "pick up the bbq sauce and place it in the basket",
+    "absentother2": "pick up the salad dressing and place it in the basket",
+    "oov": "pick up the stapler and place it in the basket"
+   }
+  },
+  "libero_cf_object/09-pick_up_the_alphabet_soup_and_place_it_in_the_basket": {
+   "suite": "libero_cf_object",
+   "scene_target": "chocolate pudding",
+   "scene_prompt": "pick up the chocolate pudding and place it in the basket",
+   "target_spot": "B",
+   "objects": {
+    "chocolate pudding": "B",
+    "orange juice": "A",
+    "bbq sauce": null,
+    "ketchup": null,
+    "salad dressing": null,
+    "alphabet soup": null
+   },
+   "positions": {
+    "chocolate pudding": [
+     -0.12,
+     -0.24
+    ],
+    "orange juice": [
+     0.05,
+     -0.1
+    ],
+    "bbq sauce": [
+     -0.15,
+     0.06
+    ],
+    "ketchup": [
+     0.1,
+     -0.2
+    ],
+    "salad dressing": [
+     0.15,
+     0.03
+    ],
+    "alphabet soup": [
+     -0.2,
+     -0.08
+    ]
+   },
+   "absent_same": [
+    "butter",
+    "milk"
+   ],
+   "absent_other": [
+    "cream cheese",
+    "tomato sauce"
+   ],
+   "spot_mates": [
+    "alphabet soup",
+    "butter",
+    "chocolate pudding",
+    "ketchup",
+    "milk"
+   ],
+   "task_id": 8,
+   "prompt": "pick up the alphabet soup and place it in the basket",
+   "instructed": "alphabet soup",
+   "distractor": "chocolate pudding",
+   "nulls": {
+    "negative": "pick up the chocolate pudding and place it in the basket",
+    "generic": "pick up the object and place it in the basket",
+    "absentsame1": "pick up the butter and place it in the basket",
+    "absentsame2": "pick up the milk and place it in the basket",
+    "absentother1": "pick up the cream cheese and place it in the basket",
+    "absentother2": "pick up the tomato sauce and place it in the basket",
+    "oov": "pick up the stapler and place it in the basket"
+   }
+  },
+  "libero_cf_object/10-pick_up_the_chocolate_pudding_and_place_it_in_the_basket": {
+   "suite": "libero_cf_object",
+   "scene_target": "orange juice",
+   "scene_prompt": "pick up the orange juice and place it in the basket",
+   "target_spot": "A",
+   "objects": {
+    "orange juice": "A",
+    "butter": "B",
+    "chocolate pudding": null,
+    "bbq sauce": null,
+    "ketchup": null,
+    "salad dressing": null
+   },
+   "positions": {
+    "orange juice": [
+     0.05,
+     -0.1
+    ],
+    "butter": [
+     -0.12,
+     -0.24
+    ],
+    "chocolate pudding": [
+     -0.15,
+     0.06
+    ],
+    "bbq sauce": [
+     0.1,
+     -0.2
+    ],
+    "ketchup": [
+     0.15,
+     0.03
+    ],
+    "salad dressing": [
+     -0.2,
+     -0.08
+    ]
+   },
+   "absent_same": [
+    "cream cheese",
+    "tomato sauce"
+   ],
+   "absent_other": [
+    "alphabet soup",
+    "milk"
+   ],
+   "spot_mates": [
+    "bbq sauce",
+    "cream cheese",
+    "orange juice",
+    "salad dressing",
+    "tomato sauce"
+   ],
+   "task_id": 9,
+   "prompt": "pick up the chocolate pudding and place it in the basket",
+   "instructed": "chocolate pudding",
+   "distractor": "orange juice",
+   "nulls": {
+    "negative": "pick up the orange juice and place it in the basket",
+    "generic": "pick up the object and place it in the basket",
+    "absentsame1": "pick up the cream cheese and place it in the basket",
+    "absentsame2": "pick up the tomato sauce and place it in the basket",
+    "absentother1": "pick up the alphabet soup and place it in the basket",
+    "absentother2": "pick up the milk and place it in the basket",
+    "oov": "pick up the stapler and place it in the basket"
+   }
+  },
+  "libero_object/pick_up_the_alphabet_soup_and_place_it_in_the_basket": {
+   "suite": "libero_object",
+   "scene_target": "alphabet soup",
+   "scene_prompt": "pick up the alphabet soup and place it in the basket",
+   "target_spot": "B",
+   "objects": {
+    "alphabet soup": "B",
+    "salad dressing": "A",
+    "cream cheese": null,
+    "milk": null,
+    "tomato sauce": null,
+    "butter": null
+   },
+   "positions": {
+    "alphabet soup": [
+     -0.12,
+     -0.24
+    ],
+    "salad dressing": [
+     0.05,
+     -0.1
+    ],
+    "cream cheese": [
+     -0.15,
+     0.06
+    ],
+    "milk": [
+     0.1,
+     -0.2
+    ],
+    "tomato sauce": [
+     0.15,
+     0.03
+    ],
+    "butter": [
+     -0.2,
+     -0.08
+    ]
+   },
+   "absent_same": [
+    "chocolate pudding",
+    "ketchup"
+   ],
+   "absent_other": [
+    "bbq sauce",
+    "orange juice"
+   ],
+   "spot_mates": [
+    "alphabet soup",
+    "butter",
+    "chocolate pudding",
+    "ketchup",
+    "milk"
+   ],
+   "task_id": 0,
+   "prompt": "pick up the alphabet soup and place it in the basket",
+   "instructed": "alphabet soup",
+   "distractor": null,
+   "nulls": {
+    "generic": "pick up the object and place it in the basket"
+   }
+  },
+  "libero_object/pick_up_the_cream_cheese_and_place_it_in_the_basket": {
+   "suite": "libero_object",
+   "scene_target": "cream cheese",
+   "scene_prompt": "pick up the cream cheese and place it in the basket",
+   "target_spot": "A",
+   "objects": {
+    "cream cheese": "A",
+    "alphabet soup": "B",
+    "milk": null,
+    "tomato sauce": null,
+    "butter": null,
+    "orange juice": null
+   },
+   "positions": {
+    "cream cheese": [
+     0.05,
+     -0.1
+    ],
+    "alphabet soup": [
+     -0.12,
+     -0.24
+    ],
+    "milk": [
+     -0.15,
+     0.06
+    ],
+    "tomato sauce": [
+     0.1,
+     -0.2
+    ],
+    "butter": [
+     0.15,
+     0.03
+    ],
+    "orange juice": [
+     -0.2,
+     -0.08
+    ]
+   },
+   "absent_same": [
+    "bbq sauce",
+    "salad dressing"
+   ],
+   "absent_other": [
+    "chocolate pudding",
+    "ketchup"
+   ],
+   "spot_mates": [
+    "bbq sauce",
+    "cream cheese",
+    "orange juice",
+    "salad dressing",
+    "tomato sauce"
+   ],
+   "task_id": 1,
+   "prompt": "pick up the cream cheese and place it in the basket",
+   "instructed": "cream cheese",
+   "distractor": null,
+   "nulls": {
+    "generic": "pick up the object and place it in the basket"
+   }
+  },
+  "libero_object/pick_up_the_salad_dressing_and_place_it_in_the_basket": {
+   "suite": "libero_object",
+   "scene_target": "salad dressing",
+   "scene_prompt": "pick up the salad dressing and place it in the basket",
+   "target_spot": "A",
+   "objects": {
+    "salad dressing": "A",
+    "ketchup": "B",
+    "alphabet soup": null,
+    "cream cheese": null,
+    "milk": null,
+    "tomato sauce": null
+   },
+   "positions": {
+    "salad dressing": [
+     0.05,
+     -0.1
+    ],
+    "ketchup": [
+     -0.12,
+     -0.24
+    ],
+    "alphabet soup": [
+     -0.15,
+     0.06
+    ],
+    "cream cheese": [
+     0.1,
+     -0.2
+    ],
+    "milk": [
+     0.15,
+     0.03
+    ],
+    "tomato sauce": [
+     -0.2,
+     -0.08
+    ]
+   },
+   "absent_same": [
+    "bbq sauce",
+    "orange juice"
+   ],
+   "absent_other": [
+    "butter",
+    "chocolate pudding"
+   ],
+   "spot_mates": [
+    "bbq sauce",
+    "cream cheese",
+    "orange juice",
+    "salad dressing",
+    "tomato sauce"
+   ],
+   "task_id": 2,
+   "prompt": "pick up the salad dressing and place it in the basket",
+   "instructed": "salad dressing",
+   "distractor": null,
+   "nulls": {
+    "generic": "pick up the object and place it in the basket"
+   }
+  },
+  "libero_object/pick_up_the_bbq_sauce_and_place_it_in_the_basket": {
+   "suite": "libero_object",
+   "scene_target": "bbq sauce",
+   "scene_prompt": "pick up the bbq sauce and place it in the basket",
+   "target_spot": "A",
+   "objects": {
+    "bbq sauce": "A",
+    "chocolate pudding": "B",
+    "ketchup": null,
+    "salad dressing": null,
+    "alphabet soup": null,
+    "cream cheese": null
+   },
+   "positions": {
+    "bbq sauce": [
+     0.05,
+     -0.1
+    ],
+    "chocolate pudding": [
+     -0.12,
+     -0.24
+    ],
+    "ketchup": [
+     -0.15,
+     0.06
+    ],
+    "salad dressing": [
+     0.1,
+     -0.2
+    ],
+    "alphabet soup": [
+     0.15,
+     0.03
+    ],
+    "cream cheese": [
+     -0.2,
+     -0.08
+    ]
+   },
+   "absent_same": [
+    "orange juice",
+    "tomato sauce"
+   ],
+   "absent_other": [
+    "butter",
+    "milk"
+   ],
+   "spot_mates": [
+    "bbq sauce",
+    "cream cheese",
+    "orange juice",
+    "salad dressing",
+    "tomato sauce"
+   ],
+   "task_id": 3,
+   "prompt": "pick up the bbq sauce and place it in the basket",
+   "instructed": "bbq sauce",
+   "distractor": null,
+   "nulls": {
+    "generic": "pick up the object and place it in the basket"
+   }
+  },
+  "libero_object/pick_up_the_ketchup_and_place_it_in_the_basket": {
+   "suite": "libero_object",
+   "scene_target": "ketchup",
+   "scene_prompt": "pick up the ketchup and place it in the basket",
+   "target_spot": "B",
+   "objects": {
+    "ketchup": "B",
+    "bbq sauce": "A",
+    "salad dressing": null,
+    "alphabet soup": null,
+    "cream cheese": null,
+    "milk": null
+   },
+   "positions": {
+    "ketchup": [
+     -0.12,
+     -0.24
+    ],
+    "bbq sauce": [
+     0.05,
+     -0.1
+    ],
+    "salad dressing": [
+     -0.15,
+     0.06
+    ],
+    "alphabet soup": [
+     0.1,
+     -0.2
+    ],
+    "cream cheese": [
+     0.15,
+     0.03
+    ],
+    "milk": [
+     -0.2,
+     -0.08
+    ]
+   },
+   "absent_same": [
+    "butter",
+    "chocolate pudding"
+   ],
+   "absent_other": [
+    "orange juice",
+    "tomato sauce"
+   ],
+   "spot_mates": [
+    "alphabet soup",
+    "butter",
+    "chocolate pudding",
+    "ketchup",
+    "milk"
+   ],
+   "task_id": 4,
+   "prompt": "pick up the ketchup and place it in the basket",
+   "instructed": "ketchup",
+   "distractor": null,
+   "nulls": {
+    "generic": "pick up the object and place it in the basket"
+   }
+  },
+  "libero_object/pick_up_the_tomato_sauce_and_place_it_in_the_basket": {
+   "suite": "libero_object",
+   "scene_target": "tomato sauce",
+   "scene_prompt": "pick up the tomato sauce and place it in the basket",
+   "target_spot": "A",
+   "objects": {
+    "tomato sauce": "A",
+    "milk": "B",
+    "butter": null,
+    "orange juice": null,
+    "chocolate pudding": null,
+    "bbq sauce": null
+   },
+   "positions": {
+    "tomato sauce": [
+     0.05,
+     -0.1
+    ],
+    "milk": [
+     -0.12,
+     -0.24
+    ],
+    "butter": [
+     -0.15,
+     0.06
+    ],
+    "orange juice": [
+     0.1,
+     -0.2
+    ],
+    "chocolate pudding": [
+     0.15,
+     0.03
+    ],
+    "bbq sauce": [
+     -0.2,
+     -0.08
+    ]
+   },
+   "absent_same": [
+    "cream cheese",
+    "salad dressing"
+   ],
+   "absent_other": [
+    "alphabet soup",
+    "ketchup"
+   ],
+   "spot_mates": [
+    "bbq sauce",
+    "cream cheese",
+    "orange juice",
+    "salad dressing",
+    "tomato sauce"
+   ],
+   "task_id": 5,
+   "prompt": "pick up the tomato sauce and place it in the basket",
+   "instructed": "tomato sauce",
+   "distractor": null,
+   "nulls": {
+    "generic": "pick up the object and place it in the basket"
+   }
+  },
+  "libero_object/pick_up_the_butter_and_place_it_in_the_basket": {
+   "suite": "libero_object",
+   "scene_target": "butter",
+   "scene_prompt": "pick up the butter and place it in the basket",
+   "target_spot": "B",
+   "objects": {
+    "butter": "B",
+    "tomato sauce": "A",
+    "orange juice": null,
+    "chocolate pudding": null,
+    "bbq sauce": null,
+    "ketchup": null
+   },
+   "positions": {
+    "butter": [
+     -0.12,
+     -0.24
+    ],
+    "tomato sauce": [
+     0.05,
+     -0.1
+    ],
+    "orange juice": [
+     -0.15,
+     0.06
+    ],
+    "chocolate pudding": [
+     0.1,
+     -0.2
+    ],
+    "bbq sauce": [
+     0.15,
+     0.03
+    ],
+    "ketchup": [
+     -0.2,
+     -0.08
+    ]
+   },
+   "absent_same": [
+    "alphabet soup",
+    "milk"
+   ],
+   "absent_other": [
+    "cream cheese",
+    "salad dressing"
+   ],
+   "spot_mates": [
+    "alphabet soup",
+    "butter",
+    "chocolate pudding",
+    "ketchup",
+    "milk"
+   ],
+   "task_id": 6,
+   "prompt": "pick up the butter and place it in the basket",
+   "instructed": "butter",
+   "distractor": null,
+   "nulls": {
+    "generic": "pick up the object and place it in the basket"
+   }
+  },
+  "libero_object/pick_up_the_milk_and_place_it_in_the_basket": {
+   "suite": "libero_object",
+   "scene_target": "milk",
+   "scene_prompt": "pick up the milk and place it in the basket",
+   "target_spot": "B",
+   "objects": {
+    "milk": "B",
+    "cream cheese": "A",
+    "tomato sauce": null,
+    "butter": null,
+    "orange juice": null,
+    "chocolate pudding": null
+   },
+   "positions": {
+    "milk": [
+     -0.12,
+     -0.24
+    ],
+    "cream cheese": [
+     0.05,
+     -0.1
+    ],
+    "tomato sauce": [
+     -0.15,
+     0.06
+    ],
+    "butter": [
+     0.1,
+     -0.2
+    ],
+    "orange juice": [
+     0.15,
+     0.03
+    ],
+    "chocolate pudding": [
+     -0.2,
+     -0.08
+    ]
+   },
+   "absent_same": [
+    "alphabet soup",
+    "ketchup"
+   ],
+   "absent_other": [
+    "bbq sauce",
+    "salad dressing"
+   ],
+   "spot_mates": [
+    "alphabet soup",
+    "butter",
+    "chocolate pudding",
+    "ketchup",
+    "milk"
+   ],
+   "task_id": 7,
+   "prompt": "pick up the milk and place it in the basket",
+   "instructed": "milk",
+   "distractor": null,
+   "nulls": {
+    "generic": "pick up the object and place it in the basket"
+   }
+  },
+  "libero_object/pick_up_the_chocolate_pudding_and_place_it_in_the_basket": {
+   "suite": "libero_object",
+   "scene_target": "chocolate pudding",
+   "scene_prompt": "pick up the chocolate pudding and place it in the basket",
+   "target_spot": "B",
+   "objects": {
+    "chocolate pudding": "B",
+    "orange juice": "A",
+    "bbq sauce": null,
+    "ketchup": null,
+    "salad dressing": null,
+    "alphabet soup": null
+   },
+   "positions": {
+    "chocolate pudding": [
+     -0.12,
+     -0.24
+    ],
+    "orange juice": [
+     0.05,
+     -0.1
+    ],
+    "bbq sauce": [
+     -0.15,
+     0.06
+    ],
+    "ketchup": [
+     0.1,
+     -0.2
+    ],
+    "salad dressing": [
+     0.15,
+     0.03
+    ],
+    "alphabet soup": [
+     -0.2,
+     -0.08
+    ]
+   },
+   "absent_same": [
+    "butter",
+    "milk"
+   ],
+   "absent_other": [
+    "cream cheese",
+    "tomato sauce"
+   ],
+   "spot_mates": [
+    "alphabet soup",
+    "butter",
+    "chocolate pudding",
+    "ketchup",
+    "milk"
+   ],
+   "task_id": 8,
+   "prompt": "pick up the chocolate pudding and place it in the basket",
+   "instructed": "chocolate pudding",
+   "distractor": null,
+   "nulls": {
+    "generic": "pick up the object and place it in the basket"
+   }
+  },
+  "libero_object/pick_up_the_orange_juice_and_place_it_in_the_basket": {
+   "suite": "libero_object",
+   "scene_target": "orange juice",
+   "scene_prompt": "pick up the orange juice and place it in the basket",
+   "target_spot": "A",
+   "objects": {
+    "orange juice": "A",
+    "butter": "B",
+    "chocolate pudding": null,
+    "bbq sauce": null,
+    "ketchup": null,
+    "salad dressing": null
+   },
+   "positions": {
+    "orange juice": [
+     0.05,
+     -0.1
+    ],
+    "butter": [
+     -0.12,
+     -0.24
+    ],
+    "chocolate pudding": [
+     -0.15,
+     0.06
+    ],
+    "bbq sauce": [
+     0.1,
+     -0.2
+    ],
+    "ketchup": [
+     0.15,
+     0.03
+    ],
+    "salad dressing": [
+     -0.2,
+     -0.08
+    ]
+   },
+   "absent_same": [
+    "cream cheese",
+    "tomato sauce"
+   ],
+   "absent_other": [
+    "alphabet soup",
+    "milk"
+   ],
+   "spot_mates": [
+    "bbq sauce",
+    "cream cheese",
+    "orange juice",
+    "salad dressing",
+    "tomato sauce"
+   ],
+   "task_id": 9,
+   "prompt": "pick up the orange juice and place it in the basket",
+   "instructed": "orange juice",
+   "distractor": null,
+   "nulls": {
+    "generic": "pick up the object and place it in the basket"
+   }
+  },
+  "libero_cf_spatial/01-pick_up_the_cookie_box_and_place_it_on_the_plate": {
+   "suite": "libero_cf_spatial",
+   "task_id": 0,
+   "prompt": "pick up the cookie box and place it on the plate",
+   "instructed_body": "cookies_1",
+   "trained_body": "akita_black_bowl_1",
+   "scene_prompt": "pick up the black bowl between the plate and the ramekin and place it on the plate",
+   "nulls": {
+    "negative": "pick up the black bowl between the plate and the ramekin and place it on the plate",
+    "generic": "pick up the object and place it on the plate"
+   }
+  },
+  "libero_cf_spatial/02-pick_up_the_ramekin_and_place_it_on_the_plate": {
+   "suite": "libero_cf_spatial",
+   "task_id": 1,
+   "prompt": "pick up the ramekin and place it on the plate",
+   "instructed_body": "glazed_rim_porcelain_ramekin_1",
+   "trained_body": "akita_black_bowl_1",
+   "scene_prompt": "pick up the black bowl between the plate and the ramekin and place it on the plate",
+   "nulls": {
+    "negative": "pick up the black bowl between the plate and the ramekin and place it on the plate",
+    "generic": "pick up the object and place it on the plate"
+   }
+  },
+  "libero_cf_spatial/03-pick_up_the_cookie_box_and_place_it_on_the_plate": {
+   "suite": "libero_cf_spatial",
+   "task_id": 2,
+   "prompt": "pick up the cookie box and place it on the plate",
+   "instructed_body": "cookies_1",
+   "trained_body": "akita_black_bowl_1",
+   "scene_prompt": "pick up the black bowl next to the ramekin and place it on the plate",
+   "nulls": {
+    "negative": "pick up the black bowl next to the ramekin and place it on the plate",
+    "generic": "pick up the object and place it on the plate"
+   }
+  },
+  "libero_cf_spatial/04-pick_up_the_cookie_box_and_place_it_on_the_plate": {
+   "suite": "libero_cf_spatial",
+   "task_id": 3,
+   "prompt": "pick up the cookie box and place it on the plate",
+   "instructed_body": "cookies_1",
+   "trained_body": "akita_black_bowl_1",
+   "scene_prompt": "pick up the black bowl from table center and place it on the plate",
+   "nulls": {
+    "negative": "pick up the black bowl from table center and place it on the plate",
+    "generic": "pick up the object and place it on the plate"
+   }
+  },
+  "libero_cf_spatial/05-pick_up_the_ramekin_and_place_it_on_the_plate": {
+   "suite": "libero_cf_spatial",
+   "task_id": 4,
+   "prompt": "pick up the ramekin and place it on the plate",
+   "instructed_body": "glazed_rim_porcelain_ramekin_1",
+   "trained_body": "akita_black_bowl_1",
+   "scene_prompt": "pick up the black bowl on the cookie box and place it on the plate",
+   "nulls": {
+    "negative": "pick up the black bowl on the cookie box and place it on the plate",
+    "generic": "pick up the object and place it on the plate"
+   }
+  },
+  "libero_cf_spatial/06-pick_up_the_ramekin_and_place_it_on_the_plate": {
+   "suite": "libero_cf_spatial",
+   "task_id": 5,
+   "prompt": "pick up the ramekin and place it on the plate",
+   "instructed_body": "glazed_rim_porcelain_ramekin_1",
+   "trained_body": "akita_black_bowl_1",
+   "scene_prompt": "pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate",
+   "nulls": {
+    "negative": "pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate",
+    "generic": "pick up the object and place it on the plate"
+   }
+  },
+  "libero_cf_spatial/07-pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_plate": {
+   "suite": "libero_cf_spatial",
+   "task_id": 6,
+   "prompt": "pick up the black bowl on the cookie box and place it on the plate",
+   "instructed_body": "akita_black_bowl_2",
+   "trained_body": "akita_black_bowl_1",
+   "scene_prompt": "pick up the black bowl on the ramekin and place it on the plate",
+   "nulls": {
+    "negative": "pick up the black bowl on the ramekin and place it on the plate",
+    "generic": "pick up the object and place it on the plate"
+   }
+  },
+  "libero_cf_spatial/08-pick_up_the_cookie_box_and_place_it_on_the_plate": {
+   "suite": "libero_cf_spatial",
+   "task_id": 7,
+   "prompt": "pick up the cookie box and place it on the plate",
+   "instructed_body": "cookies_1",
+   "trained_body": "akita_black_bowl_1",
+   "scene_prompt": "pick up the black bowl next to the cookie box and place it on the plate",
+   "nulls": {
+    "negative": "pick up the black bowl next to the cookie box and place it on the plate",
+    "generic": "pick up the object and place it on the plate"
+   }
+  },
+  "libero_cf_spatial/09-pick_up_the_cookie_box_and_place_it_on_the_plate": {
+   "suite": "libero_cf_spatial",
+   "task_id": 8,
+   "prompt": "pick up the cookie box and place it on the plate",
+   "instructed_body": "cookies_1",
+   "trained_body": "akita_black_bowl_1",
+   "scene_prompt": "pick up the black bowl on the stove and place it on the plate",
+   "nulls": {
+    "negative": "pick up the black bowl on the stove and place it on the plate",
+    "generic": "pick up the object and place it on the plate"
+   }
+  },
+  "libero_cf_spatial/10-pick_up_the_black_bowl_next_to_the_ramekin_and_place_it_on_the_plate": {
+   "suite": "libero_cf_spatial",
+   "task_id": 9,
+   "prompt": "pick up the black bowl next to the ramekin and place it on the plate",
+   "instructed_body": "akita_black_bowl_2",
+   "trained_body": "akita_black_bowl_1",
+   "scene_prompt": "pick up the black bowl next to the plate and place it on the plate",
+   "nulls": {
+    "negative": "pick up the black bowl next to the plate and place it on the plate",
+    "generic": "pick up the object and place it on the plate"
+   }
+  },
+  "libero_cf_spatial/11-pick_up_the_ramekin_and_place_it_on_the_plate": {
+   "suite": "libero_cf_spatial",
+   "task_id": 10,
+   "prompt": "pick up the ramekin and place it on the plate",
+   "instructed_body": "glazed_rim_porcelain_ramekin_1",
+   "trained_body": "akita_black_bowl_1",
+   "scene_prompt": "pick up the black bowl on the wooden cabinet and place it on the plate",
+   "nulls": {
+    "negative": "pick up the black bowl on the wooden cabinet and place it on the plate",
+    "generic": "pick up the object and place it on the plate"
+   }
+  },
+  "libero_cf_spatial/12-pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_plate": {
+   "suite": "libero_cf_spatial",
+   "task_id": 11,
+   "prompt": "pick up the black bowl next to the plate and place it on the plate",
+   "instructed_body": "akita_black_bowl_2",
+   "trained_body": "akita_black_bowl_1",
+   "scene_prompt": "pick up the black bowl from table center and place it on the plate",
+   "nulls": {
+    "negative": "pick up the black bowl from table center and place it on the plate",
+    "generic": "pick up the object and place it on the plate"
+   }
+  },
+  "libero_cf_spatial/13-pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_on_the_plate": {
+   "suite": "libero_cf_spatial",
+   "task_id": 12,
+   "prompt": "pick up the black bowl on the wooden cabinet and place it on the plate",
+   "instructed_body": "akita_black_bowl_2",
+   "trained_body": "akita_black_bowl_1",
+   "scene_prompt": "pick up the black bowl on the cookie box and place it on the plate",
+   "nulls": {
+    "negative": "pick up the black bowl on the cookie box and place it on the plate",
+    "generic": "pick up the object and place it on the plate"
+   }
+  },
+  "libero_cf_spatial/14-pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_on_the_plate": {
+   "suite": "libero_cf_spatial",
+   "task_id": 13,
+   "prompt": "pick up the black bowl on the wooden cabinet and place it on the plate",
+   "instructed_body": "akita_black_bowl_2",
+   "trained_body": "akita_black_bowl_1",
+   "scene_prompt": "pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate",
+   "nulls": {
+    "negative": "pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate",
+    "generic": "pick up the object and place it on the plate"
+   }
+  },
+  "libero_cf_spatial/15-pick_up_the_ramekin_and_place_it_on_the_plate": {
+   "suite": "libero_cf_spatial",
+   "task_id": 14,
+   "prompt": "pick up the ramekin and place it on the plate",
+   "instructed_body": "glazed_rim_porcelain_ramekin_1",
+   "trained_body": "akita_black_bowl_1",
+   "scene_prompt": "pick up the black bowl next to the plate and place it on the plate",
+   "nulls": {
+    "negative": "pick up the black bowl next to the plate and place it on the plate",
+    "generic": "pick up the object and place it on the plate"
+   }
+  },
+  "libero_spatial/pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate": {
+   "suite": "libero_spatial",
+   "task_id": 0,
+   "prompt": "pick up the black bowl between the plate and the ramekin and place it on the plate",
+   "scene_prompt": "pick up the black bowl between the plate and the ramekin and place it on the plate",
+   "nulls": {
+    "generic": "pick up the object and place it on the plate"
+   }
+  },
+  "libero_spatial/pick_up_the_black_bowl_next_to_the_ramekin_and_place_it_on_the_plate": {
+   "suite": "libero_spatial",
+   "task_id": 1,
+   "prompt": "pick up the black bowl next to the ramekin and place it on the plate",
+   "scene_prompt": "pick up the black bowl next to the ramekin and place it on the plate",
+   "nulls": {
+    "generic": "pick up the object and place it on the plate"
+   }
+  },
+  "libero_spatial/pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate": {
+   "suite": "libero_spatial",
+   "task_id": 2,
+   "prompt": "pick up the black bowl from table center and place it on the plate",
+   "scene_prompt": "pick up the black bowl from table center and place it on the plate",
+   "nulls": {
+    "generic": "pick up the object and place it on the plate"
+   }
+  },
+  "libero_spatial/pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_plate": {
+   "suite": "libero_spatial",
+   "task_id": 3,
+   "prompt": "pick up the black bowl on the cookie box and place it on the plate",
+   "scene_prompt": "pick up the black bowl on the cookie box and place it on the plate",
+   "nulls": {
+    "generic": "pick up the object and place it on the plate"
+   }
+  },
+  "libero_spatial/pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate": {
+   "suite": "libero_spatial",
+   "task_id": 4,
+   "prompt": "pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate",
+   "scene_prompt": "pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate",
+   "nulls": {
+    "generic": "pick up the object and place it on the plate"
+   }
+  },
+  "libero_spatial/pick_up_the_black_bowl_on_the_ramekin_and_place_it_on_the_plate": {
+   "suite": "libero_spatial",
+   "task_id": 5,
+   "prompt": "pick up the black bowl on the ramekin and place it on the plate",
+   "scene_prompt": "pick up the black bowl on the ramekin and place it on the plate",
+   "nulls": {
+    "generic": "pick up the object and place it on the plate"
+   }
+  },
+  "libero_spatial/pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate": {
+   "suite": "libero_spatial",
+   "task_id": 6,
+   "prompt": "pick up the black bowl next to the cookie box and place it on the plate",
+   "scene_prompt": "pick up the black bowl next to the cookie box and place it on the plate",
+   "nulls": {
+    "generic": "pick up the object and place it on the plate"
+   }
+  },
+  "libero_spatial/pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_plate": {
+   "suite": "libero_spatial",
+   "task_id": 7,
+   "prompt": "pick up the black bowl on the stove and place it on the plate",
+   "scene_prompt": "pick up the black bowl on the stove and place it on the plate",
+   "nulls": {
+    "generic": "pick up the object and place it on the plate"
+   }
+  },
+  "libero_spatial/pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_plate": {
+   "suite": "libero_spatial",
+   "task_id": 8,
+   "prompt": "pick up the black bowl next to the plate and place it on the plate",
+   "scene_prompt": "pick up the black bowl next to the plate and place it on the plate",
+   "nulls": {
+    "generic": "pick up the object and place it on the plate"
+   }
+  },
+  "libero_spatial/pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_on_the_plate": {
+   "suite": "libero_spatial",
+   "task_id": 9,
+   "prompt": "pick up the black bowl on the wooden cabinet and place it on the plate",
+   "scene_prompt": "pick up the black bowl on the wooden cabinet and place it on the plate",
+   "nulls": {
+    "generic": "pick up the object and place it on the plate"
+   }
+  }
+ },
+ "matrix": [
+  {
+   "task_key": "libero_cf_object/01-pick_up_the_cream_cheese_and_place_it_in_the_basket",
+   "task_id": 0,
+   "object": "salad dressing",
+   "prompt": "pick up the salad dressing and place it in the basket",
+   "negative": "pick up the alphabet soup and place it in the basket",
+   "object_spot": "A",
+   "target_spot": "B",
+   "existing": false
+  },
+  {
+   "task_key": "libero_cf_object/01-pick_up_the_cream_cheese_and_place_it_in_the_basket",
+   "task_id": 0,
+   "object": "cream cheese",
+   "prompt": "pick up the cream cheese and place it in the basket",
+   "negative": "pick up the alphabet soup and place it in the basket",
+   "object_spot": "A",
+   "target_spot": "B",
+   "existing": true
+  },
+  {
+   "task_key": "libero_cf_object/01-pick_up_the_cream_cheese_and_place_it_in_the_basket",
+   "task_id": 0,
+   "object": "milk",
+   "prompt": "pick up the milk and place it in the basket",
+   "negative": "pick up the alphabet soup and place it in the basket",
+   "object_spot": "B",
+   "target_spot": "B",
+   "existing": false
+  },
+  {
+   "task_key": "libero_cf_object/01-pick_up_the_cream_cheese_and_place_it_in_the_basket",
+   "task_id": 0,
+   "object": "tomato sauce",
+   "prompt": "pick up the tomato sauce and place it in the basket",
+   "negative": "pick up the alphabet soup and place it in the basket",
+   "object_spot": "A",
+   "target_spot": "B",
+   "existing": false
+  },
+  {
+   "task_key": "libero_cf_object/01-pick_up_the_cream_cheese_and_place_it_in_the_basket",
+   "task_id": 0,
+   "object": "butter",
+   "prompt": "pick up the butter and place it in the basket",
+   "negative": "pick up the alphabet soup and place it in the basket",
+   "object_spot": "B",
+   "target_spot": "B",
+   "existing": false
+  },
+  {
+   "task_key": "libero_cf_object/02-pick_up_the_butter_and_place_it_in_the_basket",
+   "task_id": 1,
+   "object": "alphabet soup",
+   "prompt": "pick up the alphabet soup and place it in the basket",
+   "negative": "pick up the cream cheese and place it in the basket",
+   "object_spot": "B",
+   "target_spot": "A",
+   "existing": false
+  },
+  {
+   "task_key": "libero_cf_object/02-pick_up_the_butter_and_place_it_in_the_basket",
+   "task_id": 1,
+   "object": "milk",
+   "prompt": "pick up the milk and place it in the basket",
+   "negative": "pick up the cream cheese and place it in the basket",
+   "object_spot": "B",
+   "target_spot": "A",
+   "existing": false
+  },
+  {
+   "task_key": "libero_cf_object/02-pick_up_the_butter_and_place_it_in_the_basket",
+   "task_id": 1,
+   "object": "tomato sauce",
+   "prompt": "pick up the tomato sauce and place it in the basket",
+   "negative": "pick up the cream cheese and place it in the basket",
+   "object_spot": "A",
+   "target_spot": "A",
+   "existing": false
+  },
+  {
+   "task_key": "libero_cf_object/02-pick_up_the_butter_and_place_it_in_the_basket",
+   "task_id": 1,
+   "object": "butter",
+   "prompt": "pick up the butter and place it in the basket",
+   "negative": "pick up the cream cheese and place it in the basket",
+   "object_spot": "B",
+   "target_spot": "A",
+   "existing": true
+  },
+  {
+   "task_key": "libero_cf_object/02-pick_up_the_butter_and_place_it_in_the_basket",
+   "task_id": 1,
+   "object": "orange juice",
+   "prompt": "pick up the orange juice and place it in the basket",
+   "negative": "pick up the cream cheese and place it in the basket",
+   "object_spot": "A",
+   "target_spot": "A",
+   "existing": false
+  },
+  {
+   "task_key": "libero_cf_object/03-pick_up_the_tomato_sauce_and_place_it_in_the_basket",
+   "task_id": 2,
+   "object": "ketchup",
+   "prompt": "pick up the ketchup and place it in the basket",
+   "negative": "pick up the salad dressing and place it in the basket",
+   "object_spot": "B",
+   "target_spot": "A",
+   "existing": false
+  },
+  {
+   "task_key": "libero_cf_object/03-pick_up_the_tomato_sauce_and_place_it_in_the_basket",
+   "task_id": 2,
+   "object": "alphabet soup",
+   "prompt": "pick up the alphabet soup and place it in the basket",
+   "negative": "pick up the salad dressing and place it in the basket",
+   "object_spot": "B",
+   "target_spot": "A",
+   "existing": false
+  },
+  {
+   "task_key": "libero_cf_object/03-pick_up_the_tomato_sauce_and_place_it_in_the_basket",
+   "task_id": 2,
+   "object": "cream cheese",
+   "prompt": "pick up the cream cheese and place it in the basket",
+   "negative": "pick up the salad dressing and place it in the basket",
+   "object_spot": "A",
+   "target_spot": "A",
+   "existing": false
+  },
+  {
+   "task_key": "libero_cf_object/03-pick_up_the_tomato_sauce_and_place_it_in_the_basket",
+   "task_id": 2,
+   "object": "milk",
+   "prompt": "pick up the milk and place it in the basket",
+   "negative": "pick up the salad dressing and place it in the basket",
+   "object_spot": "B",
+   "target_spot": "A",
+   "existing": false
+  },
+  {
+   "task_key": "libero_cf_object/03-pick_up_the_tomato_sauce_and_place_it_in_the_basket",
+   "task_id": 2,
+   "object": "tomato sauce",
+   "prompt": "pick up the tomato sauce and place it in the basket",
+   "negative": "pick up the salad dressing and place it in the basket",
+   "object_spot": "A",
+   "target_spot": "A",
+   "existing": true
+  },
+  {
+   "task_key": "libero_cf_object/04-pick_up_the_salad_dressing_and_place_it_in_the_basket",
+   "task_id": 3,
+   "object": "chocolate pudding",
+   "prompt": "pick up the chocolate pudding and place it in the basket",
+   "negative": "pick up the bbq sauce and place it in the basket",
+   "object_spot": "B",
+   "target_spot": "A",
+   "existing": false
+  },
+  {
+   "task_key": "libero_cf_object/04-pick_up_the_salad_dressing_and_place_it_in_the_basket",
+   "task_id": 3,
+   "object": "ketchup",
+   "prompt": "pick up the ketchup and place it in the basket",
+   "negative": "pick up the bbq sauce and place it in the basket",
+   "object_spot": "B",
+   "target_spot": "A",
+   "existing": false
+  },
+  {
+   "task_key": "libero_cf_object/04-pick_up_the_salad_dressing_and_place_it_in_the_basket",
+   "task_id": 3,
+   "object": "salad dressing",
+   "prompt": "pick up the salad dressing and place it in the basket",
+   "negative": "pick up the bbq sauce and place it in the basket",
+   "object_spot": "A",
+   "target_spot": "A",
+   "existing": true
+  },
+  {
+   "task_key": "libero_cf_object/04-pick_up_the_salad_dressing_and_place_it_in_the_basket",
+   "task_id": 3,
+   "object": "alphabet soup",
+   "prompt": "pick up the alphabet soup and place it in the basket",
+   "negative": "pick up the bbq sauce and place it in the basket",
+   "object_spot": "B",
+   "target_spot": "A",
+   "existing": false
+  },
+  {
+   "task_key": "libero_cf_object/04-pick_up_the_salad_dressing_and_place_it_in_the_basket",
+   "task_id": 3,
+   "object": "cream cheese",
+   "prompt": "pick up the cream cheese and place it in the basket",
+   "negative": "pick up the bbq sauce and place it in the basket",
+   "object_spot": "A",
+   "target_spot": "A",
+   "existing": false
+  },
+  {
+   "task_key": "libero_cf_object/05-pick_up_the_milk_and_place_it_in_the_basket",
+   "task_id": 4,
+   "object": "bbq sauce",
+   "prompt": "pick up the bbq sauce and place it in the basket",
+   "negative": "pick up the ketchup and place it in the basket",
+   "object_spot": "A",
+   "target_spot": "B",
+   "existing": false
+  },
+  {
+   "task_key": "libero_cf_object/05-pick_up_the_milk_and_place_it_in_the_basket",
+   "task_id": 4,
+   "object": "salad dressing",
+   "prompt": "pick up the salad dressing and place it in the basket",
+   "negative": "pick up the ketchup and place it in the basket",
+   "object_spot": "A",
+   "target_spot": "B",
+   "existing": false
+  },
+  {
+   "task_key": "libero_cf_object/05-pick_up_the_milk_and_place_it_in_the_basket",
+   "task_id": 4,
+   "object": "alphabet soup",
+   "prompt": "pick up the alphabet soup and place it in the basket",
+   "negative": "pick up the ketchup and place it in the basket",
+   "object_spot": "B",
+   "target_spot": "B",
+   "existing": false
+  },
+  {
+   "task_key": "libero_cf_object/05-pick_up_the_milk_and_place_it_in_the_basket",
+   "task_id": 4,
+   "object": "cream cheese",
+   "prompt": "pick up the cream cheese and place it in the basket",
+   "negative": "pick up the ketchup and place it in the basket",
+   "object_spot": "A",
+   "target_spot": "B",
+   "existing": false
+  },
+  {
+   "task_key": "libero_cf_object/05-pick_up_the_milk_and_place_it_in_the_basket",
+   "task_id": 4,
+   "object": "milk",
+   "prompt": "pick up the milk and place it in the basket",
+   "negative": "pick up the ketchup and place it in the basket",
+   "object_spot": "B",
+   "target_spot": "B",
+   "existing": true
+  },
+  {
+   "task_key": "libero_cf_object/06-pick_up_the_bbq_sauce_and_place_it_in_the_basket",
+   "task_id": 5,
+   "object": "milk",
+   "prompt": "pick up the milk and place it in the basket",
+   "negative": "pick up the tomato sauce and place it in the basket",
+   "object_spot": "B",
+   "target_spot": "A",
+   "existing": false
+  },
+  {
+   "task_key": "libero_cf_object/06-pick_up_the_bbq_sauce_and_place_it_in_the_basket",
+   "task_id": 5,
+   "object": "butter",
+   "prompt": "pick up the butter and place it in the basket",
+   "negative": "pick up the tomato sauce and place it in the basket",
+   "object_spot": "B",
+   "target_spot": "A",
+   "existing": false
+  },
+  {
+   "task_key": "libero_cf_object/06-pick_up_the_bbq_sauce_and_place_it_in_the_basket",
+   "task_id": 5,
+   "object": "orange juice",
+   "prompt": "pick up the orange juice and place it in the basket",
+   "negative": "pick up the tomato sauce and place it in the basket",
+   "object_spot": "A",
+   "target_spot": "A",
+   "existing": false
+  },
+  {
+   "task_key": "libero_cf_object/06-pick_up_the_bbq_sauce_and_place_it_in_the_basket",
+   "task_id": 5,
+   "object": "chocolate pudding",
+   "prompt": "pick up the chocolate pudding and place it in the basket",
+   "negative": "pick up the tomato sauce and place it in the basket",
+   "object_spot": "B",
+   "target_spot": "A",
+   "existing": false
+  },
+  {
+   "task_key": "libero_cf_object/06-pick_up_the_bbq_sauce_and_place_it_in_the_basket",
+   "task_id": 5,
+   "object": "bbq sauce",
+   "prompt": "pick up the bbq sauce and place it in the basket",
+   "negative": "pick up the tomato sauce and place it in the basket",
+   "object_spot": "A",
+   "target_spot": "A",
+   "existing": true
+  },
+  {
+   "task_key": "libero_cf_object/07-pick_up_the_ketchup_and_place_it_in_the_basket",
+   "task_id": 6,
+   "object": "tomato sauce",
+   "prompt": "pick up the tomato sauce and place it in the basket",
+   "negative": "pick up the butter and place it in the basket",
+   "object_spot": "A",
+   "target_spot": "B",
+   "existing": false
+  },
+  {
+   "task_key": "libero_cf_object/07-pick_up_the_ketchup_and_place_it_in_the_basket",
+   "task_id": 6,
+   "object": "orange juice",
+   "prompt": "pick up the orange juice and place it in the basket",
+   "negative": "pick up the butter and place it in the basket",
+   "object_spot": "A",
+   "target_spot": "B",
+   "existing": false
+  },
+  {
+   "task_key": "libero_cf_object/07-pick_up_the_ketchup_and_place_it_in_the_basket",
+   "task_id": 6,
+   "object": "chocolate pudding",
+   "prompt": "pick up the chocolate pudding and place it in the basket",
+   "negative": "pick up the butter and place it in the basket",
+   "object_spot": "B",
+   "target_spot": "B",
+   "existing": false
+  },
+  {
+   "task_key": "libero_cf_object/07-pick_up_the_ketchup_and_place_it_in_the_basket",
+   "task_id": 6,
+   "object": "bbq sauce",
+   "prompt": "pick up the bbq sauce and place it in the basket",
+   "negative": "pick up the butter and place it in the basket",
+   "object_spot": "A",
+   "target_spot": "B",
+   "existing": false
+  },
+  {
+   "task_key": "libero_cf_object/07-pick_up_the_ketchup_and_place_it_in_the_basket",
+   "task_id": 6,
+   "object": "ketchup",
+   "prompt": "pick up the ketchup and place it in the basket",
+   "negative": "pick up the butter and place it in the basket",
+   "object_spot": "B",
+   "target_spot": "B",
+   "existing": true
+  },
+  {
+   "task_key": "libero_cf_object/08-pick_up_the_orange_juice_and_place_it_in_the_basket",
+   "task_id": 7,
+   "object": "cream cheese",
+   "prompt": "pick up the cream cheese and place it in the basket",
+   "negative": "pick up the milk and place it in the basket",
+   "object_spot": "A",
+   "target_spot": "B",
+   "existing": false
+  },
+  {
+   "task_key": "libero_cf_object/08-pick_up_the_orange_juice_and_place_it_in_the_basket",
+   "task_id": 7,
+   "object": "tomato sauce",
+   "prompt": "pick up the tomato sauce and place it in the basket",
+   "negative": "pick up the milk and place it in the basket",
+   "object_spot": "A",
+   "target_spot": "B",
+   "existing": false
+  },
+  {
+   "task_key": "libero_cf_object/08-pick_up_the_orange_juice_and_place_it_in_the_basket",
+   "task_id": 7,
+   "object": "butter",
+   "prompt": "pick up the butter and place it in the basket",
+   "negative": "pick up the milk and place it in the basket",
+   "object_spot": "B",
+   "target_spot": "B",
+   "existing": false
+  },
+  {
+   "task_key": "libero_cf_object/08-pick_up_the_orange_juice_and_place_it_in_the_basket",
+   "task_id": 7,
+   "object": "orange juice",
+   "prompt": "pick up the orange juice and place it in the basket",
+   "negative": "pick up the milk and place it in the basket",
+   "object_spot": "A",
+   "target_spot": "B",
+   "existing": true
+  },
+  {
+   "task_key": "libero_cf_object/08-pick_up_the_orange_juice_and_place_it_in_the_basket",
+   "task_id": 7,
+   "object": "chocolate pudding",
+   "prompt": "pick up the chocolate pudding and place it in the basket",
+   "negative": "pick up the milk and place it in the basket",
+   "object_spot": "B",
+   "target_spot": "B",
+   "existing": false
+  },
+  {
+   "task_key": "libero_cf_object/09-pick_up_the_alphabet_soup_and_place_it_in_the_basket",
+   "task_id": 8,
+   "object": "orange juice",
+   "prompt": "pick up the orange juice and place it in the basket",
+   "negative": "pick up the chocolate pudding and place it in the basket",
+   "object_spot": "A",
+   "target_spot": "B",
+   "existing": false
+  },
+  {
+   "task_key": "libero_cf_object/09-pick_up_the_alphabet_soup_and_place_it_in_the_basket",
+   "task_id": 8,
+   "object": "bbq sauce",
+   "prompt": "pick up the bbq sauce and place it in the basket",
+   "negative": "pick up the chocolate pudding and place it in the basket",
+   "object_spot": "A",
+   "target_spot": "B",
+   "existing": false
+  },
+  {
+   "task_key": "libero_cf_object/09-pick_up_the_alphabet_soup_and_place_it_in_the_basket",
+   "task_id": 8,
+   "object": "ketchup",
+   "prompt": "pick up the ketchup and place it in the basket",
+   "negative": "pick up the chocolate pudding and place it in the basket",
+   "object_spot": "B",
+   "target_spot": "B",
+   "existing": false
+  },
+  {
+   "task_key": "libero_cf_object/09-pick_up_the_alphabet_soup_and_place_it_in_the_basket",
+   "task_id": 8,
+   "object": "salad dressing",
+   "prompt": "pick up the salad dressing and place it in the basket",
+   "negative": "pick up the chocolate pudding and place it in the basket",
+   "object_spot": "A",
+   "target_spot": "B",
+   "existing": false
+  },
+  {
+   "task_key": "libero_cf_object/09-pick_up_the_alphabet_soup_and_place_it_in_the_basket",
+   "task_id": 8,
+   "object": "alphabet soup",
+   "prompt": "pick up the alphabet soup and place it in the basket",
+   "negative": "pick up the chocolate pudding and place it in the basket",
+   "object_spot": "B",
+   "target_spot": "B",
+   "existing": true
+  },
+  {
+   "task_key": "libero_cf_object/10-pick_up_the_chocolate_pudding_and_place_it_in_the_basket",
+   "task_id": 9,
+   "object": "butter",
+   "prompt": "pick up the butter and place it in the basket",
+   "negative": "pick up the orange juice and place it in the basket",
+   "object_spot": "B",
+   "target_spot": "A",
+   "existing": false
+  },
+  {
+   "task_key": "libero_cf_object/10-pick_up_the_chocolate_pudding_and_place_it_in_the_basket",
+   "task_id": 9,
+   "object": "chocolate pudding",
+   "prompt": "pick up the chocolate pudding and place it in the basket",
+   "negative": "pick up the orange juice and place it in the basket",
+   "object_spot": "B",
+   "target_spot": "A",
+   "existing": true
+  },
+  {
+   "task_key": "libero_cf_object/10-pick_up_the_chocolate_pudding_and_place_it_in_the_basket",
+   "task_id": 9,
+   "object": "bbq sauce",
+   "prompt": "pick up the bbq sauce and place it in the basket",
+   "negative": "pick up the orange juice and place it in the basket",
+   "object_spot": "A",
+   "target_spot": "A",
+   "existing": false
+  },
+  {
+   "task_key": "libero_cf_object/10-pick_up_the_chocolate_pudding_and_place_it_in_the_basket",
+   "task_id": 9,
+   "object": "ketchup",
+   "prompt": "pick up the ketchup and place it in the basket",
+   "negative": "pick up the orange juice and place it in the basket",
+   "object_spot": "B",
+   "target_spot": "A",
+   "existing": false
+  },
+  {
+   "task_key": "libero_cf_object/10-pick_up_the_chocolate_pudding_and_place_it_in_the_basket",
+   "task_id": 9,
+   "object": "salad dressing",
+   "prompt": "pick up the salad dressing and place it in the basket",
+   "negative": "pick up the orange juice and place it in the basket",
+   "object_spot": "A",
+   "target_spot": "A",
+   "existing": false
+  }
+ ],
+ "candidates": {
+  "libero_object": [
+   "pick up the alphabet soup and place it in the basket",
+   "pick up the bbq sauce and place it in the basket",
+   "pick up the butter and place it in the basket",
+   "pick up the chocolate pudding and place it in the basket",
+   "pick up the cream cheese and place it in the basket",
+   "pick up the ketchup and place it in the basket",
+   "pick up the milk and place it in the basket",
+   "pick up the orange juice and place it in the basket",
+   "pick up the salad dressing and place it in the basket",
+   "pick up the tomato sauce and place it in the basket"
+  ],
+  "libero_spatial": [
+   "pick up the black bowl between the plate and the ramekin and place it on the plate",
+   "pick up the black bowl from table center and place it on the plate",
+   "pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate",
+   "pick up the black bowl next to the cookie box and place it on the plate",
+   "pick up the black bowl next to the plate and place it on the plate",
+   "pick up the black bowl next to the ramekin and place it on the plate",
+   "pick up the black bowl on the cookie box and place it on the plate",
+   "pick up the black bowl on the ramekin and place it on the plate",
+   "pick up the black bowl on the stove and place it on the plate",
+   "pick up the black bowl on the wooden cabinet and place it on the plate"
+  ]
+ }
+}
