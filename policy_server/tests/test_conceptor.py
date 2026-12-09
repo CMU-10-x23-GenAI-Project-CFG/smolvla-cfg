@@ -4,7 +4,7 @@ import sys
 import numpy as np
 
 ROOT = pathlib.Path(__file__).parents[2]
-sys.path.insert(0, str(ROOT / "results/pi05_probe"))
+sys.path.insert(0, str(ROOT / "probes"))
 
 import conceptor  # noqa: E402
 

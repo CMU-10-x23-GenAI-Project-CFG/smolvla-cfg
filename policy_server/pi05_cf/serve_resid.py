@@ -7,10 +7,10 @@ import jax.numpy as jnp
 import numpy as np
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(ROOT / "results" / "pi05_probe"))
+sys.path.insert(0, str(ROOT / "probes"))
 
 import resid  # noqa: E402
-from serve import serve  # noqa: E402
+from serve_base import serve  # noqa: E402
 from serve_multi import Pi05Multi  # noqa: E402
 
 ARMS = {"residneg": "negative", "residgen": "generic", "residsae": None}

@@ -12,7 +12,7 @@ from openpi.models import model as _model
 from openpi.models.pi0 import make_attn_mask
 from openpi.shared import nnx_utils
 
-from serve import Pi05, serve
+from serve_base import Pi05, serve
 
 CONTROLS = json.loads((pathlib.Path(__file__).parent / "controls.json").read_text())
 NULLS = ["mask", "negative", "empty", "wrong", "paraphrase", "generic"]

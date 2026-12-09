@@ -65,7 +65,7 @@ def decode(inputs):
 
 
 def test_baseline_is_bit_exact(policy, obs):
-    from serve import Pi05
+    from serve_base import Pi05
 
     assert np.array_equal(run(policy, obs, "none", 1.0), run(policy, obs, "none", 1.0, Pi05))
 

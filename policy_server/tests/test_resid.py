@@ -13,7 +13,7 @@ pytestmark = pytest.mark.model
 def tools():
     pytest.importorskip("jax")
     sys.path.insert(0, str(ROOT / "policy_server/pi05_cf"))
-    sys.path.insert(0, str(ROOT / "results/pi05_probe"))
+    sys.path.insert(0, str(ROOT / "probes"))
     import resid
     import serve_multi
 

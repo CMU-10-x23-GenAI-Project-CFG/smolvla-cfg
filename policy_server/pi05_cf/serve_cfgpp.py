@@ -10,7 +10,7 @@ from openpi.models import model as _model
 from openpi.models.pi0 import make_attn_mask
 from openpi.shared import nnx_utils
 
-from serve import serve
+from serve_base import serve
 from serve_step import NULLS, Pi05Step
 
 SUFFIX = "-cfgpp"
